@@ -163,7 +163,7 @@ export default function CalendarPage() {
                         type="button"
                         aria-pressed={view === 'month'}
                         onClick={() => setView('month')}
-                        className={`flex-1 md:flex-none px-6 py-2 rounded-md text-sm font-medium transition-all ${view === 'month'
+                        className={`flex-1 md:flex-none px-6 py-2 rounded-md text-sm font-medium transition ${view === 'month'
                             ? 'bg-white text-charcoal shadow-sm'
                             : 'text-grey-mid hover:text-stone-700'
                             }`}
@@ -174,7 +174,7 @@ export default function CalendarPage() {
                         type="button"
                         aria-pressed={view === 'agenda'}
                         onClick={() => setView('agenda')}
-                        className={`flex-1 md:flex-none px-6 py-2 rounded-md text-sm font-medium transition-all ${view === 'agenda'
+                        className={`flex-1 md:flex-none px-6 py-2 rounded-md text-sm font-medium transition ${view === 'agenda'
                             ? 'bg-white text-charcoal shadow-sm'
                             : 'text-grey-mid hover:text-stone-700'
                             }`}

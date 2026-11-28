@@ -308,7 +308,7 @@ export default function ForProvidersPage() {
                                         <button
                                             type="submit"
                                             aria-busy={loading}
-                                            className="btn btn-primary w-full py-4 text-lg shadow-lg motion-safe:hover:translate-y-[-2px] transition-all"
+                                            className="btn btn-primary w-full py-4 text-lg shadow-lg motion-safe:hover:translate-y-[-2px] transition"
                                         >
                                             {loading ? (
                                                 <span role="status">

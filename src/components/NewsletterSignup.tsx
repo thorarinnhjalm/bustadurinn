@@ -66,12 +66,12 @@ export default function NewsletterSignup({ variant = 'full' }: NewsletterSignupP
                         placeholder="Netfangið þitt"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3.5 text-white placeholder:text-stone-300 focus:outline-none focus:ring-2 focus:ring-amber/50 focus:bg-white/15 transition-all duration-300"
+                        className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3.5 text-white placeholder:text-stone-300 focus:outline-none focus:ring-2 focus:ring-amber/50 focus:bg-white/15 transition duration-300"
                     />
                     <button
                         type="submit"
                         disabled={status === 'loading'}
-                        className="absolute right-2 top-2 p-2 bg-amber text-charcoal rounded-lg hover:bg-amber-dark transition-all duration-300 disabled:opacity-50 shadow-lg active:scale-95"
+                        className="absolute right-2 top-2 p-2 bg-amber text-charcoal rounded-lg hover:bg-amber-dark transition duration-300 disabled:opacity-50 shadow-lg active:scale-95"
                         aria-label="Skrá mig"
                     >
                         {status === 'loading' ? <Loader2 aria-hidden="true" className="w-5 h-5 animate-spin" /> : <ArrowRight aria-hidden="true" className="w-5 h-5" />}

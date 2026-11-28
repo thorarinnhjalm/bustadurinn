@@ -144,7 +144,7 @@ export default function SetupProgress({ house, onShowWalkthrough }: SetupProgres
                 className="h-2 bg-stone-100 rounded-full overflow-hidden mb-4"
             >
                 <div
-                    className="h-full bg-gradient-to-r from-amber to-amber-500 rounded-full transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-amber to-amber-500 rounded-full transition-[width] duration-500"
                     style={{ width: `${percentage}%` }}
                 />
             </div>

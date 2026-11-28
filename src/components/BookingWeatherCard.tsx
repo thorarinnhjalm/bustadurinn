@@ -108,7 +108,7 @@ export default function BookingWeatherCard({
 
     return (
         <div
-            className={`relative overflow-hidden rounded-2xl border border-stone-200/50 bg-gradient-to-br ${getGradientForWeather()} p-6 shadow-lg hover:shadow-xl transition-all duration-500 backdrop-blur-sm`}
+            className={`relative overflow-hidden rounded-2xl border border-stone-200/50 bg-gradient-to-br ${getGradientForWeather()} p-6 shadow-lg hover:shadow-xl transition duration-500 backdrop-blur-sm`}
         >
             {/* Decorative gradient orbs */}
             <div className="absolute top-0 right-0 w-40 h-40 bg-amber/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
@@ -142,7 +142,7 @@ export default function BookingWeatherCard({
                 {/* Road Conditions */}
                 {roadConditions.length > 0 && (
                     <div className="bg-white/60 backdrop-blur-sm rounded-xl p-4 mb-4 border border-white/50 shadow-sm">
-                        <h4 className="text-xs font-bold text-stone-600 uppercase tracking-wider mb-2 flex items-center gap-1">
+                        <h4 className="text-xs font-bold text-stone-600 mb-2 flex items-center gap-1">
                             <span aria-hidden="true">🚗</span> Vegaastand
                         </h4>
                         <div className="space-y-2">
@@ -179,7 +179,7 @@ export default function BookingWeatherCard({
                         return (
                             <div
                                 key={idx}
-                                className="bg-white/70 backdrop-blur-sm rounded-xl p-3 text-center border border-white/60 transition-all duration-300 motion-safe:hover:scale-105"
+                                className="bg-white/70 backdrop-blur-sm rounded-xl p-3 text-center border border-white/60 transition duration-300 motion-safe:hover:scale-105"
                             >
                                 <p className="text-xs font-bold text-stone-600 mb-2 capitalize">
                                     {label}

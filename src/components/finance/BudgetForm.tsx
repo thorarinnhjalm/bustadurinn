@@ -75,7 +75,7 @@ export default function BudgetForm({ onSave, onCancel, members = [] }: BudgetFor
                     type="button"
                     aria-pressed={type === 'expense'}
                     onClick={() => setType('expense')}
-                    className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all flex items-center justify-center gap-2 ${type === 'expense'
+                    className={`flex-1 py-2 px-4 rounded-lg font-medium transition flex items-center justify-center gap-2 ${type === 'expense'
                         ? 'bg-red-500 text-white'
                         : 'bg-white text-grey-mid hover:bg-bone'
                         }`}
@@ -87,7 +87,7 @@ export default function BudgetForm({ onSave, onCancel, members = [] }: BudgetFor
                     type="button"
                     aria-pressed={type === 'income'}
                     onClick={() => setType('income')}
-                    className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all flex items-center justify-center gap-2 ${type === 'income'
+                    className={`flex-1 py-2 px-4 rounded-lg font-medium transition flex items-center justify-center gap-2 ${type === 'income'
                         ? 'bg-green-500 text-white'
                         : 'bg-white text-grey-mid hover:bg-bone'
                         }`}

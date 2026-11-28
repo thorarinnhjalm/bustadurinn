@@ -210,7 +210,7 @@ export default function ArbokPage() {
                             this wrapper — so the heading needs its own light
                             colour class to be readable over the photo. */}
                         <div className="relative p-8 text-bone">
-                            <p className="uppercase tracking-widest text-xs font-medium text-amber mb-2 drop-shadow">
+                            <p className="text-xs font-medium text-amber mb-2 drop-shadow">
                                 Árbók {year}
                             </p>
                             <h2 className="text-4xl md:text-5xl font-serif font-semibold text-bone mb-0 drop-shadow-lg">

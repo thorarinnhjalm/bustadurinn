@@ -44,14 +44,14 @@ export default function BookingDetailModal({ isOpen, onClose, booking, currentHo
                     <div className="space-y-6">
                         <div className="grid grid-cols-2 gap-4">
                             <div className="bg-stone-50 p-4 rounded-xl">
-                                <p className="text-xs text-stone-500 font-bold uppercase tracking-wider mb-1">Hver</p>
+                                <p className="text-xs text-stone-500 font-bold mb-1">Hver</p>
                                 <div className="flex items-center gap-2 font-medium text-[#1a1a1a]">
                                     <User size={16} className="text-amber" />
                                     {booking.user_name || 'Óþekktur'}
                                 </div>
                             </div>
                             <div className="bg-stone-50 p-4 rounded-xl">
-                                <p className="text-xs text-stone-500 font-bold uppercase tracking-wider mb-1">Lengd</p>
+                                <p className="text-xs text-stone-500 font-bold mb-1">Lengd</p>
                                 <div className="flex items-center gap-2 font-medium text-[#1a1a1a]">
                                     <Clock size={16} className="text-amber" />
                                     {nights} nætur

@@ -214,7 +214,7 @@ export default function ContactsSubTab({ stats, setStats, actionLoading, setActi
                                 {/* Previous Replies */}
                                 {replyingTo.replies && replyingTo.replies.length > 0 && (
                                     <div className="pl-6 border-l-2 border-stone-200 space-y-4">
-                                        <h5 className="text-xs font-bold text-stone-500 uppercase tracking-widest">Samskiptasaga</h5>
+                                        <h5 className="text-xs font-bold text-stone-500">Samskiptasaga</h5>
                                         {replyingTo.replies.map((reply, idx) => (
                                             <div key={idx} className={`text-sm p-3 rounded-lg ${reply.is_admin_reply ? 'bg-blue-50 ml-4' : 'bg-stone-50 mr-4'}`}>
                                                 <div className="flex justify-between text-xs text-stone-500 mb-1">
@@ -229,7 +229,7 @@ export default function ContactsSubTab({ stats, setStats, actionLoading, setActi
 
                                 {/* Reply Form */}
                                 <div>
-                                    <label htmlFor={replyTextId} className="text-xs font-bold text-stone-500 uppercase mb-2 block">Svar</label>
+                                    <label htmlFor={replyTextId} className="text-xs font-bold text-stone-500 mb-2 block">Svar</label>
                                     <textarea
                                         id={replyTextId}
                                         className="w-full h-40 p-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-amber focus:border-transparent font-sans"

@@ -171,11 +171,11 @@ export default function HouseSettings({
                 <div className="space-y-6">
                     {/* MAIN IMAGE */}
                     <div>
-                        <h3 className="text-sm font-bold uppercase tracking-wider text-stone-500 mb-3">Aðalmynd</h3>
+                        <h3 className="text-sm font-bold text-stone-500 mb-3">Aðalmynd</h3>
                         {house.image_url ? (
                             <div className="relative aspect-video rounded-lg overflow-hidden border border-stone-200 group">
                                 <img loading="lazy" src={house.image_url} alt={`Mynd af ${house.name}`} className="w-full h-full object-cover" />
-                                <label htmlFor={`${baseId}-main-replace`} className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 border border-stone-200 cursor-pointer hover:bg-white transition-all shadow-sm opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 focus-within:ring-2 focus-within:ring-charcoal">
+                                <label htmlFor={`${baseId}-main-replace`} className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 border border-stone-200 cursor-pointer hover:bg-white transition shadow-sm opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 focus-within:ring-2 focus-within:ring-charcoal">
                                     <span className="flex items-center gap-2">
                                         <Upload className="w-3 h-3" aria-hidden="true" /> Skipta um mynd
                                     </span>
@@ -201,7 +201,7 @@ export default function HouseSettings({
                     {/* GALLERY */}
                     <div className="pt-6 border-t border-stone-100">
                         <div className="flex justify-between items-center mb-4">
-                            <h3 className="text-sm font-bold uppercase tracking-wider text-stone-500">Gallerí</h3>
+                            <h3 className="text-sm font-bold text-stone-500">Gallerí</h3>
                             <label htmlFor={`${baseId}-gallery-add`} className="relative text-xs font-bold text-amber-ink hover:underline cursor-pointer flex items-center gap-1.5 focus-within:ring-2 focus-within:ring-charcoal">
                                 <Plus className="w-3.5 h-3.5" aria-hidden="true" /> Bæta við myndum
                                 <input id={`${baseId}-gallery-add`} type="file" accept="image/*" onChange={(e) => {
@@ -227,9 +227,9 @@ export default function HouseSettings({
                             ))}
 
                             {/* ADD BOX */}
-                            <label htmlFor={`${baseId}-gallery-box`} className="relative aspect-square border-2 border-dashed border-stone-200 rounded-lg flex flex-col items-center justify-center cursor-pointer hover:border-amber hover:bg-amber-50/30 transition-all text-stone-500 focus-within:ring-2 focus-within:ring-charcoal">
+                            <label htmlFor={`${baseId}-gallery-box`} className="relative aspect-square border-2 border-dashed border-stone-200 rounded-lg flex flex-col items-center justify-center cursor-pointer hover:border-amber hover:bg-amber-50/30 transition text-stone-500 focus-within:ring-2 focus-within:ring-charcoal">
                                 <Plus size={20} aria-hidden="true" />
-                                <span className="text-[10px] font-bold mt-1 uppercase tracking-tight">Ný mynd</span>
+                                <span className="text-[10px] font-bold mt-1 tracking-tight">Ný mynd</span>
                                 <input id={`${baseId}-gallery-box`} type="file" accept="image/*" onChange={(e) => {
                                     setCropMode('gallery');
                                     onImageSelect(e, 'gallery');
@@ -266,7 +266,7 @@ export default function HouseSettings({
                             <label htmlFor={`${baseId}-address`} className="label">
                                 Heimilisfang & Staðsetning
                                 {houseForm.lat === 0 && (
-                                    <span className="ml-2 text-[10px] bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-sans font-medium uppercase tracking-wide">
+                                    <span className="ml-2 text-[10px] bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-sans font-medium">
                                         Vantar GPS
                                     </span>
                                 )}
@@ -277,7 +277,7 @@ export default function HouseSettings({
                                     onClick={() => setIsEditingLocation(!isEditingLocation)}
                                     aria-pressed={isEditingLocation}
                                     aria-label={isEditingLocation ? 'Loka breytingu á staðsetningu' : 'Breyta staðsetningu'}
-                                    className={`text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all ${isEditingLocation
+                                    className={`text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition ${isEditingLocation
                                         ? 'bg-[#e8b058] text-charcoal hover:bg-[#d4a04d]'
                                         : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                                         }`}
@@ -334,7 +334,7 @@ export default function HouseSettings({
                                                 <span className="font-medium">{suggestion.description}</span>
                                             </span>
                                             {suggestion.source === 'hms' && (
-                                                <span className="text-[10px] bg-green-50 text-green-700 px-1.5 py-0.5 rounded border border-green-200 font-bold uppercase">HMS</span>
+                                                <span className="text-[10px] bg-green-50 text-green-700 px-1.5 py-0.5 rounded border border-green-200 font-bold">HMS</span>
                                             )}
                                         </button>
                                     </li>
@@ -456,7 +456,7 @@ export default function HouseSettings({
                                                         <label
                                                             key={member.uid}
                                                             htmlFor={`${baseId}-viewer-${member.uid}`}
-                                                            className={`flex items-center justify-between p-2.5 rounded-lg border cursor-pointer transition-all focus-within:ring-2 focus-within:ring-charcoal ${canView
+                                                            className={`flex items-center justify-between p-2.5 rounded-lg border cursor-pointer transition focus-within:ring-2 focus-within:ring-charcoal ${canView
                                                                 ? 'bg-white border-green-500 shadow-sm'
                                                                 : 'bg-transparent border-transparent hover:bg-stone-100 hover:border-stone-200'
                                                                 }`}
@@ -483,7 +483,7 @@ export default function HouseSettings({
                                                                 </div>
                                                                 <div className="text-sm font-medium text-stone-700">{member.name || member.email}</div>
                                                             </div>
-                                                            <div aria-hidden="true" className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${canView ? 'bg-green-500 border-green-500' : 'border-stone-300'}`}>
+                                                            <div aria-hidden="true" className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition ${canView ? 'bg-green-500 border-green-500' : 'border-stone-300'}`}>
                                                                 {canView && <CheckCircle size={12} className="text-white" />}
                                                             </div>
                                                         </label>
@@ -530,7 +530,7 @@ export default function HouseSettings({
                                                 : [...houseForm.amenities, item.id];
                                             setHouseForm({ ...houseForm, amenities: newAmenities });
                                         }}
-                                        className={`flex items-center gap-3 p-3 rounded-xl border transition-all text-left ${active
+                                        className={`flex items-center gap-3 p-3 rounded-xl border transition text-left ${active
                                                 ? 'bg-amber/5 border-amber/30 text-amber-900 shadow-sm'
                                                 : 'bg-stone-50 border-stone-100 text-stone-600 hover:border-stone-200'
                                             }`}
@@ -557,7 +557,7 @@ export default function HouseSettings({
                                     onClick={() => setEditLang('is')}
                                     aria-pressed={editLang === 'is'}
                                     aria-label="Ís, íslenska"
-                                    className={`px-3 py-1.5 rounded text-xs font-bold transition-all ${editLang === 'is'
+                                    className={`px-3 py-1.5 rounded text-xs font-bold transition ${editLang === 'is'
                                             ? 'bg-white text-charcoal shadow-sm'
                                             : 'text-grey-mid hover:text-stone-700'
                                         }`}
@@ -569,7 +569,7 @@ export default function HouseSettings({
                                     onClick={() => setEditLang('en')}
                                     aria-pressed={editLang === 'en'}
                                     aria-label="En, enska"
-                                    className={`px-3 py-1.5 rounded text-xs font-bold transition-all ${editLang === 'en'
+                                    className={`px-3 py-1.5 rounded text-xs font-bold transition ${editLang === 'en'
                                             ? 'bg-white text-charcoal shadow-sm'
                                             : 'text-grey-mid hover:text-stone-700'
                                         }`}
@@ -711,7 +711,7 @@ export default function HouseSettings({
                                 <label
                                     key={mode.id}
                                     htmlFor={`${baseId}-mode-${mode.id}`}
-                                    className={`flex items-start gap-4 p-4 rounded-xl border cursor-pointer transition-all ${houseForm.holiday_mode === mode.id
+                                    className={`flex items-start gap-4 p-4 rounded-xl border cursor-pointer transition ${houseForm.holiday_mode === mode.id
                                             ? 'bg-amber/5 border-amber/30'
                                             : 'bg-stone-50 border-stone-100 hover:border-stone-200'
                                         }`}
@@ -891,7 +891,7 @@ export default function HouseSettings({
                     <div className="flex justify-end pt-6">
                         <button
                             type="submit"
-                            className="btn btn-primary btn-lg px-8 flex items-center gap-3 shadow-lg hover:shadow-xl transition-all disabled:opacity-50"
+                            className="btn btn-primary btn-lg px-8 flex items-center gap-3 shadow-lg hover:shadow-xl transition disabled:opacity-50"
                             disabled={!isManager || isSaving}
                         >
                             {isSaving ? (

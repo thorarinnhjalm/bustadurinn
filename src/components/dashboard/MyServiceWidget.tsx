@@ -46,7 +46,7 @@ export default function MyServiceWidget() {
                     </div>
                     <div>
                         <h3 className="font-serif font-bold text-lg text-charcoal">Mín Þjónusta</h3>
-                        <p className="text-xs text-grey-mid uppercase tracking-wider font-bold">Verktakaskráning</p>
+                        <p className="text-xs text-grey-mid font-bold">Verktakaskráning</p>
                     </div>
                 </div>
                 <div className={`px-2 py-1 rounded text-xs font-bold ${provider.status === 'active' ? 'bg-green-100 text-green-700' : provider.status === 'pending' ? 'bg-amber/20 text-charcoal' : 'bg-red-100 text-red-700'

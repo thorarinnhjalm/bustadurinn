@@ -54,7 +54,7 @@ export default function Toggle({ label, description, checked, onChange, disabled
 
     return (
         <div
-            className={`flex items-start justify-between p-4 rounded-xl border transition-all ${checked
+            className={`flex items-start justify-between p-4 rounded-xl border transition ${checked
                 ? 'bg-amber/5 border-amber/20'
                 : 'bg-stone-50 border-stone-100'
                 } ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}

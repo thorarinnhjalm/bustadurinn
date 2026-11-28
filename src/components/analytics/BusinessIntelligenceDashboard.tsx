@@ -91,7 +91,7 @@ const MetricCard = ({
                 )}
             </div>
             <div className="space-y-1">
-                <p className="text-stone-500 text-xs font-medium uppercase tracking-wider">{title}</p>
+                <p className="text-stone-500 text-xs font-medium">{title}</p>
                 <p className="text-3xl font-serif font-bold text-charcoal">{formatValue()}</p>
             </div>
         </div>
@@ -130,7 +130,7 @@ const HealthScoreCard = ({
                         aria-label={`${label}: ${count} af ${total} (${percentage.toFixed(0)}%)`}
                     >
                         <div
-                            className={`h-full ${color} transition-all duration-500`}
+                            className={`h-full ${color} transition-[width] duration-500`}
                             style={{ width: `${percentage}%` }}
                         />
                     </div>
@@ -239,7 +239,7 @@ export default function BusinessIntelligenceDashboard({ allHouses, allUsers, all
 
             {/* Growth Metrics */}
             <section>
-                <h3 className="text-sm font-bold text-stone-500 uppercase tracking-wider mb-4">📈 Vaxtarmælingar</h3>
+                <h3 className="text-sm font-bold text-stone-500 mb-4">📈 Vaxtarmælingar</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <MetricCard
                         title="Hús alls"
@@ -270,7 +270,7 @@ export default function BusinessIntelligenceDashboard({ allHouses, allUsers, all
 
             {/* Engagement Metrics */}
             <section>
-                <h3 className="text-sm font-bold text-stone-500 uppercase tracking-wider mb-4">🎯 Notkunarmælingar</h3>
+                <h3 className="text-sm font-bold text-stone-500 mb-4">🎯 Notkunarmælingar</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <MetricCard
                         title="Meðalaldur húsa"
@@ -300,7 +300,7 @@ export default function BusinessIntelligenceDashboard({ allHouses, allUsers, all
 
             {/* Health Score */}
             <section>
-                <h3 className="text-sm font-bold text-stone-500 uppercase tracking-wider mb-4">🏥 Heilsuskor húsa</h3>
+                <h3 className="text-sm font-bold text-stone-500 mb-4">🏥 Heilsuskor húsa</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <HealthScoreCard
                         label="Heilbrigð hús"

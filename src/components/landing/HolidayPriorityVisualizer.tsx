@@ -38,7 +38,7 @@ export default function HolidayPriorityVisualizer() {
     const result = checkResult();
 
     return (
-        <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-stone-100 max-w-lg mx-auto transform transition-all motion-safe:hover:scale-[1.02]">
+        <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-stone-100 max-w-lg mx-auto transform transition motion-safe:hover:scale-[1.02]">
             <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-full bg-amber/10 flex items-center justify-center text-amber-ink">
                     <Calendar aria-hidden="true" className="w-5 h-5" />
@@ -49,7 +49,7 @@ export default function HolidayPriorityVisualizer() {
             <div className="space-y-6">
                 {/* Step 1: Select Holiday */}
                 <div>
-                    <p id={holidayLabelId} className="block text-sm font-medium text-stone-500 mb-2 uppercase tracking-wide">1. Veldu stórhelgi</p>
+                    <p id={holidayLabelId} className="block text-sm font-medium text-stone-600 mb-2">1. Veldu stórhelgi</p>
                     <div role="group" aria-labelledby={holidayLabelId} className="grid grid-cols-2 gap-2">
                         {HOLIDAYS.map(holiday => (
                             <button
@@ -57,7 +57,7 @@ export default function HolidayPriorityVisualizer() {
                                 type="button"
                                 aria-pressed={selectedHoliday === holiday}
                                 onClick={() => { setSelectedHoliday(holiday); setLastTurn(null); }}
-                                className={`py-2 px-3 rounded-lg text-sm font-medium transition-all ${selectedHoliday === holiday
+                                className={`py-2 px-3 rounded-lg text-sm font-medium transition ${selectedHoliday === holiday
                                     ? 'bg-charcoal text-white shadow-md'
                                     : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                                     }`}
@@ -70,7 +70,7 @@ export default function HolidayPriorityVisualizer() {
 
                 {/* Step 2: Last Turn Question */}
                 <div className={`transition-opacity duration-300 ${selectedHoliday ? 'opacity-100' : 'opacity-50'}`}>
-                    <p id={lastTurnLabelId} className="block text-sm font-medium text-stone-500 mb-2 uppercase tracking-wide">
+                    <p id={lastTurnLabelId} className="block text-sm font-medium text-stone-600 mb-2">
                         2. Hvenær fékkst þú {selectedHoliday} síðast?
                     </p>
                     <div role="group" aria-labelledby={lastTurnLabelId} className="flex flex-col sm:flex-row gap-3">
@@ -80,7 +80,7 @@ export default function HolidayPriorityVisualizer() {
                                 type="button"
                                 aria-pressed={lastTurn === option.id}
                                 onClick={() => setLastTurn(option.id)}
-                                className={`flex-1 py-3 px-4 rounded-xl border-2 transition-all flex items-center justify-center gap-2 text-sm ${lastTurn === option.id
+                                className={`flex-1 py-3 px-4 rounded-xl border-2 transition flex items-center justify-center gap-2 text-sm ${lastTurn === option.id
                                     ? 'border-amber bg-amber/5 text-charcoal font-bold'
                                     : 'border-stone-200 hover:border-amber/50 text-stone-600'
                                     }`}
@@ -92,7 +92,7 @@ export default function HolidayPriorityVisualizer() {
                 </div>
 
                 {/* Result Display */}
-                <div role="status" className={`mt-6 rounded-xl p-5 transition-all duration-500 overflow-hidden ${result ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 h-0 p-0'
+                <div role="status" className={`mt-6 rounded-xl p-5 transition duration-500 overflow-hidden ${result ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 h-0 p-0'
                     } ${result?.topOfQueue ? 'bg-green-50 border border-green-100' : 'bg-amber/5 border border-amber/20'
                     }`}>
                     {result && (

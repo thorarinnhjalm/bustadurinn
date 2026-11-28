@@ -218,7 +218,7 @@ export default function HousesSubTab({ stats, setStats, actionLoading, setAction
                                 </p>
                             </div>
                             <div className="text-sm mb-4">
-                                <p className="text-[10px] text-stone-500 font-bold uppercase tracking-wider mb-0.5">Stjórnandi</p>
+                                <p className="text-[10px] text-stone-500 font-bold mb-0.5">Stjórnandi</p>
                                 <p className="font-medium truncate">{stats.allUsers.find(u => u.uid === house.manager_id)?.email || '—'}</p>
                             </div>
                             <div className="flex gap-2 pt-3 border-t border-stone-100">
@@ -268,7 +268,7 @@ export default function HousesSubTab({ stats, setStats, actionLoading, setAction
                     >
                             <div className="space-y-4">
                                 <div>
-                                    <label htmlFor={houseNameId} className="text-xs font-bold text-stone-500 uppercase">Nafn húss</label>
+                                    <label htmlFor={houseNameId} className="text-xs font-bold text-stone-500">Nafn húss</label>
                                     <input
                                         id={houseNameId}
                                         type="text"
@@ -278,7 +278,7 @@ export default function HousesSubTab({ stats, setStats, actionLoading, setAction
                                     />
                                 </div>
                                 <div className="relative">
-                                    <label htmlFor={houseAddressId} className="text-xs font-bold text-stone-500 uppercase">Heimilisfang (HMS Leit)</label>
+                                    <label htmlFor={houseAddressId} className="text-xs font-bold text-stone-500">Heimilisfang (HMS Leit)</label>
                                     <input
                                         id={houseAddressId}
                                         type="text"
@@ -299,7 +299,7 @@ export default function HousesSubTab({ stats, setStats, actionLoading, setAction
                                                     onClick={() => selectCMSAddress(item)}
                                                 >
                                                     <span className="font-medium text-stone-700 group-hover:text-charcoal">{formatHMSAddress(item)}</span>
-                                                    <span className="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded border border-green-200 font-bold uppercase">HMS</span>
+                                                    <span className="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded border border-green-200 font-bold">HMS</span>
                                                 </button>
                                             ))}
                                         </div>
@@ -310,7 +310,7 @@ export default function HousesSubTab({ stats, setStats, actionLoading, setAction
                                     </div>
                                 </div>
                                 <div>
-                                    <label htmlFor={houseManagerId} className="text-xs font-bold text-stone-500 uppercase">Stjórnandi (UID)</label>
+                                    <label htmlFor={houseManagerId} className="text-xs font-bold text-stone-500">Stjórnandi (UID)</label>
                                     <input
                                         id={houseManagerId}
                                         type="text"
@@ -320,7 +320,7 @@ export default function HousesSubTab({ stats, setStats, actionLoading, setAction
                                     />
                                 </div>
                                 <div>
-                                    <span className="text-xs font-bold text-stone-500 uppercase">Staða</span>
+                                    <span className="text-xs font-bold text-stone-500">Staða</span>
                                     <p className="mt-1 text-sm font-medium text-green-700 bg-green-50 border border-green-200 rounded px-3 py-2">Frítt (öll hús)</p>
                                 </div>
                             </div>

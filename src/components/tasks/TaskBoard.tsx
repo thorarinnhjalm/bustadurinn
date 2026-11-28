@@ -60,7 +60,7 @@ export default function TaskBoard({ tasks, onStatusChange, onDelete }: TaskBoard
                             <div aria-hidden="true" className={`w-3 h-3 rounded-full ${col.id === 'completed' ? 'bg-green-500' :
                                 col.id === 'in_progress' ? 'bg-amber' : 'bg-grey-mid'
                                 }`} />
-                            <h3 className="mb-0 font-sans text-xs font-semibold uppercase tracking-widest text-grey-mid">{col.label}</h3>
+                            <h3 className="mb-0 font-sans text-xs font-semibold text-grey-mid">{col.label}</h3>
                             <span className="text-xs text-grey-mid bg-white px-2 py-0.5 rounded-full border border-grey-warm">
                                 {getColumnTasks(col.id).length}
                             </span>
@@ -76,7 +76,7 @@ export default function TaskBoard({ tasks, onStatusChange, onDelete }: TaskBoard
                                 onDragStart={(e) => handleDragStart(e, task.id)}
                                 className={`
                                     bg-white p-4 rounded-lg shadow-sm border border-grey-warm 
-                                    cursor-grab active:cursor-grabbing hover:shadow-md transition-all
+                                    cursor-grab active:cursor-grabbing hover:shadow-md transition
                                     ${draggedTaskId === task.id ? 'opacity-50' : 'opacity-100'}
                                 `}
                             >

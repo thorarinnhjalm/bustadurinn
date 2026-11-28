@@ -218,7 +218,7 @@ export default function MembersTab({
                 {/* Pending Invitations */}
                 {invitations.length > 0 && (
                     <div className="mt-6 border-t border-stone-100 pt-4">
-                        <h3 className="text-sm font-bold text-stone-500 uppercase tracking-wider mb-2">Í bið</h3>
+                        <h3 className="text-sm font-bold text-stone-500 mb-2">Í bið</h3>
                         <div className="space-y-2">
                             {invitations.map(invite => (
                                 <div key={invite.id} className="flex items-center justify-between p-3 border border-stone-200 border-dashed rounded-lg bg-stone-50">
@@ -254,7 +254,7 @@ export default function MembersTab({
 
                         {/* Email Invite Form */}
                         <div className="bg-bone p-4 rounded-lg mb-4 border border-stone-200">
-                            <label htmlFor={`${baseId}-invite-email`} className="label text-xs uppercase text-grey-mid">Bjóða með tölvupósti</label>
+                            <label htmlFor={`${baseId}-invite-email`} className="label text-xs text-grey-mid">Bjóða með tölvupósti</label>
                             <div className="flex gap-2">
                                 <input
                                     id={`${baseId}-invite-email`}
@@ -282,7 +282,7 @@ export default function MembersTab({
                         <div className="bg-bone p-4 rounded-lg flex flex-col gap-4">
                             {house.invite_code ? (
                                 <div>
-                                    <label htmlFor={`${baseId}-invite-link`} className="label text-xs uppercase text-grey-mid">Boðshlekkur</label>
+                                    <label htmlFor={`${baseId}-invite-link`} className="label text-xs text-grey-mid">Boðshlekkur</label>
                                     <div className="flex gap-2">
                                         <input
                                             id={`${baseId}-invite-link`}

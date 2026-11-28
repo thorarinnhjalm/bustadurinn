@@ -146,7 +146,7 @@ export default function LandingPage() {
         >
 
             {/* Hero Section */}
-            <section className="relative flex flex-col justify-center pt-12 pb-24 lg:pt-20 lg:pb-32">
+            <section className="relative overflow-x-clip flex flex-col justify-center pt-12 pb-24 lg:pt-20 lg:pb-32">
                 {/* Background Decor - Mesh Gradient - Optimized */}
                 <div className="absolute inset-0 bg-[#FDFCF8] overflow-hidden pointer-events-none">
                     <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-gradient-to-br from-amber/20 to-transparent rounded-full blur-[80px] opacity-60 translate-z-0 will-change-transform"></div>
@@ -157,14 +157,6 @@ export default function LandingPage() {
                     <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
                         {/* Text Content */}
                         <div className="w-full lg:w-1/2 relative">
-                            {/* Badge */}
-                            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-8 animate-fade-in">
-                                <div className="inline-flex items-center gap-2 bg-white/60 text-stone-600 border border-stone-200/50 px-4 py-1.5 rounded-full text-xs font-medium backdrop-blur-md shadow-sm">
-                                    <Sparkles aria-hidden="true" className="w-3 h-3 text-amber-ink" />
-                                    Ný kynslóð af bústaðakerfi
-                                </div>
-                            </div>
-
                             <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-serif font-medium leading-[1.1] mb-8 text-charcoal tracking-tight">
                                 Sumarbústaðurinn, <br />
                                 <span className="text-amber-ink italic">eins og hann á að vera.</span>
@@ -177,20 +169,17 @@ export default function LandingPage() {
                             <div className="flex flex-col sm:flex-row gap-4 mb-12">
                                 <Link
                                     to="/signup"
-                                    className="btn btn-primary bg-charcoal hover:bg-black text-white text-lg px-8 py-4 h-auto shadow-[0_10px_30px_rgba(0,0,0,0.15)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] transform motion-safe:hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3 rounded-2xl group border-0"
+                                    className="btn btn-primary bg-charcoal hover:bg-black text-white text-lg px-8 py-4 h-auto shadow-[0_10px_30px_rgba(0,0,0,0.15)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] transform motion-safe:hover:-translate-y-1 transition duration-300 flex items-center justify-center gap-3 rounded-2xl group border-0"
                                 >
                                     <div className="bg-white/10 p-2 rounded-full group-hover:bg-amber group-hover:text-charcoal transition-colors">
                                         <Home aria-hidden="true" className="w-5 h-5" />
                                     </div>
-                                    <div className="text-left">
-                                        <div className="text-xs text-white/60 font-medium uppercase tracking-wider">Byrjaðu strax</div>
-                                        <div className="font-bold">Stofna aðgang — ókeypis</div>
-                                    </div>
+                                    <span className="font-bold">Stofna aðgang — ókeypis</span>
                                 </Link>
 
                                 <Link
                                     to="/prufa"
-                                    className="btn btn-secondary bg-white/50 backdrop-blur-md border border-white/60 hover:bg-white text-stone-600 hover:text-charcoal text-lg px-8 py-4 h-auto shadow-sm hover:shadow-md transition-all rounded-2xl flex items-center justify-center gap-2"
+                                    className="btn btn-secondary bg-white/50 backdrop-blur-md border border-white/60 hover:bg-white text-stone-600 hover:text-charcoal text-lg px-8 py-4 h-auto shadow-sm hover:shadow-md transition rounded-2xl flex items-center justify-center gap-2"
                                 >
                                     <Sparkles aria-hidden="true" className="w-5 h-5 opacity-60" />
                                     Skoða prufu-útgáfu (Engin skráning)
@@ -216,9 +205,9 @@ export default function LandingPage() {
                         {/* Hero Visual - Phone Mockup */}
                         <div aria-hidden="true" className="w-full lg:w-1/2 relative perspective-1000 hidden lg:block">
                             {/* Blobs */}
-                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-amber/10 rounded-full blur-3xl -z-10 motion-safe:animate-pulse-slow"></div>
+                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-amber/10 rounded-full blur-3xl -z-10"></div>
 
-                            <div className="relative transform rotate-y-[-5deg] rotate-x-[5deg] motion-safe:hover:rotate-0 transition-all duration-700 ease-out z-10">
+                            <div className="relative transform rotate-y-[-5deg] rotate-x-[5deg] motion-safe:hover:rotate-0 transition duration-700 ease-out z-10">
                                 {/* Use a placeholder frame if no image, or a nice CSS mock */}
                                 <div className="relative mx-auto border-gray-800 dark:border-gray-800 bg-gray-800 border-[14px] rounded-[2.5rem] h-[600px] w-[300px] shadow-xl">
                                     <div className="w-[148px] h-[18px] bg-gray-800 top-0 rounded-b-[1rem] left-1/2 -translate-x-1/2 absolute"></div>
@@ -278,7 +267,7 @@ export default function LandingPage() {
                                 </div>
 
                                 {/* Floating Badges - Outside Phone */}
-                                <div className="absolute right-0 top-24 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/50 motion-safe:animate-float w-56 z-20">
+                                <div className="absolute right-0 top-24 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/50 w-56 z-20">
                                     <div className="flex items-center gap-3">
                                         <div className="w-10 h-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center">
                                             <CheckCircle2 size={20} />
@@ -290,7 +279,7 @@ export default function LandingPage() {
                                     </div>
                                 </div>
 
-                                <div className="absolute left-12 bottom-32 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/50 motion-safe:animate-float-delayed w-64 z-20">
+                                <div className="absolute left-12 bottom-32 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/50 w-64 z-20">
                                     <div className="flex items-center gap-3">
                                         <div className="w-10 h-10 rounded-full bg-amber/10 text-amber flex items-center justify-center">
                                             <Shield className="w-5 h-5" />
@@ -350,10 +339,6 @@ export default function LandingPage() {
             <section className="py-24 bg-white border-y border-stone-100">
                 <div className="container max-w-6xl mx-auto px-6">
                     <div className="text-center mb-16">
-                        <div className="inline-flex items-center gap-2 bg-amber/10 text-amber-800 px-4 py-2 rounded-full text-sm font-bold mb-4">
-                            <Shield aria-hidden="true" className="w-4 h-4" />
-                            <span>Sanngirnisreglan</span>
-                        </div>
                         <h2 className="text-4xl md:text-5xl font-serif mb-6">Hvernig virkar "Sanngirni"?</h2>
                         <p className="text-xl text-stone-500 max-w-2xl mx-auto">
                             Kerfið heldur utan um röðina fyrir stórhelgarnar fjórar — páska, verslunarmannahelgi, jól og áramót — og sýnir hvers réttur er hverju sinni í „Stórhelgar\"-spjaldinu á dagatalinu. Prófaðu að sjá hvernig röðin virkar hér að neðan.
@@ -368,7 +353,6 @@ export default function LandingPage() {
             <section className="py-24 bg-bone">
                 <div className="container max-w-6xl mx-auto px-6">
                     <div className="text-center mb-16">
-                        <div className="text-amber-ink text-xs font-bold uppercase tracking-widest mb-3">Handbókin</div>
                         <h2 className="text-4xl md:text-5xl font-serif mb-4">Allt sem þú þarft að vita um sameignina</h2>
                         <p className="text-xl text-grey-dark max-w-2xl mx-auto">
                             Ítarlegar leiðbeiningar um hvernig best er að reka sumarhús í sameign — frá fyrsta degi.
@@ -429,10 +413,6 @@ export default function LandingPage() {
                 <div className="container max-w-6xl mx-auto px-6 relative z-10">
                     <div className="flex flex-col md:flex-row items-center gap-12">
                         <div className="w-full md:w-1/2">
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber text-charcoal text-sm font-bold mb-6">
-                                <Sparkles aria-hidden="true" className="w-4 h-4" />
-                                <span>Nýtt á Bústaðurinn.is</span>
-                            </div>
                             <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6 leading-tight text-white">
                                 Torgið: <span className="text-amber">Þjónusta</span> við dyrnar
                             </h2>
@@ -568,7 +548,7 @@ export default function LandingPage() {
                                                 <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-stone-400"><Calendar size={14} /></div>
                                             </div>
                                         </div>
-                                        <div className="text-amber-ink text-xs font-bold uppercase tracking-widest mb-1">Góðan daginn</div>
+                                        <div className="text-amber-ink text-xs font-medium mb-1">Góðan daginn</div>
                                         <div className="text-2xl font-serif font-bold text-[#1a1a1a]">Fjölskyldan</div>
                                         <div className="flex gap-2 mt-2 text-xs font-medium text-grey-dark">
                                             <span className="flex items-center gap-1"><Calendar size={12} className="text-amber" /> 12°C</span>
@@ -583,7 +563,7 @@ export default function LandingPage() {
                                         <div className="bg-white p-4 rounded-xl border border-stone-100 shadow-sm relative overflow-hidden">
                                             <div className="absolute top-0 left-0 w-1 h-full bg-amber"></div>
                                             <div className="flex justify-between items-start mb-3">
-                                                <span className="bg-stone-100 text-stone-600 px-2 py-0.5 rounded text-[10px] font-bold uppercase">Eftir 3 daga</span>
+                                                <span className="bg-stone-100 text-stone-600 px-2 py-0.5 rounded text-[10px] font-bold">Eftir 3 daga</span>
                                             </div>
                                             <h4 className="font-serif font-bold text-[#1a1a1a] text-lg mb-1">Jón & Sigga</h4>
                                             <p className="text-xs text-stone-500 mb-3">15. - 17. júlí • Helgarferð</p>
@@ -681,16 +661,6 @@ export default function LandingPage() {
                                     </div>
                                 </li>
                             </ul>
-
-                            <div className="pt-4">
-                                <Link
-                                    to="/signup"
-                                    className="btn btn-primary text-lg px-8 py-4 flex items-center gap-2 group"
-                                >
-                                    Byrjaðu að nota kerfið
-                                    <ArrowRight aria-hidden="true" className="w-5 h-5 motion-safe:group-hover:translate-x-1 transition-transform" />
-                                </Link>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -751,29 +721,8 @@ export default function LandingPage() {
 
 
             {/* Newsletter Section */}
-            <section className="py-24 bg-bone relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-stone-200 to-transparent"></div>
+            <section className="py-20 bg-bone border-t border-stone-100">
                 <div className="container mx-auto px-6">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl md:text-4xl font-serif mb-4">Langar þig að byrja strax?</h2>
-                        <p className="text-stone-500 max-w-xl mx-auto mb-8">
-                            Stofnaðu ókeypis aðgang og sjáðu hvernig kerfið gagnast ykkur. Enginn falinn kostnaður.
-                        </p>
-                        <Link
-                            to="/signup"
-                            className="btn btn-primary mb-12 px-10 py-4 text-lg"
-                        >
-                            Stofna ókeypis aðgang
-                        </Link>
-                        <div className="relative">
-                            <div className="absolute inset-0 flex items-center">
-                                <span className="w-full border-t border-stone-200" />
-                            </div>
-                            <div className="relative flex justify-center text-sm">
-                                <span className="px-4 bg-bone text-stone-500 uppercase tracking-widest font-bold">Eða fylgstu með nýjungum</span>
-                            </div>
-                        </div>
-                    </div>
                     <NewsletterSignup />
                 </div>
             </section>

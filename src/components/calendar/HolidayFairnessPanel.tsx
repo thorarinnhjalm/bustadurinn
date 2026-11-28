@@ -200,7 +200,7 @@ export default function HolidayFairnessPanel({ houseId, ownerIds, onClaimWindow 
                                     )}
 
                                     {priority && historyLine && (
-                                        <p className="text-xs text-grey-mid mt-2 uppercase tracking-widest">
+                                        <p className="text-xs text-grey-mid mt-2">
                                             {historyLine}
                                         </p>
                                     )}

@@ -24,10 +24,8 @@
 
 .rbc-header {
   padding: 10px 8px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: #6b665f;
   background: #fdfcf8;
   border-bottom: 1px solid #e8e4df;
@@ -245,10 +243,8 @@
 
 .rbc-agenda-view table.rbc-agenda-table thead > tr > th {
   padding: 10px 12px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: #6b665f;
   background: #fdfcf8;
   border-bottom: 1px solid #e8e4df;
@@ -279,8 +275,7 @@
 @media (max-width: 768px) {
   .rbc-header {
     padding: 8px 2px;
-    font-size: 10px;
-    letter-spacing: 0.04em;
+    font-size: 12px;
   }
 
   .rbc-date-cell {
@@ -297,4 +292,9 @@
   .rbc-toolbar .rbc-toolbar-label {
     padding: 4px 0;
   }
+}
+
+/* date-fns gives lower-case weekday names ("mán."): sentence case, not all caps */
+.rbc-header::first-letter {
+  text-transform: uppercase;
 }

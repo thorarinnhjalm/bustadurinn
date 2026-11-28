@@ -86,11 +86,11 @@ export default function AuditHealthPanel({
                     <caption className="sr-only">Munaðarlausir notendur</caption>
                     <thead className="bg-stone-50 border-b border-stone-200">
                         <tr>
-                            <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500 uppercase">Stofnað</th>
-                            <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500 uppercase">Netfang</th>
-                            <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500 uppercase">Nafn</th>
-                            <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500 uppercase">Tegund</th>
-                            <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500 uppercase">Aðgerðir</th>
+                            <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500">Stofnað</th>
+                            <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500">Netfang</th>
+                            <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500">Nafn</th>
+                            <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500">Tegund</th>
+                            <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500">Aðgerðir</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-stone-100">
@@ -117,9 +117,9 @@ export default function AuditHealthPanel({
                                     <td className="px-6 py-4 text-sm text-stone-500">{o.displayName || '-'}</td>
                                     <td className="px-6 py-4">
                                         {o.isTest ? (
-                                            <span className="px-2 py-0.5 rounded-full bg-stone-100 text-grey-mid text-[10px] uppercase font-bold tracking-wider">Prufuaðgangur</span>
+                                            <span className="px-2 py-0.5 rounded-full bg-stone-100 text-grey-mid text-[10px] font-bold">Prufuaðgangur</span>
                                         ) : (
-                                            <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 text-[10px] uppercase font-bold tracking-wider">Mögulega raunverulegur notandi</span>
+                                            <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 text-[10px] font-bold">Mögulega raunverulegur notandi</span>
                                         )}
                                     </td>
                                     <td className="px-6 py-4">
@@ -193,10 +193,10 @@ export default function AuditHealthPanel({
                         <caption className="sr-only">Notendur án húss</caption>
                         <thead className="bg-stone-50 border-b border-stone-200">
                             <tr>
-                                <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500 uppercase">Stofnað</th>
-                                <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500 uppercase">Netfang</th>
-                                <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500 uppercase">Nafn</th>
-                                <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500 uppercase">Aðgerðir</th>
+                                <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500">Stofnað</th>
+                                <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500">Netfang</th>
+                                <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500">Nafn</th>
+                                <th scope="col" className="px-6 py-4 text-xs font-bold text-stone-500">Aðgerðir</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-stone-100">

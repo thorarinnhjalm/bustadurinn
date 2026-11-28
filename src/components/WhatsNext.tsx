@@ -79,7 +79,7 @@ export default function WhatsNext({ house, currentUser, bookingsCount, membersCo
                     <Link
                         key={nudge.id}
                         to={nudge.link}
-                        className="w-full flex items-center gap-4 p-3 rounded-xl border border-stone-100 hover:border-amber/30 hover:bg-amber/5 transition-all group text-left"
+                        className="w-full flex items-center gap-4 p-3 rounded-xl border border-stone-100 hover:border-amber/30 hover:bg-amber/5 transition group text-left"
                     >
                         <div className={`w-10 h-10 rounded-full ${nudge.color} flex items-center justify-center flex-shrink-0`}>
                             <nudge.icon size={18} aria-hidden="true" />

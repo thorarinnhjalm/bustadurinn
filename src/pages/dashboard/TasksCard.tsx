@@ -22,7 +22,7 @@ export default function TasksCard({ tasks }: TasksCardProps) {
                     <ChevronRight size={18} aria-hidden="true" />
                 </Link>
             </div>
-            <div className="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm relative overflow-hidden group hover:shadow-lg transition-all duration-300 min-h-[200px]">
+            <div className="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm relative overflow-hidden group hover:shadow-lg transition duration-300 min-h-[200px]">
                 {tasks.length === 0 ? (
                     <div className="h-full flex flex-col items-center justify-center text-center py-6">
                         <div className="w-12 h-12 bg-stone-100 text-stone-400 rounded-full flex items-center justify-center mb-3" aria-hidden="true">

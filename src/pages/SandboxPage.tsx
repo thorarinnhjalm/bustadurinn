@@ -145,7 +145,7 @@ const SandboxFinance = ({ onUnlockRequest }: { onUnlockRequest: (feature: string
 
             <div className="grid md:grid-cols-3 gap-6 mb-8">
                 <div className="bg-charcoal text-white p-6 rounded-xl shadow-lg col-span-2">
-                    <p className="text-stone-400 text-sm font-medium mb-2 uppercase tracking-wide">Staða sjóðs</p>
+                    <p className="text-stone-400 text-sm font-medium mb-2">Staða sjóðs</p>
                     <div className="flex items-baseline gap-2">
                         <h3 className="text-4xl font-mono font-bold tracking-tight">
                             {balance.toLocaleString('is-IS')}
@@ -384,9 +384,7 @@ export default function SandboxPage() {
             `}>
                 <div className="p-6">
                     <BrandLogo size="md" className="text-white" />
-                    <div className="mt-2 text-[10px] bg-amber/20 text-amber inline-block px-2 py-0.5 rounded uppercase tracking-wider font-semibold">
-                        Prufu-hamur
-                    </div>
+                    <p className="mt-2 mb-0 text-sm text-stone-400">Prufu-hamur</p>
                 </div>
 
                 <nav aria-label="Prufuvalmynd" className="px-3 mt-6">
@@ -513,7 +511,6 @@ export default function SandboxPage() {
                 <div className="shrink-0 bg-charcoal text-white border-t border-amber/30 px-4 md:pl-8 md:pr-28 py-3">
                     <div className="max-w-7xl mx-auto flex items-center gap-4 md:gap-8">
                         <div className="flex-1 min-w-0">
-                            <p className="hidden md:block text-amber text-xs font-bold uppercase tracking-widest mb-0.5">Einfaldara líf í sumar</p>
                             <h2 className="text-sm md:text-base font-serif font-semibold text-white mb-0">
                                 Prófaðu kerfið — ókeypis og án skuldbindinga
                             </h2>

@@ -109,7 +109,7 @@ export default function HandbokPage() {
                                 <Link
                                     key={section.id}
                                     to={section.path}
-                                    className="group bg-white border-2 border-stone-200 hover:border-amber hover:shadow-lg rounded-xl p-8 text-left transition-all duration-300"
+                                    className="group bg-white border-2 border-stone-200 hover:border-amber hover:shadow-lg rounded-xl p-8 text-left transition duration-300"
                                 >
                                     <div className={`w-14 h-14 rounded-full ${colorClasses.bg} flex items-center justify-center mb-4 motion-safe:group-hover:scale-110 transition-transform`}>
                                         <Icon aria-hidden="true" className={`w-7 h-7 ${colorClasses.text}`} />

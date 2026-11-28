@@ -64,7 +64,7 @@ export default function ImageUploadModals({
                                 className="w-full bg-stone-200 rounded-full h-3 mb-2 overflow-hidden"
                             >
                                 <div
-                                    className="bg-gradient-to-r from-amber to-orange-500 h-3 rounded-full transition-all duration-300 ease-out"
+                                    className="bg-gradient-to-r from-amber to-orange-500 h-3 rounded-full transition-[width] duration-300 ease-out"
                                     style={{ width: `${uploadProgress}%` }}
                                 />
                             </div>

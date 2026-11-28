@@ -69,7 +69,7 @@ export default function AnalyticsDashboard() {
                             type="button"
                             aria-pressed={period === p}
                             onClick={() => setPeriod(p)}
-                            className={`px-3 py-1 text-xs font-medium rounded-md transition-all ${period === p ? 'bg-white shadow text-charcoal' : 'text-grey-mid hover:text-stone-700'
+                            className={`px-3 py-1 text-xs font-medium rounded-md transition ${period === p ? 'bg-white shadow text-charcoal' : 'text-grey-mid hover:text-stone-700'
                                 }`}
                         >
                             {p === '7d' ? '7 dagar' : p === '30d' ? '30 dagar' : '90 dagar'}
@@ -208,7 +208,7 @@ export default function AnalyticsDashboard() {
                             <div role="region" tabIndex={0} aria-label="Vinsælustu leitarorð (flettu til hliðar)" className="overflow-x-auto">
                                 <table className="w-full text-sm text-left">
                                     <caption className="sr-only">Vinsælustu leitarorð í Google Search</caption>
-                                    <thead className="text-xs text-stone-500 uppercase bg-stone-50">
+                                    <thead className="text-xs text-stone-500 bg-stone-50">
                                         <tr>
                                             <th scope="col" className="px-4 py-2">Leitarorð</th>
                                             <th scope="col" className="px-4 py-2 text-right">Smellir</th>
@@ -244,7 +244,7 @@ function MetricCard({ label, value, icon, trend }: { label: string, value: strin
     return (
         <div className="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between h-24">
             <div className="flex justify-between items-start">
-                <span className="text-xs font-medium text-stone-500 uppercase tracking-widest">{label}</span>
+                <span className="text-xs font-medium text-stone-500">{label}</span>
                 {icon}
             </div>
             <div className="flex items-end justify-between">

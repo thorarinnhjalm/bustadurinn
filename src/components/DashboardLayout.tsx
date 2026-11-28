@@ -99,7 +99,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                     {/* House Switcher Dropdown */}
                     {showHouseSwitcher && userHouses.length > 1 && currentHouse && (
                         <div id={houseSwitcherId} role="group" aria-label="Mín hús" className="absolute top-12 left-0 w-64 bg-white border border-stone-100 rounded-xl shadow-xl p-2 z-50 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 duration-200">
-                            <p aria-hidden="true" className="text-[10px] font-bold text-stone-500 uppercase tracking-widest px-3 py-2">Mín hús</p>
+                            <p aria-hidden="true" className="text-[10px] font-bold text-stone-500 px-3 py-2">Mín hús</p>
                             <div className="space-y-1">
                                 {userHouses.map(house => (
                                     <button
@@ -141,7 +141,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                         <Link
                             to="/super-admin"
                             onClick={() => { setShowHouseSwitcher(false); setShowNotifications(false); }}
-                            className={`${ICON_BTN} w-auto gap-1 px-2 text-stone-500 hover:text-amber-ink text-xs font-bold uppercase tracking-wider`}
+                            className={`${ICON_BTN} w-auto gap-1 px-2 text-stone-500 hover:text-amber-ink text-xs font-bold`}
                             aria-label="Stjórnborð kerfisstjóra"
                         >
                             <Shield size={16} aria-hidden="true" />
@@ -226,7 +226,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                                     <button
                                         type="button"
                                         onClick={markAllAsRead}
-                                        className="text-[10px] font-bold text-amber-ink hover:underline uppercase tracking-wider"
+                                        className="text-[10px] font-bold text-amber-ink hover:underline"
                                     >
                                         Lesa allt
                                     </button>
@@ -268,7 +268,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                                                     {!notif.read && <span className="sr-only">Ólesin tilkynning: </span>}
                                                     <p className="text-sm font-bold text-charcoal leading-tight mb-0.5">{notif.title}</p>
                                                     <p className="text-xs text-stone-500 line-clamp-2">{notif.message}</p>
-                                                    <p className="text-[10px] text-stone-500 mt-1 uppercase font-medium">
+                                                    <p className="text-[10px] text-stone-500 mt-1 font-medium">
                                                         {format(notif.created_at, 'd. MMMM', { locale: is })}
                                                     </p>
                                                 </div>

@@ -115,7 +115,7 @@ export default function GuestPreviewModal({ house, isOpen, onClose }: GuestPrevi
 
                             <div className="space-y-3 mt-8">
                                 <div className="inline-block">
-                                    <p className="text-[#e8b058] text-[10px] font-bold uppercase tracking-widest bg-black/40 backdrop-blur-sm px-2 py-1 rounded-md border border-white/5 inline-block">Velkomin</p>
+                                    <p className="text-[#e8b058] text-[10px] font-bold bg-black/40 backdrop-blur-sm px-2 py-1 rounded-md border border-white/5 inline-block">Velkomin</p>
                                 </div>
                                 <h2 className="font-serif text-4xl md:text-5xl font-bold text-white drop-shadow-xl leading-tight">
                                     Góðan daginn!
@@ -157,7 +157,7 @@ export default function GuestPreviewModal({ house, isOpen, onClose }: GuestPrevi
                                         aria-label={`Afrita lyklakóða ${accessCode}`}
                                         className="block w-full bg-[#1a1a1a] rounded-xl p-4 text-center relative overflow-hidden group cursor-pointer shadow-lg shadow-stone-200"
                                     >
-                                        <p className="text-stone-300 text-[10px] uppercase tracking-widest mb-1">Lyklabox / Kóði</p>
+                                        <p className="text-stone-300 text-[10px] mb-1">Lyklabox / Kóði</p>
                                         <p className="text-white font-mono text-3xl font-bold tracking-[0.2em]">{accessCode}</p>
                                         <div className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 group-hover:text-[#e8b058] transition-colors">
                                             {copied === 'code' ? <span className="text-xs">✓</span> : <Copy size={16} aria-hidden="true" />}
@@ -171,7 +171,7 @@ export default function GuestPreviewModal({ house, isOpen, onClose }: GuestPrevi
                                         {house.wifi_ssid && (
                                             <div className="flex-1 bg-stone-50 rounded-xl p-3 border border-stone-100">
                                                 <div className="flex items-center gap-2 mb-1 text-stone-500">
-                                                    <Wifi size={14} aria-hidden="true" /> <span className="text-[10px] uppercase font-bold">Netið</span>
+                                                    <Wifi size={14} aria-hidden="true" /> <span className="text-[10px] font-bold">Netið</span>
                                                 </div>
                                                 <p className="font-bold text-sm text-[#1a1a1a] truncate">{house.wifi_ssid}</p>
                                             </div>
@@ -184,7 +184,7 @@ export default function GuestPreviewModal({ house, isOpen, onClose }: GuestPrevi
                                                 className="flex-1 text-left bg-stone-50 rounded-xl p-3 border border-stone-100 cursor-pointer hover:border-[#e8b058] transition-colors relative group"
                                             >
                                                 <div className="flex items-center gap-2 mb-1 text-stone-500">
-                                                    <Key size={14} aria-hidden="true" /> <span className="text-[10px] uppercase font-bold">Lykilorð</span>
+                                                    <Key size={14} aria-hidden="true" /> <span className="text-[10px] font-bold">Lykilorð</span>
                                                 </div>
                                                 <p className="font-bold text-sm text-[#1a1a1a] truncate">{house.wifi_password}</p>
                                                 <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
@@ -202,7 +202,7 @@ export default function GuestPreviewModal({ house, isOpen, onClose }: GuestPrevi
                             <div className="bg-white p-1 rounded-2xl shadow-xl shadow-stone-200 border border-stone-100 overflow-hidden">
                                 <div className="px-5 py-4 flex justify-between items-center">
                                     <h3 className="font-serif text-lg font-bold">Myndir</h3>
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">{house.gallery_urls.length} myndir</span>
+                                    <span className="text-[10px] font-bold text-stone-500">{house.gallery_urls.length} myndir</span>
                                 </div>
                                 <div className="grid grid-cols-2 gap-1 p-1">
                                     {house.gallery_urls.slice(0, 4).map((url: string, i: number) => (

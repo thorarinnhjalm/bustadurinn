@@ -18,7 +18,7 @@ export const CalendarMockup = () => (
         </div>
 
         {/* Days Grid */}
-        <div className="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-bold text-grey-mid uppercase tracking-wider">
+        <div className="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-bold text-grey-mid">
             <div>Mán</div><div>Þri</div><div>Mið</div><div>Fim</div><div>Fös</div><div>Lau</div><div>Sun</div>
         </div>
         <div className="grid grid-cols-7 gap-2 flex-1 relative">
@@ -140,7 +140,7 @@ export const FinanceMockup = () => (
         <div>
             <div className="flex items-center gap-2 mb-6 opacity-80">
                 <Wallet className="w-5 h-5 text-amber" />
-                <span className="text-xs font-bold uppercase tracking-widest text-stone-400">Hússjóðurinn</span>
+                <span className="text-xs font-bold text-stone-400">Hússjóðurinn</span>
             </div>
 
             <div className="text-5xl font-serif font-bold mb-2">
@@ -197,7 +197,7 @@ export const RolesMockup = () => (
             <div className="flex-1">
                 <div className="flex justify-between items-center">
                     <h4 className="font-bold text-[#1a1a1a]">Þú (Jón)</h4>
-                    <span className="bg-[#1a1a1a] text-white text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Bústaðastjóri</span>
+                    <span className="bg-[#1a1a1a] text-white text-[10px] px-2 py-0.5 rounded-full font-bold">Bústaðastjóri</span>
                 </div>
                 <p className="text-xs text-stone-500">Hefur fullt aðgengi að öllum stillingum</p>
             </div>
@@ -208,7 +208,7 @@ export const RolesMockup = () => (
             <div className="flex-1">
                 <div className="flex justify-between items-center">
                     <h4 className="font-bold text-[#1a1a1a]">Sigga</h4>
-                    <span className="bg-stone-100 text-grey-mid text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Meðeigandi</span>
+                    <span className="bg-stone-100 text-grey-mid text-[10px] px-2 py-0.5 rounded-full font-bold">Meðeigandi</span>
                 </div>
                 <p className="text-xs text-stone-500">Getur bókað og skráð verkefni</p>
             </div>
@@ -240,14 +240,14 @@ export const GuestLinkMockup = () => (
                     <div className="bg-amber/10 p-3 rounded-xl flex items-center gap-3">
                         <Globe className="w-5 h-5 text-amber" />
                         <div>
-                            <p className="text-[10px] font-bold uppercase text-amber-800">WiFi Nafn</p>
+                            <p className="text-[10px] font-bold text-amber-800">WiFi Nafn</p>
                             <p className="text-xs font-bold">Sumarhus_5GHz</p>
                         </div>
                     </div>
                     <div className="bg-stone-50 p-3 rounded-xl flex items-center gap-3">
                         <Shield className="w-5 h-5 text-stone-400" />
                         <div>
-                            <p className="text-[10px] font-bold uppercase text-grey-mid">Lykilbox</p>
+                            <p className="text-[10px] font-bold text-grey-mid">Lykilbox</p>
                             <p className="text-xs font-bold">4492</p>
                         </div>
                     </div>
@@ -306,7 +306,7 @@ export const MultiHouseMockup = () => (
     <p className="sr-only">Myndskreyting: listi yfir hús notandans, til dæmis Fjölskyldan og Veiðihúsið.</p>
     <div aria-hidden="true" className="w-full h-full bg-stone-900 p-8 flex items-center justify-center">
         <div className="w-full max-w-sm space-y-3">
-            <h4 className="text-white font-serif font-bold mb-4 opacity-50 uppercase tracking-widest text-xs">Mín hús</h4>
+            <h4 className="text-white font-serif font-bold mb-4 opacity-50 text-xs">Mín hús</h4>
 
             <div className="bg-[#1a1a1a] p-4 rounded-xl border border-amber/50 flex items-center justify-between shadow-lg shadow-amber/10 transform scale-105">
                 <div className="flex items-center gap-4">

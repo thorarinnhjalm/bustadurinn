@@ -219,7 +219,7 @@ export default function MagicLinkGenerator({ house }: MagicLinkGeneratorProps) {
                             const isPastBooking = isPast(booking.end);
 
                             return (
-                                <div key={booking.id} className="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:border-amber/30">
+                                <div key={booking.id} className="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 transition hover:border-amber/30">
 
                                     {/* Booking Info */}
                                     <div className="flex items-start gap-4">

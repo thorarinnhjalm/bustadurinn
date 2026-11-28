@@ -69,7 +69,7 @@ export default function VibersPage() {
 
             <main id="main" className="max-w-2xl mx-auto px-6 py-16 md:py-24">
                 {/* Header */}
-                <p className="text-amber-ink font-bold text-xs uppercase tracking-widest mb-4 flex items-center gap-2">
+                <p className="text-amber-ink font-bold text-xs mb-4 flex items-center gap-2">
                     <span aria-hidden="true" className="w-8 h-0.5 bg-amber inline-block"></span>
                     Leynisíða — bara fyrir ykkur
                 </p>

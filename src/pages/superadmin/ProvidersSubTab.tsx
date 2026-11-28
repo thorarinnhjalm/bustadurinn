@@ -144,7 +144,7 @@ export default function ProvidersSubTab({ stats, setStats, actionLoading, setAct
                     },
                     {
                         key: 'status', label: 'Staða', render: (row) => (
-                            <span className={`px-2 py-1 rounded-full text-xs font-bold uppercase tracking-wide
+                            <span className={`px-2 py-1 rounded-full text-xs font-bold  
                                 ${row.status === 'active' ? 'bg-green-100 text-green-700' :
                                     row.status === 'banned' ? 'bg-red-100 text-red-700' :
                                         'bg-amber-100 text-amber-700'}`}>

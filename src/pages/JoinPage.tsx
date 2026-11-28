@@ -273,7 +273,7 @@ export default function JoinPage() {
                                         logger.warn('Clipboard copy failed:', copyErr);
                                     }
                                 }}
-                                className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-200/50 px-2 py-1 rounded"
+                                className="flex items-center gap-2 text-xs font-bold text-amber-900 bg-amber-200/50 px-2 py-1 rounded"
                             >
                                 <ExternalLink size={12} aria-hidden="true" />
                                 Afrita hlekk og opna í vafra

@@ -189,7 +189,7 @@ export default function MarketplacePage() {
                                 id={areaInputId}
                                 type="text"
                                 placeholder="Hvar er bústaðurinn? (t.d. Grímsnes)"
-                                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-black/20 border border-white/20 text-white placeholder-stone-400 focus:outline-none focus:border-amber/50 focus:bg-black/40 transition-all"
+                                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-black/20 border border-white/20 text-white placeholder-stone-400 focus:outline-none focus:border-amber/50 focus:bg-black/40 transition"
                                 value={searchArea}
                                 onChange={e => setSearchArea(e.target.value)}
                             />
@@ -202,7 +202,7 @@ export default function MarketplacePage() {
                                     type="button"
                                     aria-pressed={selectedCategory === cat.id}
                                     onClick={() => setSelectedCategory(cat.id)}
-                                    className={`flex items-center gap-2 px-4 py-2.5 rounded-lg whitespace-nowrap transition-all border ${selectedCategory === cat.id
+                                    className={`flex items-center gap-2 px-4 py-2.5 rounded-lg whitespace-nowrap transition border ${selectedCategory === cat.id
                                         ? 'bg-amber text-charcoal border-amber font-bold shadow-lg shadow-amber/20'
                                         : 'bg-black/20 text-stone-300 border-white/10 hover:bg-white/10'
                                         }`}
@@ -239,7 +239,7 @@ export default function MarketplacePage() {
                     ) : (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {filteredProviders.map(provider => (
-                                <div key={provider.id} className="card hover:shadow-xl transition-all duration-300 group">
+                                <div key={provider.id} className="card hover:shadow-xl transition duration-300 group">
                                     <div className="flex justify-between items-start mb-4">
                                         <div>
                                             <h2 className="text-xl font-bold text-charcoal group-hover:text-amber-700 transition-colors">

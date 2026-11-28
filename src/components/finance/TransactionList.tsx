@@ -33,7 +33,7 @@ export default function TransactionList({ entries, onDelete, onEdit, currentUser
             */}
             <table className="w-full text-left max-sm:block">
                 <caption className="sr-only">Færslur í bókhaldi</caption>
-                <thead className="text-xs text-grey-mid uppercase border-b border-grey-warm max-sm:sr-only">
+                <thead className="text-xs text-grey-mid border-b border-grey-warm max-sm:sr-only">
                     <tr>
                         <th scope="col" className="pb-3 pl-0 sm:pl-2 pr-2">Dags</th>
                         <th scope="col" className="pb-3">Flokkur</th>
@@ -89,7 +89,7 @@ export default function TransactionList({ entries, onDelete, onEdit, currentUser
                                             <button
                                                 onClick={() => onEdit(entry)}
                                                 type="button"
-                                                className="p-1.5 -m-1 max-sm:m-0 max-sm:flex max-sm:h-10 max-sm:w-10 max-sm:items-center max-sm:justify-center text-grey-mid hover:text-amber-ink focus-visible:opacity-100 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-all"
+                                                className="p-1.5 -m-1 max-sm:m-0 max-sm:flex max-sm:h-10 max-sm:w-10 max-sm:items-center max-sm:justify-center text-grey-mid hover:text-amber-ink focus-visible:opacity-100 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition"
                                                 aria-label="Breyta færslu"
                                                 title="Breyta færslu"
                                             >
@@ -102,7 +102,7 @@ export default function TransactionList({ entries, onDelete, onEdit, currentUser
                                         <button
                                             onClick={() => onDelete(entry)}
                                             type="button"
-                                            className="p-1.5 -m-1 max-sm:m-0 max-sm:flex max-sm:h-10 max-sm:w-10 max-sm:items-center max-sm:justify-center text-grey-mid hover:text-red-500 focus-visible:opacity-100 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-all"
+                                            className="p-1.5 -m-1 max-sm:m-0 max-sm:flex max-sm:h-10 max-sm:w-10 max-sm:items-center max-sm:justify-center text-grey-mid hover:text-red-500 focus-visible:opacity-100 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition"
                                             aria-label="Eyða færslu"
                                             title="Eyða færslu"
                                         >

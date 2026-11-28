@@ -77,7 +77,7 @@ export default function VarianceWidget({ budgetItems, entries }: VarianceWidgetP
                     className="h-4 bg-bone rounded-full overflow-hidden"
                 >
                     <div
-                        className={`h-full transition-all duration-500 ${comparison.totalPercent > 100 ? 'bg-red-400' : 'bg-green-500'
+                        className={`h-full transition-[width,background-color] duration-500 ${comparison.totalPercent > 100 ? 'bg-red-400' : 'bg-green-500'
                             }`}
                         style={{ width: `${Math.min(comparison.totalPercent, 100)}%` }}
                     />
@@ -105,7 +105,7 @@ export default function VarianceWidget({ budgetItems, entries }: VarianceWidgetP
                             className="h-2 bg-bone rounded-full overflow-hidden"
                         >
                             <div
-                                className={`h-full transition-all duration-500 ${row.status === 'over' ? 'bg-red-400' :
+                                className={`h-full transition-[width,background-color] duration-500 ${row.status === 'over' ? 'bg-red-400' :
                                     row.status === 'warning' ? 'bg-amber' : 'bg-green-500'
                                     }`}
                                 style={{ width: `${Math.min(row.percent, 100)}%` }}

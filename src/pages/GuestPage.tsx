@@ -188,7 +188,7 @@ export default function GuestPage() {
                     <div className="space-y-3 mt-8">
                         {/* Glass Pill for "Velkomin" */}
                         <div className="inline-block">
-                            <p className="text-[#e8b058] text-[10px] font-bold uppercase tracking-widest bg-black/40 backdrop-blur-sm px-2 py-1 rounded-md border border-white/5 inline-block">Velkomin</p>
+                            <p className="text-[#e8b058] text-[10px] font-bold bg-black/40 backdrop-blur-sm px-2 py-1 rounded-md border border-white/5 inline-block">Velkomin</p>
                         </div>
                         <h1 className="font-serif text-4xl md:text-5xl font-bold text-white drop-shadow-xl leading-tight">
                             Góðan daginn!
@@ -251,7 +251,7 @@ export default function GuestPage() {
                                     onClick={() => copyToClipboard(accessCode, 'code')}
                                     className="block w-full bg-[#1a1a1a] rounded-xl p-4 text-center relative overflow-hidden group cursor-pointer shadow-lg shadow-stone-200"
                                 >
-                                    <span className="block text-stone-300 text-[10px] uppercase tracking-widest mb-1">Lyklabox / Kóði</span>
+                                    <span className="block text-stone-300 text-[10px] mb-1">Lyklabox / Kóði</span>
                                     <span className="block text-white font-mono text-3xl font-bold tracking-[0.2em]">{accessCode}</span>
                                     <span className="sr-only">Ýttu til að afrita kóðann</span>
                                     <span aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 group-hover:text-[#e8b058] transition-colors">
@@ -267,7 +267,7 @@ export default function GuestPage() {
                                 {data.wifi_ssid && (
                                     <div className="flex-1 bg-stone-50 rounded-xl p-3 border border-stone-100">
                                         <div className="flex items-center gap-2 mb-1 text-stone-500">
-                                            <Wifi size={14} aria-hidden="true" /> <span className="text-[10px] uppercase font-bold">Netið</span>
+                                            <Wifi size={14} aria-hidden="true" /> <span className="text-[10px] font-bold">Netið</span>
                                         </div>
                                         <p className="font-bold text-sm text-[#1a1a1a] truncate">{data.wifi_ssid}</p>
                                     </div>
@@ -279,7 +279,7 @@ export default function GuestPage() {
                                         className="flex-1 min-w-0 text-left bg-stone-50 rounded-xl p-3 border border-stone-100 cursor-pointer hover:border-[#e8b058] transition-colors relative group"
                                     >
                                         <span className="flex items-center gap-2 mb-1 text-stone-500">
-                                            <Key size={14} aria-hidden="true" /> <span className="text-[10px] uppercase font-bold">Wi-Fi lykilorð</span>
+                                            <Key size={14} aria-hidden="true" /> <span className="text-[10px] font-bold">Wi-Fi lykilorð</span>
                                         </span>
                                         <span className="block font-bold text-sm text-[#1a1a1a] truncate">{data.wifi_password}</span>
                                         <span className="sr-only">Ýttu til að afrita lykilorðið</span>
@@ -301,7 +301,7 @@ export default function GuestPage() {
                     <div className="bg-white p-1 rounded-2xl shadow-xl shadow-stone-200 border border-stone-100 overflow-hidden">
                         <div className="px-5 py-4 flex justify-between items-center">
                             <h2 className="font-serif text-lg font-bold">Myndir</h2>
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 underline decoration-amber underline-offset-4">{data.gallery_urls.length} myndir</span>
+                            <span className="text-[10px] font-bold text-stone-500 underline decoration-amber underline-offset-4">{data.gallery_urls.length} myndir</span>
                         </div>
                         <div className="grid grid-cols-2 gap-1 p-1">
                             {data.gallery_urls.map((url: string, i: number) => (
@@ -334,7 +334,7 @@ export default function GuestPage() {
                             href={`https://www.google.com/maps/dir/?api=1&destination=${data.location.lat},${data.location.lng}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="bg-white p-4 rounded-xl shadow-sm border border-stone-100 hover:border-[#e8b058] transition-all group text-left col-span-2 flex items-center gap-4"
+                            className="bg-white p-4 rounded-xl shadow-sm border border-stone-100 hover:border-[#e8b058] transition group text-left col-span-2 flex items-center gap-4"
                         >
                             <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                                 <Navigation size={20} aria-hidden="true" />
@@ -353,7 +353,7 @@ export default function GuestPage() {
                             type="button"
                             key={guide.id}
                             onClick={() => setShowRules(true)}
-                            className="bg-white p-4 rounded-xl shadow-sm border border-stone-100 hover:border-[#e8b058] transition-all group text-left"
+                            className="bg-white p-4 rounded-xl shadow-sm border border-stone-100 hover:border-[#e8b058] transition group text-left"
                         >
                             <div className="w-10 h-10 rounded-full bg-stone-50 text-[#1a1a1a] flex items-center justify-center mb-3 group-hover:bg-[#1a1a1a] group-hover:text-white transition-colors">
                                 {guide.icon}

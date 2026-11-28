@@ -24,24 +24,24 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
             {/* Primary Metrics Grid - Mobile Optimized */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-6">
                 {/* Total Houses */}
-                <div className="bg-white border border-stone-200 rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition-all">
+                <div className="bg-white border border-stone-200 rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition">
                     <div className="flex items-center gap-2 mb-3">
                         <div className="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center">
                             <Home className="w-4 h-4 text-stone-500" />
                         </div>
-                        <p className="text-[10px] md:text-xs text-stone-500 font-bold uppercase tracking-wider">Hús</p>
+                        <p className="text-[10px] md:text-xs text-stone-500 font-bold">Hús</p>
                     </div>
                     <p className="text-2xl md:text-4xl font-serif font-bold text-charcoal mb-1">{stats.totalHouses}</p>
                     <p className="text-[10px] md:text-xs text-stone-500">Skráð hús</p>
                 </div>
 
                 {/* Total Users */}
-                <div className="bg-white border border-stone-200 rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition-all">
+                <div className="bg-white border border-stone-200 rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition">
                     <div className="flex items-center gap-2 mb-3">
                         <div className="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center">
                             <Users className="w-4 h-4 text-stone-500" />
                         </div>
-                        <p className="text-[10px] md:text-xs text-stone-500 font-bold uppercase tracking-wider">Notendur</p>
+                        <p className="text-[10px] md:text-xs text-stone-500 font-bold">Notendur</p>
                     </div>
                     <p className="text-2xl md:text-4xl font-serif font-bold text-charcoal mb-1">{stats.totalUsers}</p>
                     <p className="text-[10px] md:text-xs text-stone-500">
@@ -50,12 +50,12 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
                 </div>
 
                 {/* Newsletter Subscribers */}
-                <div className="bg-white border border-stone-200 rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition-all">
+                <div className="bg-white border border-stone-200 rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition">
                     <div className="flex items-center gap-2 mb-3">
                         <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center">
                             <Send className="w-4 h-4 text-blue-600" />
                         </div>
-                        <p className="text-[10px] md:text-xs text-stone-500 font-bold uppercase tracking-wider">Póstlisti</p>
+                        <p className="text-[10px] md:text-xs text-stone-500 font-bold">Póstlisti</p>
                     </div>
                     <p className="text-2xl md:text-4xl font-serif font-bold text-charcoal mb-1">{stats.totalSubscribers}</p>
                     <p className="text-[10px] md:text-xs text-stone-500">
@@ -64,12 +64,12 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
                 </div>
 
                 {/* Total Providers */}
-                <div className="bg-white border border-stone-200 rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition-all">
+                <div className="bg-white border border-stone-200 rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition">
                     <div className="flex items-center gap-2 mb-3">
                         <div className="w-8 h-8 rounded-full bg-amber-50 flex items-center justify-center">
                             <UserCog className="w-4 h-4 text-amber-ink" />
                         </div>
-                        <p className="text-[10px] md:text-xs text-stone-500 font-bold uppercase tracking-wider">Verktakar</p>
+                        <p className="text-[10px] md:text-xs text-stone-500 font-bold">Verktakar</p>
                     </div>
                     <p className="text-2xl md:text-4xl font-serif font-bold text-charcoal mb-1">{stats.totalProviders}</p>
                     <p className="text-[10px] md:text-xs text-stone-500">
@@ -78,12 +78,12 @@ export default function OverviewTab({ stats }: OverviewTabProps) {
                 </div>
 
                 {/* Organizations */}
-                <div className="bg-white border border-stone-200 rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition-all">
+                <div className="bg-white border border-stone-200 rounded-xl p-4 md:p-6 shadow-sm hover:shadow-md transition">
                     <div className="flex items-center gap-2 mb-3">
                         <div className="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center">
                             <Building2 className="w-4 h-4 text-indigo-600" />
                         </div>
-                        <p className="text-[10px] md:text-xs text-stone-500 font-bold uppercase tracking-wider">Félög</p>
+                        <p className="text-[10px] md:text-xs text-stone-500 font-bold">Félög</p>
                     </div>
                     <p className="text-2xl md:text-4xl font-serif font-bold text-charcoal mb-1">{stats.totalOrganizations}</p>
                     <p className="text-[10px] md:text-xs text-stone-500">

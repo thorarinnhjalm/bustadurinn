@@ -77,7 +77,9 @@
 
   /* Buttons - Premium Scandi Style */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-sans text-sm font-medium border border-transparent cursor-pointer transition-all;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-sans text-sm font-medium border border-transparent cursor-pointer;
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     border-radius: 6px;
     white-space: nowrap;
     transition-duration: 200ms;
@@ -126,7 +128,9 @@
 
   /* Cards - Borders over Shadows */
   .card {
-    @apply bg-white rounded-lg p-8 transition-all border border-stone-200;
+    @apply bg-white rounded-lg p-8 border border-stone-200;
+    transition-property: border-color, box-shadow, transform;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     transition-duration: 200ms;
   }
 
@@ -142,7 +146,9 @@
 
   /* Form Inputs - Clean and Minimal */
   .input {
-    @apply w-full px-4 py-3 font-sans text-base text-stone-900 bg-white border transition-all outline-none;
+    @apply w-full px-4 py-3 font-sans text-base text-stone-900 bg-white border outline-none;
+    transition-property: border-color, box-shadow, outline-color;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     border-color: #8a8580; /* 3.65:1 on white (WCAG 1.4.11) */
     border-radius: 6px;
     transition-duration: 200ms;
