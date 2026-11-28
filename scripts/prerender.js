@@ -249,14 +249,13 @@ async function prerenderRoute(browser, baseUrl, path) {
         await new Promise((resolve) => setTimeout(resolve, 200));
 
         // Anything injected at runtime purely because of THIS browser's
-        // conditions must not be baked into HTML served to every visitor —
-        // the review widget is loaded only above a viewport width the
-        // prerenderer always satisfies, so serialising it would ship it to
-        // phones too.
+        // conditions must not be baked into HTML served to every visitor
+        // (e.g. something loaded only above a viewport width the prerenderer
+        // always satisfies would otherwise ship to phones too).
         //
         // The same goes for third-party scripts that index.html injects when
         // the page loads (GA's gtag.js on window load, the Meta Pixel's
-        // fbevents.js synchronously, the umsognin widget). They are not marked
+        // fbevents.js synchronously). They are not marked
         // data-runtime-injected, and serialising them would make the browser
         // load them twice: once from the baked-in tag, once from the inline
         // bootstrap snippet that still runs on the prerendered page.
@@ -264,7 +263,7 @@ async function prerenderRoute(browser, baseUrl, path) {
             document
                 .querySelectorAll(
                     '[data-runtime-injected], script[src*="googletagmanager.com/gtag/js"], ' +
-                    'script[src*="connect.facebook.net"], script[src*="umsognin.is"]'
+                    'script[src*="connect.facebook.net"]'
                 )
                 .forEach((el) => el.remove());
         });
