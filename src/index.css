@@ -699,21 +699,3 @@ dialog::backdrop {
     cursor: pointer;
   }
 }
-
-/* umsognin.is review widget (injected by index.html on desktop). It hard-codes a pink
-   button; these rules only recolour it, so a renamed class just falls back to its default. */
-.umsognin-fab {
-  background-color: #1a1a1a !important;
-  color: #e8b058 !important;
-  border: 1px solid rgba(232, 176, 88, 0.4) !important;
-}
-
-.umsognin-fab:hover {
-  background-color: #e8b058 !important;
-  color: #1a1a1a !important;
-}
-
-/* Signed-in users get the app's own feedback button in the same corner */
-body:has(.feedback-fab) .umsognin-fab {
-  display: none !important;
-}

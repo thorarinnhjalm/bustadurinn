@@ -4,7 +4,7 @@ Status: the enforcing policy is weak; a strict policy runs in report-only mode t
 
 ## What is enforced today, and why it is weak
 
-`Content-Security-Policy` has `script-src 'self' 'unsafe-inline' 'unsafe-eval'` plus a host allowlist (Google, Facebook, umsognin.is, vercel.live). `'unsafe-inline'` lets any injected `<script>` or `onclick=` run, `'unsafe-eval'` allows `eval`/`new Function`, and the allowlisted hosts (for example `apis.google.com`, `www.gstatic.com`) serve JSONP/AngularJS-style endpoints. Net effect: almost no protection against script injection. The non-script directives (`frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`, `form-action`, `connect-src`, ...) are useful and stay as they are. `style-src 'unsafe-inline'` is also still there; removing inline styles is a separate, lower-value project (React `style=` attributes, third-party widgets) and is not part of this step.
+`Content-Security-Policy` has `script-src 'self' 'unsafe-inline' 'unsafe-eval'` plus a host allowlist (Google, Facebook, vercel.live). `'unsafe-inline'` lets any injected `<script>` or `onclick=` run, `'unsafe-eval'` allows `eval`/`new Function`, and the allowlisted hosts (for example `apis.google.com`, `www.gstatic.com`) serve JSONP/AngularJS-style endpoints. Net effect: almost no protection against script injection. The non-script directives (`frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`, `form-action`, `connect-src`, ...) are useful and stay as they are. `style-src 'unsafe-inline'` is also still there; removing inline styles is a separate, lower-value project (React `style=` attributes, third-party widgets) and is not part of this step.
 
 Nobody knows which part of the app depends on the loose settings, so the enforcing header is deliberately NOT touched until reports exist.
 
@@ -17,7 +17,7 @@ Nobody knows which part of the app depends on the loose settings, so the enforci
 - `report-uri /api/csp-report; report-to csp-endpoint`, with `Reporting-Endpoints: csp-endpoint="/api/csp-report"` as a second header. Chromium uses `report-to` (JSON `application/reports+json`); Firefox/Safari use `report-uri` (`application/csp-report`).
 - No `'strict-dynamic'` on purpose: it makes browsers ignore the host allowlist, which would make the result incomparable with the enforcing policy and inconsistent across browsers. This is a measuring step.
 
-Inline scripts are all in `index.html` (the third-party loader, GA stub, Pixel stub and umsognin loader inject their external files after `load` + idle or on first interaction; editing any of them changes the hashes, `verify-dist` prints the new ones) (and so in `dist/app-shell.html` and every prerendered page; the text is byte-identical everywhere, so the hashes are stable): analytics-privacy helpers, Google Analytics bootstrap, Meta Pixel snippet, the Facebook in-app-browser fix, the umsognin.is widget loader. JSON-LD blocks (`type="application/ld+json"`) are data and not subject to CSP.
+Inline scripts are all in `index.html` (the third-party loader, GA stub and Pixel stub inject their external files after `load` + idle or on first interaction; editing any of them changes the hashes, `verify-dist` prints the new ones) (and so in `dist/app-shell.html` and every prerendered page; the text is byte-identical everywhere, so the hashes are stable): analytics-privacy helpers, Google Analytics bootstrap, Meta Pixel snippet, the Facebook in-app-browser fix. JSON-LD blocks (`type="application/ld+json"`) are data and not subject to CSP.
 
 ## Reading reports
 
@@ -38,10 +38,9 @@ From reading the code (`index.html`, `src/`), before any real data:
 | Source | Likely report | Verdict |
 |---|---|---|
 | `onload="this.media='all'"` on the Google Fonts `<link>` in `index.html` | `script-src-attr`, blocked `inline` | fixed, and obsolete: Inter and Fraunces are now self-hosted (`src/styles/fonts.css`, woff2 from `@fontsource-variable/*`, same origin, preloaded by `bustadurinn:font-preload` in `vite.config.ts`), so `index.html` has no font `<link>`. `fonts.googleapis.com` / `fonts.gstatic.com` stay in `style-src` / `font-src` ONLY for Google Maps (Places autocomplete in `OnboardingPage.tsx` loads its Roboto from there); drop them if Maps is ever removed |
-| Inline scripts of `index.html` (GA, Pixel, helpers, FB IAB fix, umsognin loader) | none while hashes match | expected, needs allowlisting (done by hash; `verify-dist` guards drift) |
+| Inline scripts of `index.html` (GA, Pixel, helpers, FB IAB fix) | none while hashes match | expected, needs allowlisting (done by hash; `verify-dist` guards drift) |
 | `gtag.js` from googletagmanager.com, injected on `load` | none (host allowed); may fetch more scripts from the same hosts | expected, needs allowlisting (host) |
 | Meta Pixel `fbevents.js`, may inject further code and `eval`-like helpers | `script-src` `eval` or other `connect.facebook.net` paths | unknown: check reports; Pixel is the main candidate for `unsafe-eval` |
-| umsognin.is `widget.js` (desktop only) | likely `inline` style or script injected by the widget, or extra hosts | unknown: check reports |
 | Firebase Auth popup (`signInWithPopup`): loads `apis.google.com/js/api.js`, an iframe on `bustadurinn-599f2.firebaseapp.com/__/auth/iframe` and `accounts.google.com` | script from `apis.google.com`/`www.gstatic.com` (allowed); Google's loader can add inline or `eval` | unknown: check reports (sign-in is the highest-risk flow) |
 | Google Maps (`maps.googleapis.com`, address search in `OnboardingPage.tsx`) | Maps JS uses blob/worker scripts and inline styles; historically needs `blob:` in `worker-src` (present) | unknown: check reports |
 | Sentry (`@sentry/react`, bundled, sends to `*.ingest.sentry.io`) | none for scripts; replay/worker use `blob:` workers if enabled | expected, needs allowlisting only if reports show it |

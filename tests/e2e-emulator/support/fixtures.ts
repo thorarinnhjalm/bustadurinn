@@ -68,7 +68,7 @@ function metNoForecast() {
 }
 
 /** Blocked third parties: abort. Fonts CSS is answered empty so no console noise. */
-const THIRD_PARTY_ABORT = /google-analytics|googletagmanager|facebook|sentry|umsognin|maps\.google|maps\.gstatic|allorigins|met\.no|vegagerdin|gstatic\.com\/firebasejs/i;
+const THIRD_PARTY_ABORT = /google-analytics|googletagmanager|facebook|sentry|maps\.google|maps\.gstatic|allorigins|met\.no|vegagerdin|gstatic\.com\/firebasejs/i;
 
 export async function installRoutes(context: BrowserContext, mocks: Mocks, problems: Problems) {
   // 1. Catch-all for everything that is not the local dev server.

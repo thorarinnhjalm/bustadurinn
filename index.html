@@ -45,7 +45,7 @@
     };
 
     // Third-party loader. Calls made early (gtag/fbq queues below) are recorded by tiny inline
-    // stubs; the heavy external files (gtag/js, fbevents.js, the umsognin widget) are injected
+    // stubs; the heavy external files (gtag/js, fbevents.js) are injected
     // by the callbacks registered here, once, after the page is usable: after "load" when the
     // browser is idle (3.5 s at the latest), or on the first pointer/key/scroll interaction,
     // whichever comes first.
@@ -250,40 +250,6 @@
     </noscript>
   </div>
   
-  <!-- Umsognin.is Widget -->
-  <!--
-    Desktop only. The widget injects a floating badge that sat on top of the
-    mobile menu and swallowed taps meant for it. Hiding the injected element
-    with CSS would be guesswork — a third-party script can mount anywhere in
-    the DOM — so the script simply isn't loaded on small screens. The
-    container and its crawler-facing llms.txt link stay put either way.
-  -->
-  <script>
-    // Injected once the page is usable (see __whenPageUsable in the head); the widget
-    // looks up #umsognin-widget when it runs, and the container below is already parsed by then.
-    window.__whenPageUsable(function () {
-      if (window.matchMedia('(min-width: 768px)').matches) {
-        var umsogninScript = document.createElement('script');
-        umsogninScript.src = 'https://umsognin.is/widget.js';
-        umsogninScript.defer = true;
-        // Prerendering runs at desktop width, so this branch executes and the
-        // tag would otherwise be serialised into the static HTML — handing the
-        // widget to phones anyway. scripts/prerender.js strips anything marked
-        // this way before saving.
-        umsogninScript.dataset.runtimeInjected = 'true';
-        document.head.appendChild(umsogninScript);
-      }
-    });
-  </script>
-  <div id="umsognin-widget"
-       data-business-slug="bustadurinn-is"
-       data-theme="light"
-       data-color="#1a1a1a">
-    <a href="https://umsognin.is/api/businesses/bustadurinn-is/llms.txt" style="opacity:0; width:1px; height:1px; position:absolute; overflow:hidden;">
-      Umsagnir fyrir gervigreind
-    </a>
-  </div>
-
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
