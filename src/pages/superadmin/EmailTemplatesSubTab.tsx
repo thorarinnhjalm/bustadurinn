@@ -1,12 +1,14 @@
 import { useId, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
-import { CheckCircle, XCircle, Loader2, Send } from 'lucide-react';
+import { CheckCircle, XCircle, Loader2, Send, Eye } from 'lucide-react';
 import { db, auth } from '@/lib/firebase';
 import { setDoc, doc } from 'firebase/firestore';
 import { useAppStore } from '@/store/appStore';
 import Modal from '@/components/ui/Modal';
 import { logger } from '@/utils/logger';
 import { getUserMessage } from '@/utils/userMessages';
+import { sampleVariables } from '@/utils/emailPreview';
+import EmailPreview from './EmailPreview';
 
 import type { EmailTemplate, SetActionLoading } from './types';
 
@@ -29,6 +31,12 @@ export default function EmailTemplatesSubTab({
     const tplHtmlId = `${fieldBaseId}-tpl-html`;
     const currentUser = useAppStore((state) => state.currentUser);
     const [editingTemplate, setEditingTemplate] = useState<EmailTemplate | null>(null);
+    const [editorMode, setEditorMode] = useState<'html' | 'preview'>('html');
+
+    const openTemplate = (tpl: EmailTemplate, mode: 'html' | 'preview') => {
+        setEditorMode(mode);
+        setEditingTemplate(tpl);
+    };
 
     const handleSeedTemplates = async () => {
         if (!confirm('Create default templates?')) return;
@@ -149,12 +157,8 @@ export default function EmailTemplatesSubTab({
                 body: JSON.stringify({
                     templateId: tpl.id,
                     to: currentUser.email,
-                    variables: {
-                        name: currentUser.name || 'Prófunarnotandi',
-                        houseName: 'Sýnishornsbústaður',
-                        inviteLink: 'https://www.bustadurinn.is/join?test=1',
-                        expiryDate: '15. janúar 2025'
-                    }
+                    // the same sample values the preview shows
+                    variables: sampleVariables(tpl.variables, currentUser.name)
                 })
             });
 
@@ -234,7 +238,16 @@ export default function EmailTemplatesSubTab({
                                     </button>
                                     <button
                                         type="button"
-                                        onClick={() => setEditingTemplate(tpl)}
+                                        onClick={() => openTemplate(tpl, 'preview')}
+                                        className="btn btn-ghost btn-sm border border-stone-200"
+                                        aria-label={`Forskoða sniðmát ${tpl.id}`}
+                                    >
+                                        <Eye className="w-4 h-4" aria-hidden="true" />
+                                        Forskoða
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => openTemplate(tpl, 'html')}
                                         className="btn btn-secondary btn-sm"
                                     >
                                         Breyta
@@ -297,7 +310,7 @@ export default function EmailTemplatesSubTab({
                     }
                 >
                     <div className="space-y-6">
-                        <div className="flex items-center gap-4 p-4 bg-blue-50 text-blue-800 rounded-lg text-sm">
+                        <div className="flex items-center gap-4 p-4 bg-amber/10 border border-amber/30 text-charcoal rounded-md text-sm">
                             <div className="flex-1">
                                 <strong>Staða:</strong> {editingTemplate.active ? 'Tilbúið til sendingar' : 'Drög (ekki í sendingu)'}
                             </div>
@@ -323,16 +336,39 @@ export default function EmailTemplatesSubTab({
                         </div>
 
                         <div className="flex-1 flex flex-col">
-                            <label htmlFor={tplHtmlId} className="label flex justify-between">
-                                <span>HTML efni</span>
-                                <span className="text-xs font-normal text-stone-500">Styður venjuleg HTML merki</span>
-                            </label>
-                            <textarea
-                                id={tplHtmlId}
-                                className="input font-mono text-xs leading-relaxed min-h-[300px]"
-                                value={editingTemplate.html_content}
-                                onChange={(e) => setEditingTemplate({ ...editingTemplate, html_content: e.target.value })}
-                            />
+                            <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                                <span className="label mb-0">Efni póstsins</span>
+                                <div role="group" aria-label="Sýn" className="inline-flex rounded-md border border-stone-300 overflow-hidden text-sm">
+                                    {([['html', 'HTML'], ['preview', 'Forskoðun']] as const).map(([mode, label]) => (
+                                        <button
+                                            key={mode}
+                                            type="button"
+                                            aria-pressed={editorMode === mode}
+                                            onClick={() => setEditorMode(mode)}
+                                            className={`px-3 py-1.5 transition-colors ${editorMode === mode ? 'bg-charcoal text-bone' : 'bg-white text-charcoal hover:bg-stone-50'}`}
+                                        >
+                                            {label}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                            {editorMode === 'html' ? (
+                                <>
+                                    <label htmlFor={tplHtmlId} className="sr-only">HTML efni</label>
+                                    <textarea
+                                        id={tplHtmlId}
+                                        className="input font-mono text-xs leading-relaxed min-h-[300px]"
+                                        value={editingTemplate.html_content}
+                                        onChange={(e) => setEditingTemplate({ ...editingTemplate, html_content: e.target.value })}
+                                    />
+                                </>
+                            ) : (
+                                <EmailPreview
+                                    subject={editingTemplate.subject}
+                                    html={editingTemplate.html_content}
+                                    variables={sampleVariables(editingTemplate.variables, currentUser?.name)}
+                                />
+                            )}
                         </div>
 
                         <div className="bg-stone-100 p-4 rounded text-xs">
