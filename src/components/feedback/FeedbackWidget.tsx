@@ -27,7 +27,7 @@ export default function FeedbackWidget() {
             <button
                 type="button"
                 onClick={() => setIsOpen(true)}
-                className="hidden md:flex fixed bottom-6 right-6 z-40 bg-white text-[#1a1a1a] p-3 rounded-full shadow-lg shadow-stone-300 hover:shadow-xl motion-safe:hover:scale-105 transition-all border border-stone-100 group items-center gap-2 overflow-hidden pr-3 hover:pr-5"
+                className="feedback-fab hidden md:flex fixed bottom-6 right-6 z-40 bg-white text-[#1a1a1a] p-3 rounded-full shadow-lg shadow-stone-300 hover:shadow-xl motion-safe:hover:scale-105 transition-all border border-stone-100 group items-center gap-2 overflow-hidden pr-3 hover:pr-5"
                 aria-label="Gefa umsögn"
             >
                 <div className="bg-amber w-8 h-8 rounded-full flex items-center justify-center text-charcoal shrink-0">

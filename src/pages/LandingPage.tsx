@@ -23,8 +23,8 @@ export default function LandingPage() {
     // Public sanitised copies (featured_feedback): readable by everyone. They
     // drive the on-page testimonials only, not structured data (see softwareAppSchema below).
     // Deferred until the page is usable (and skipped while prerendering): the service pulls in
-    // Firestore, which must not compete with the first paint. <Testimonials> renders the same
-    // fixed-height section whether or not reviews have arrived, so their arrival shifts nothing.
+    // Firestore, which must not compete with the first paint. <Testimonials> renders nothing
+    // until a review exists; it sits below the hero, so its arrival only moves off-screen content.
     useEffect(() => {
         let cancelled = false;
         const cancelWait = whenPageUsable(() => {

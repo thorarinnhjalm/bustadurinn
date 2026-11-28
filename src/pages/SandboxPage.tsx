@@ -448,18 +448,18 @@ export default function SandboxPage() {
                 {/* Content Scroll Area */}
                 <div className="flex-1 overflow-auto p-4 md:p-8 relative">
                     {/* Floating Info Banner */}
-                    <div className="bg-blue-50 border border-blue-100 text-blue-800 px-4 py-3 rounded-lg mb-6 flex items-start gap-3 shadow-sm max-w-4xl mx-auto">
-                        <div className="bg-blue-100 p-1 rounded-full mt-0.5">
+                    <div className="bg-amber/10 border border-amber/30 text-charcoal px-4 py-3 rounded-md mb-6 flex items-start gap-3 max-w-4xl mx-auto">
+                        <div className="bg-amber/20 text-amber-ink p-1 rounded-full mt-0.5">
                             <Bell size={16} aria-hidden="true" />
                         </div>
                         <div>
                             <p className="text-sm font-medium">Velkomin(n) í sandkassann!</p>
-                            <p className="text-xs mt-1 opacity-90">
+                            <p className="text-xs mt-1 mb-0 text-grey-dark">
                                 Hér getur þú prófað virkni kerfisins. Öll gögn eru vistuð tímabundið í vafranum þínum.
                                 Engar breytingar vistast varanlega.
                             </p>
                         </div>
-                        <Link to="/signup" className="ml-auto text-xs font-bold underline whitespace-nowrap hidden md:block">
+                        <Link to="/signup" className="ml-auto text-xs font-bold underline whitespace-nowrap hidden md:block text-charcoal">
                             Stofna alvöru aðgang →
                         </Link>
                     </div>
