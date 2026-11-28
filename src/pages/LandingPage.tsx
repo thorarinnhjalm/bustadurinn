@@ -326,7 +326,7 @@ export default function LandingPage() {
                     <div className="text-center">
                         <Link
                             to="/eiginleikar"
-                            className="inline-flex items-center gap-2 text-charcoal font-semibold hover:text-amber-ink transition-colors text-lg group"
+                            className="inline-flex items-center gap-2 text-charcoal font-semibold hover:text-amber-ink transition-colors text-base group"
                         >
                             Sjá alla eiginleika og skjámyndir
                             <ArrowRight aria-hidden="true" className="w-5 h-5 motion-safe:group-hover:translate-x-1 transition-transform" />
@@ -365,8 +365,8 @@ export default function LandingPage() {
                             className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow group"
                         >
                             <Calendar aria-hidden="true" className="w-8 h-8 text-amber-ink mb-4" />
-                            <h3 className="font-serif text-lg mb-2 group-hover:text-amber-ink transition-colors">Bókunarkerfi og sanngirni</h3>
-                            <p className="text-sm text-grey-dark leading-relaxed">
+                            <h3 className="font-serif text-xl mb-2 group-hover:text-amber-ink transition-colors">Bókunarkerfi og sanngirni</h3>
+                            <p className="text-base text-grey-dark leading-relaxed">
                                 Hvernig meðeigendur skipta stórhelgunum fjórum sín á milli án árekstra.
                             </p>
                         </Link>
@@ -376,8 +376,8 @@ export default function LandingPage() {
                             className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow group"
                         >
                             <TrendingUp aria-hidden="true" className="w-8 h-8 text-amber-ink mb-4" />
-                            <h3 className="font-serif text-lg mb-2 group-hover:text-amber-ink transition-colors">Hússjóður og fjármál</h3>
-                            <p className="text-sm text-grey-dark leading-relaxed">
+                            <h3 className="font-serif text-xl mb-2 group-hover:text-amber-ink transition-colors">Hússjóður og fjármál</h3>
+                            <p className="text-base text-grey-dark leading-relaxed">
                                 Skipting sameiginlegs kostnaðar, rafmagns og annarra útgjalda milli eigenda.
                             </p>
                         </Link>
@@ -387,8 +387,8 @@ export default function LandingPage() {
                             className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow group"
                         >
                             <Settings aria-hidden="true" className="w-8 h-8 text-amber-ink mb-4" />
-                            <h3 className="font-serif text-lg mb-2 group-hover:text-amber-ink transition-colors">Viðhald og árstíðaverk</h3>
-                            <p className="text-sm text-grey-dark leading-relaxed">
+                            <h3 className="font-serif text-xl mb-2 group-hover:text-amber-ink transition-colors">Viðhald og árstíðaverk</h3>
+                            <p className="text-base text-grey-dark leading-relaxed">
                                 Vor-opnun, vetrarfrágangur og önnur árstíðabundin verkefni í sumarhúsinu.
                             </p>
                         </Link>
@@ -398,8 +398,8 @@ export default function LandingPage() {
                             className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow group"
                         >
                             <Users aria-hidden="true" className="w-8 h-8 text-amber-ink mb-4" />
-                            <h3 className="font-serif text-lg mb-2 group-hover:text-amber-ink transition-colors">Að stofna til sameignar</h3>
-                            <p className="text-sm text-grey-dark leading-relaxed">
+                            <h3 className="font-serif text-xl mb-2 group-hover:text-amber-ink transition-colors">Að stofna til sameignar</h3>
+                            <p className="text-base text-grey-dark leading-relaxed">
                                 Skref fyrir skref leiðbeiningar um að setja upp sameign frá grunni.
                             </p>
                         </Link>
@@ -424,28 +424,28 @@ export default function LandingPage() {
                             <ul className="space-y-4 mb-10">
                                 <li className="flex items-center gap-3">
                                     <div className="p-1 rounded bg-amber/20 text-amber"><CheckCircle aria-hidden="true" className="w-5 h-5" /></div>
-                                    <span className="text-lg">Finndu snjómokstur í þínu hverfi</span>
+                                    <span className="text-base">Finndu snjómokstur í þínu hverfi</span>
                                 </li>
                                 <li className="flex items-center gap-3">
                                     <div className="p-1 rounded bg-amber/20 text-amber"><CheckCircle aria-hidden="true" className="w-5 h-5" /></div>
-                                    <span className="text-lg">Skoðaðu einkunnir og umsagnir</span>
+                                    <span className="text-base">Skoðaðu einkunnir og umsagnir</span>
                                 </li>
                                 <li className="flex items-center gap-3">
                                     <div className="p-1 rounded bg-amber/20 text-amber"><CheckCircle aria-hidden="true" className="w-5 h-5" /></div>
-                                    <span className="text-lg">Hafðu beint samband við verktaka</span>
+                                    <span className="text-base">Hafðu beint samband við verktaka</span>
                                 </li>
                             </ul>
 
                             <div className="flex gap-4">
                                 <Link
                                     to="/torgid"
-                                    className="btn btn-primary bg-amber text-charcoal hover:bg-white hover:text-charcoal px-8 py-4 text-lg"
+                                    className="btn btn-primary bg-amber text-charcoal hover:bg-white hover:text-charcoal px-8 py-4 text-base"
                                 >
                                     Skoða Torgið
                                 </Link>
                                 <Link
                                     to="/verktakar"
-                                    className="btn btn-ghost border border-white/20 text-white hover:bg-white/10 px-8 py-4 text-lg"
+                                    className="btn btn-ghost border border-white/20 text-white hover:bg-white/10 px-8 py-4 text-base"
                                 >
                                     Skráðu þjónustu (Frítt)
                                 </Link>
@@ -506,19 +506,19 @@ export default function LandingPage() {
                         <div className="hidden md:block absolute top-24 left-1/4 right-1/4 h-0 border-t-2 border-dashed border-stone-200 -z-10"></div>
 
                         <div className="text-center space-y-4">
-                            <div className="w-16 h-16 bg-amber text-charcoal rounded-full flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">1</div>
+                            <div className="w-16 h-16 bg-amber text-charcoal rounded-full flex items-center justify-center text-xl font-bold mx-auto shadow-lg">1</div>
                             <h3 className="text-xl font-bold">Stofnaðu aðgang</h3>
                             <p className="text-grey-dark">Þú skráir þig inn og gefur húsinu nafn. Algjörlega ókeypis — enginn falinn kostnaður.</p>
                         </div>
 
                         <div className="text-center space-y-4">
-                            <div className="w-16 h-16 bg-amber text-charcoal rounded-full flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">2</div>
+                            <div className="w-16 h-16 bg-amber text-charcoal rounded-full flex items-center justify-center text-xl font-bold mx-auto shadow-lg">2</div>
                             <h3 className="text-xl font-bold">Bjóddu fjölskyldunni</h3>
                             <p className="text-grey-dark">Sendu hlekk á mömmu, pabba og systkinin. Þau skrá sig inn á 10 sekúndum.</p>
                         </div>
 
                         <div className="text-center space-y-4">
-                            <div className="w-16 h-16 bg-amber text-charcoal rounded-full flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">3</div>
+                            <div className="w-16 h-16 bg-amber text-charcoal rounded-full flex items-center justify-center text-xl font-bold mx-auto shadow-lg">3</div>
                             <h3 className="text-xl font-bold">Njóttu samverustundarinnar</h3>
                             <p className="text-grey-dark">Allir sjá bókanir strax. Allt skýrt, allt sanngjarnt. Meiri tími fyrir fjölskylduna.</p>
                         </div>
@@ -629,7 +629,7 @@ export default function LandingPage() {
                                         <CheckCircle aria-hidden="true" className="w-5 h-5 text-amber-ink group-hover:text-inherit" />
                                     </div>
                                     <div>
-                                        <h3 className="text-lg font-bold mb-1">Settu sumarhúsið á símann þinn</h3>
+                                        <h3 className="text-xl font-bold mb-1">Settu sumarhúsið á símann þinn</h3>
                                         <p className="text-grey-dark">Bættu Bústaðnum á heimaskjáinn þinn á augabragði. Engin þörf á App Store – virkar eins og app, beint í gegnum vafrann.</p>
                                     </div>
                                 </li>
@@ -638,7 +638,7 @@ export default function LandingPage() {
                                         <CheckCircle aria-hidden="true" className="w-5 h-5 text-amber-ink group-hover:text-inherit" />
                                     </div>
                                     <div>
-                                        <h3 className="text-lg font-bold mb-1">Rauntíma tilkynningar</h3>
+                                        <h3 className="text-xl font-bold mb-1">Rauntíma tilkynningar</h3>
                                         <p className="text-grey-dark">Fáðu tilkynningu um leið og einhver bókar næstu helgi, bætir við á innkaupalistann eða þegar nýtt verkefni er stofnað.</p>
                                     </div>
                                 </li>
@@ -647,7 +647,7 @@ export default function LandingPage() {
                                         <CheckCircle aria-hidden="true" className="w-5 h-5 text-amber-ink group-hover:text-inherit" />
                                     </div>
                                     <div>
-                                        <h3 className="text-lg font-bold mb-1">Allt á hreinu á staðnum</h3>
+                                        <h3 className="text-xl font-bold mb-1">Allt á hreinu á staðnum</h3>
                                         <p className="text-grey-dark">Skráðu komu, athugaðu veðurspána eða finndu WiFi lykilorðið með einum smelli þegar þú mætir í bústaðinn.</p>
                                     </div>
                                 </li>
@@ -656,7 +656,7 @@ export default function LandingPage() {
                                         <CheckCircle aria-hidden="true" className="w-5 h-5 text-amber-ink group-hover:text-inherit" />
                                     </div>
                                     <div>
-                                        <h3 className="text-lg font-bold mb-1">Virkar líka ótengt</h3>
+                                        <h3 className="text-xl font-bold mb-1">Virkar líka ótengt</h3>
                                         <p className="text-grey-dark">Dagatal, verkefni og innkaupalisti eru læsileg þó ekkert netsamband sé í bústaðnum — breytingar samstillast sjálfkrafa þegar samband næst á ný.</p>
                                     </div>
                                 </li>
@@ -669,17 +669,17 @@ export default function LandingPage() {
             {/* Free Section */}
             <section className="py-24 bg-white">
                 <div className="container max-w-5xl mx-auto px-6">
-                    <h2 className="text-center text-4xl font-serif mb-4">Ókeypis — fyrir alla</h2>
+                    <h2 className="text-center text-4xl md:text-5xl font-serif mb-4">Ókeypis — fyrir alla</h2>
                     <p className="text-center text-grey-mid mb-16 max-w-2xl mx-auto">Bústaðurinn.is er ókeypis og opið öllum. Enginn falinn kostnaður, engin áskrift, engin binding.</p>
 
                     <div className="max-w-2xl mx-auto">
                         <div className="card relative ring-4 ring-amber transform motion-safe:hover:-translate-y-1 transition-transform bg-white overflow-hidden">
                             <div className="text-center mb-8 pt-4">
-                                <h3 className="text-2xl font-serif mb-2">Allir eiginleikar</h3>
+                                <h3 className="text-xl font-serif mb-2">Allir eiginleikar</h3>
                                 <div className="flex flex-col items-center">
                                     <div className="text-5xl font-bold font-serif mb-2 text-charcoal">0 kr <span className="text-base font-normal text-grey-mid">/ alltaf</span></div>
                                 </div>
-                                <p className="text-sm text-charcoal/80 bg-amber/10 inline-block px-3 py-1 rounded">
+                                <p className="text-sm text-grey-mid mb-0">
                                     Ókeypis að eilífu
                                 </p>
                             </div>
@@ -711,7 +711,7 @@ export default function LandingPage() {
                                 </li>
                             </ul>
 
-                            <Link to="/signup" className="btn btn-primary bg-amber text-charcoal w-full py-4 text-lg shadow-lg shadow-amber/20 border-0">
+                            <Link to="/signup" className="btn btn-primary bg-amber text-charcoal w-full py-4 text-base shadow-lg shadow-amber/20 border-0">
                                 Stofna ókeypis aðgang
                             </Link>
                         </div>
@@ -730,7 +730,7 @@ export default function LandingPage() {
             {/* Q&A Section */}
             <section className="py-24 bg-white border-t border-stone-100">
                 <div className="container max-w-4xl mx-auto px-6">
-                    <h2 className="text-3xl md:text-4xl font-serif text-center mb-16">Algengar spurningar</h2>
+                    <h2 className="text-4xl md:text-5xl font-serif text-center mb-16">Algengar spurningar</h2>
 
                     <div className="space-y-8">
                         <div>
@@ -773,20 +773,20 @@ export default function LandingPage() {
             {/* Final CTA */}
             <section className="py-24 bg-charcoal text-bone text-center">
                 <div className="container mx-auto px-6">
-                    <h2 className="text-3xl md:text-4xl font-serif mb-6 text-bone">Tilbúinn að prófa?</h2>
+                    <h2 className="text-4xl md:text-5xl font-serif mb-6 text-bone">Tilbúinn að prófa?</h2>
                     <p className="text-xl text-grey-warm mb-8 max-w-2xl mx-auto">
                         Ókeypis og opið öllum. Stofnaðu aðgang á undir mínútu.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Link
                             to="/signup"
-                            className="btn btn-primary bg-amber text-charcoal hover:bg-amber-dark text-lg px-8 py-4 shadow-xl shadow-amber/20"
+                            className="btn btn-primary bg-amber text-charcoal hover:bg-amber-dark text-base px-8 py-4 shadow-xl shadow-amber/20"
                         >
                             Stofna ókeypis aðgang
                         </Link>
                         <Link
                             to="/prufa"
-                            className="btn btn-ghost border-2 border-white/20 text-bone hover:bg-white/10 text-lg px-8 py-4"
+                            className="btn btn-ghost border-2 border-white/20 text-bone hover:bg-white/10 text-base px-8 py-4"
                         >
                             Skoða prufu-útgáfu (Engin skráning)
                         </Link>

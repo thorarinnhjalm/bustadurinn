@@ -97,7 +97,7 @@ export default function NewsletterSignup({ variant = 'full' }: NewsletterSignupP
                 </div>
 
                 <div className="flex-1 text-center md:text-left">
-                    <h3 className="text-2xl font-serif font-bold mb-2">Fróðleikur og ráð í póstinn</h3>
+                    <h3 className="text-xl font-serif font-bold mb-2">Fróðleikur og ráð í póstinn</h3>
                     <p className="text-stone-500 mb-6">
                         Fáðu hagnýt ráð um rekstur sumarhúsa og tilkynningar þegar við bætum við nýjum eiginleikum.
                     </p>
