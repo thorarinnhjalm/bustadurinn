@@ -683,7 +683,7 @@ export default function OnboardingPage() {
                                                         <span className="font-medium">{suggestion.description}</span>
                                                     </div>
                                                     {suggestion.source === 'hms' && (
-                                                        <span className="text-xs bg-green-50 text-green-700 px-1.5 py-0.5 rounded border border-green-200 font-bold uppercase tracking-wider">
+                                                        <span className="text-xs bg-green-50 text-green-700 px-1.5 py-0.5 rounded border border-green-200 font-bold">
                                                             HMS
                                                         </span>
                                                     )}

@@ -114,7 +114,7 @@ export default function MembershipConfirmModal({
 
                                 {needsNewManager && (
                                     <div className="mb-4">
-                                        <label className="label text-xs uppercase text-grey-mid" htmlFor="new-manager-select">
+                                        <label className="label text-xs text-grey-mid" htmlFor="new-manager-select">
                                             Þú ert umsjónarmaður. Veldu nýjan umsjónarmann:
                                         </label>
                                         <select
@@ -133,7 +133,7 @@ export default function MembershipConfirmModal({
 
                                 {needsTyped && (
                                     <>
-                                        <label htmlFor={`${baseId}-confirm-text`} className="block text-xs text-stone-500 mb-2 uppercase font-bold tracking-wide">
+                                        <label htmlFor={`${baseId}-confirm-text`} className="block text-xs text-stone-500 mb-2 font-bold">
                                             Skrifaðu &quot;EYÐA&quot; til að staðfesta:
                                         </label>
                                         <input
@@ -150,7 +150,7 @@ export default function MembershipConfirmModal({
 
                                 {type === 'delete_account' && reauthPasswordNeeded && (
                                     <div className="mb-4">
-                                        <label className="label text-xs uppercase text-grey-mid" htmlFor="reauth-password">
+                                        <label className="label text-xs text-grey-mid" htmlFor="reauth-password">
                                             Lykilorð
                                         </label>
                                         <input

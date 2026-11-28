@@ -47,7 +47,7 @@ export default function BookingDetailDialog({
 
                     <div className="space-y-4 mb-6">
                         <div>
-                            <p className="text-xs text-stone-500 uppercase tracking-wider font-bold">Bókað af</p>
+                            <p className="text-xs text-stone-500 font-bold">Bókað af</p>
                             <p className="text-lg font-medium">{selectedBooking.user_name}</p>
                             {/* Added Created At Date */}
                             {selectedBooking.created_at && (
@@ -59,17 +59,17 @@ export default function BookingDetailDialog({
 
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <p className="text-xs text-stone-500 uppercase tracking-wider font-bold">Frá</p>
+                                <p className="text-xs text-stone-500 font-bold">Frá</p>
                                 <p>{selectedBooking.start.toLocaleDateString('is-IS')}</p>
                             </div>
                             <div>
-                                <p className="text-xs text-stone-500 uppercase tracking-wider font-bold">Til</p>
+                                <p className="text-xs text-stone-500 font-bold">Til</p>
                                 <p>{selectedBooking.end.toLocaleDateString('is-IS')}</p>
                             </div>
                         </div>
 
                         <div>
-                            <p className="text-xs text-stone-500 uppercase tracking-wider font-bold">Tegund</p>
+                            <p className="text-xs text-stone-500 font-bold">Tegund</p>
                             <span className={`inline-block mt-1 px-2 py-1 rounded text-sm font-medium ${selectedBooking.type === 'personal' ? 'bg-amber/10 text-amber-dark' :
                                 selectedBooking.type === 'rental' ? 'bg-green-100 text-green-700' :
                                     selectedBooking.type === 'maintenance' ? 'bg-red-100 text-red-700' :
@@ -81,7 +81,7 @@ export default function BookingDetailDialog({
 
                         {selectedBooking.notes && (
                             <div>
-                                <p className="text-xs text-stone-500 uppercase tracking-wider font-bold">Athugasemd</p>
+                                <p className="text-xs text-stone-500 font-bold">Athugasemd</p>
                                 <p className="text-stone-700 bg-stone-50 p-3 rounded mt-1">{selectedBooking.notes}</p>
                             </div>
                         )}

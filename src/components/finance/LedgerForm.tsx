@@ -172,7 +172,7 @@ export default function LedgerForm({ onSave, onCancel, budgetCategories = [], in
                                 type="button"
                                 aria-pressed={splitUsers.includes(member.uid)}
                                 onClick={() => toggleSplitUser(member.uid)}
-                                className={`px-3 py-2 rounded-full text-xs font-medium border transition-all ${splitUsers.includes(member.uid)
+                                className={`px-3 py-2 rounded-full text-xs font-medium border transition ${splitUsers.includes(member.uid)
                                     ? 'bg-amber text-charcoal border-amber'
                                     : 'bg-white text-stone-600 border-stone-200 hover:border-amber'
                                     }`}

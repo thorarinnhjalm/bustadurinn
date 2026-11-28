@@ -150,7 +150,7 @@ export default function MigrationPage() {
                                 aria-valuemax={100}
                                 aria-valuenow={Math.round(progress)}
                             >
-                                <div className="bg-amber h-2.5 rounded-full transition-all duration-300" style={{ width: `${progress}%` }}></div>
+                                <div className="bg-amber h-2.5 rounded-full transition-[width] duration-300" style={{ width: `${progress}%` }}></div>
                             </div>
                             <p className="text-right text-xs mt-1 text-grey-mid">{Math.round(progress)}%</p>
                         </div>

@@ -42,7 +42,7 @@ export default function HouseNotices({ currentHouse, currentUser, lastCheckoutCh
                         </div>
                         <Link
                             to="/settings?tab=house"
-                            className="bg-[#1a1a1a] text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-stone-800 transition-all whitespace-nowrap shadow-lg"
+                            className="bg-[#1a1a1a] text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-stone-800 transition whitespace-nowrap shadow-lg"
                         >
                             Skrá heimilisfang
                         </Link>

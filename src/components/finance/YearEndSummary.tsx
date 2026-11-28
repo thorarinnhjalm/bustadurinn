@@ -61,7 +61,7 @@ export default function YearEndSummary({ year, entries, ownerIds, members, membe
                     <div role="region" tabIndex={0} aria-label="Ársyfirlit eftir eigendum (flettu til hliðar)" className="overflow-x-auto">
                         <table className="w-full text-left text-sm">
                             <caption className="sr-only">Ársyfirlit {year} eftir eigendum</caption>
-                            <thead className="text-xs text-grey-mid uppercase border-b border-grey-warm">
+                            <thead className="text-xs text-grey-mid border-b border-grey-warm">
                                 <tr>
                                     <th scope="col" className="pb-3 pl-2">Eigandi</th>
                                     <th scope="col" className="pb-3 text-right">Eignarhlutur</th>

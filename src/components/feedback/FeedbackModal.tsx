@@ -88,7 +88,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                     <form onSubmit={handleSubmit} className="pt-1 space-y-6">
                         {/* Rating */}
                         <div className="text-center">
-                            <p id={ratingLabelId} className="text-sm font-bold text-stone-500 uppercase tracking-widest mb-3">Hvað finnst þér?</p>
+                            <p id={ratingLabelId} className="text-sm font-bold text-stone-500 mb-3">Hvað finnst þér?</p>
                             <div role="group" aria-labelledby={ratingLabelId} className="flex justify-center gap-2">
                                 {[1, 2, 3, 4, 5].map((star) => (
                                     <button
@@ -122,7 +122,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                                 value={comment}
                                 onChange={(e) => setComment(e.target.value)}
                                 placeholder="Segðu okkur hvað þér finnst..."
-                                className="w-full h-32 p-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber/50 focus:border-amber transition-all resize-none text-stone-700"
+                                className="w-full h-32 p-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber/50 focus:border-amber transition resize-none text-stone-700"
                             />
                         </div>
 
@@ -151,7 +151,7 @@ export default function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                         <button
                             type="submit"
                             disabled={isSubmitting || rating === 0}
-                            className={`w-full py-4 rounded-xl font-bold text-white transition-all flex items-center justify-center gap-2
+                            className={`w-full py-4 rounded-xl font-bold text-white transition flex items-center justify-center gap-2
                                 ${isSubmitting || rating === 0
                                     ? 'bg-stone-300 cursor-not-allowed'
                                     : 'bg-[#1a1a1a] hover:bg-stone-800 shadow-lg shadow-stone-200 active:scale-[0.98]'

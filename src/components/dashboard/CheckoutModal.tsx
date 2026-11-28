@@ -107,13 +107,13 @@ export default function CheckoutModal({
                                 value={message}
                                 onChange={(e) => onMessageChange(e.target.value)}
                                 placeholder="Takk fyrir okkur! Allt til fyrirmyndar..."
-                                className="w-full h-24 p-3 rounded-xl border border-stone-200 focus:border-amber focus:ring-1 focus:ring-amber outline-none resize-none text-sm transition-all"
+                                className="w-full h-24 p-3 rounded-xl border border-stone-200 focus:border-amber focus:ring-1 focus:ring-amber outline-none resize-none text-sm transition"
                             />
                         </div>
 
                         {hasChecklist ? (
                             <fieldset className="bg-stone-50 p-4 rounded-xl border-0 m-0 min-w-0">
-                                <legend className="text-xs font-bold text-stone-500 uppercase tracking-wide p-0 mb-3">
+                                <legend className="text-xs font-bold text-stone-500 p-0 mb-3">
                                     Gátlisti fyrir brottför (valfrjálst)
                                 </legend>
                                 <div className="space-y-2">
@@ -141,7 +141,7 @@ export default function CheckoutModal({
 
                         {hasSupplyChecklist && (
                             <div className="bg-stone-50 p-4 rounded-xl">
-                                <p className="text-xs font-bold text-stone-500 uppercase tracking-wide mb-1 flex items-center gap-2">
+                                <p className="text-xs font-bold text-stone-500 mb-1 flex items-center gap-2">
                                     <Package size={14} aria-hidden="true" /> Birgðastaða
                                 </p>
                                 <p className="text-xs text-stone-500 mb-3">

@@ -37,7 +37,7 @@ export default function FinanceCard({ currentHouse, currentUser, finances, budge
                     <ChevronRight size={18} aria-hidden="true" />
                 </Link>
             </div>
-            <div className="bg-[#1a1a1a] p-6 rounded-2xl text-white shadow-xl shadow-stone-200 relative overflow-hidden group hover:shadow-2xl motion-safe:hover:scale-[1.01] transition-all duration-300">
+            <div className="bg-[#1a1a1a] p-6 rounded-2xl text-white shadow-xl shadow-stone-200 relative overflow-hidden group hover:shadow-2xl motion-safe:hover:scale-[1.01] transition duration-300">
                 {/* Decorative Gradients */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-amber/20 to-transparent opacity-50 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
 
@@ -46,7 +46,7 @@ export default function FinanceCard({ currentHouse, currentUser, finances, budge
                         <div className="p-1.5 bg-white/10 rounded-md">
                             <Wallet size={16} className="text-amber" aria-hidden="true" />
                         </div>
-                        <p className="text-stone-400 text-xs font-bold uppercase tracking-widest">Staða sjóðs</p>
+                        <p className="text-stone-400 text-xs font-bold">Staða sjóðs</p>
                     </div>
 
                     <h4 className="text-4xl font-serif text-white mb-6 tracking-tight">
@@ -57,7 +57,7 @@ export default function FinanceCard({ currentHouse, currentUser, finances, budge
                         <div className="space-y-3">
                             <div className="bg-white/5 backdrop-blur-sm rounded-xl p-3 border border-white/5">
                                 <div className="flex justify-between items-end mb-2">
-                                    <p className="text-stone-400 text-[10px] font-bold uppercase tracking-widest">Nýting áætlunar ({budgetPlan.year})</p>
+                                    <p className="text-stone-400 text-[10px] font-bold">Nýting áætlunar ({budgetPlan.year})</p>
                                     <p className="text-white text-xs font-bold">{Math.round((finances.actualYTD / (budgetPlan.items.filter(i => i.type !== 'income').reduce((sum, i) => sum + (i.frequency === 'monthly' ? i.estimated_amount * 12 : i.estimated_amount), 0) || 1)) * 100)}%</p>
                                 </div>
                                 <div
@@ -69,20 +69,20 @@ export default function FinanceCard({ currentHouse, currentUser, finances, budge
                                     className="h-1.5 bg-white/10 rounded-full overflow-hidden"
                                 >
                                     <div
-                                        className={`h-full transition-all duration-1000 ${finances.actualYTD > budgetPlan.items.filter(i => i.type !== 'income').reduce((sum, i) => sum + (i.frequency === 'monthly' ? i.estimated_amount * 12 : i.estimated_amount), 0) ? 'bg-red-400' : 'bg-amber'}`}
+                                        className={`h-full transition-[width,background-color] duration-1000 ${finances.actualYTD > budgetPlan.items.filter(i => i.type !== 'income').reduce((sum, i) => sum + (i.frequency === 'monthly' ? i.estimated_amount * 12 : i.estimated_amount), 0) ? 'bg-red-400' : 'bg-amber'}`}
                                         style={{ width: `${Math.min((finances.actualYTD / (budgetPlan.items.filter(i => i.type !== 'income').reduce((sum, i) => sum + (i.frequency === 'monthly' ? i.estimated_amount * 12 : i.estimated_amount), 0) || 1)) * 100, 100)}%` }}
                                     ></div>
                                 </div>
                             </div>
                             <div className="flex gap-4">
                                 <div className="flex-1 bg-white/5 backdrop-blur-sm rounded-xl p-3 border border-white/5">
-                                    <p className="text-stone-400 text-[10px] font-bold uppercase tracking-widest mb-1">Áætlun ársins</p>
+                                    <p className="text-stone-400 text-[10px] font-bold mb-1">Áætlun ársins</p>
                                     <p className="text-white font-serif text-lg leading-none">
                                         {budgetPlan.items.filter(i => i.type !== 'income').reduce((sum, i) => sum + (i.frequency === 'monthly' ? i.estimated_amount * 12 : i.estimated_amount), 0).toLocaleString('is-IS')} <span className="text-[10px] font-sans font-normal text-stone-500">kr.</span>
                                     </p>
                                 </div>
                                 <div className="flex-1 bg-white/5 backdrop-blur-sm rounded-xl p-3 border border-white/5">
-                                    <p className="text-stone-400 text-[10px] font-bold uppercase tracking-widest mb-1">Raun eyðsla í ár</p>
+                                    <p className="text-stone-400 text-[10px] font-bold mb-1">Raun eyðsla í ár</p>
                                     <p className="text-white font-serif text-lg leading-none">
                                         {finances.actualYTD.toLocaleString('is-IS')} <span className="text-[10px] font-sans font-normal text-stone-500">kr.</span>
                                     </p>
@@ -94,7 +94,7 @@ export default function FinanceCard({ currentHouse, currentUser, finances, budge
                             <div className="flex items-center gap-3 text-sm">
                                 <div aria-hidden="true" className={`w-2 h-2 rounded-full ${finances.lastAction.toLowerCase().includes('greiddi') ? 'bg-red-500' : 'bg-green-500'} shadow-[0_0_8px_rgba(239,68,68,0.6)]`}></div>
                                 <div className="flex-1 min-w-0">
-                                    <p className="text-stone-300 text-xs uppercase tracking-wide font-bold mb-0.5">Síðasta færsla</p>
+                                    <p className="text-stone-300 text-xs font-bold mb-0.5">Síðasta færsla</p>
                                     <p className="text-white font-medium truncate">{finances.lastAction}</p>
                                 </div>
                             </div>

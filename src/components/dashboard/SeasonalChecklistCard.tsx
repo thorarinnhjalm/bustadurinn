@@ -135,7 +135,7 @@ export default function SeasonalChecklistCard({ house, seasonalLogged, onConfirm
 
                             <div className="space-y-4">
                                 <fieldset className="bg-stone-50 p-4 rounded-xl border-0 m-0 min-w-0">
-                                    <legend className="text-xs font-bold text-stone-500 uppercase tracking-wide p-0 mb-3">
+                                    <legend className="text-xs font-bold text-stone-500 p-0 mb-3">
                                         Gátlisti (valfrjálst)
                                     </legend>
                                     <div className="space-y-2">

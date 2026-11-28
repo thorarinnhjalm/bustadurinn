@@ -103,7 +103,7 @@ export default function QuickHelpModal({ isOpen, onClose }: QuickHelpModalProps)
                                 role="region"
                                 aria-labelledby={buttonId}
                                 inert={!isOpenItem}
-                                className={`overflow-hidden transition-all duration-200 ${isOpenItem ? 'max-h-48' : 'max-h-0'}`}
+                                className={`overflow-hidden transition-[max-height] duration-200 ${isOpenItem ? 'max-h-48' : 'max-h-0'}`}
                             >
                                 <p className="px-6 pb-4 text-stone-600 text-sm leading-relaxed">
                                     {faq.a}

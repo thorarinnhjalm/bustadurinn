@@ -78,7 +78,7 @@ export default function GasCylinderCard({ gasCylinder, onRecordChange }: GasCyli
                     <Flame size={18} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                    <p className="text-[10px] font-bold text-stone-500 uppercase tracking-widest mb-1">
+                    <p className="text-[10px] font-bold text-stone-500 mb-1">
                         Gaskútur
                     </p>
                     <p className="font-medium text-charcoal">

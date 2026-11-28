@@ -59,7 +59,7 @@ export default function TransferManagerModal({ membership }: TransferManagerModa
                                 <strong>Aðvörun:</strong> Þú munt missa umsjónarréttindi (húsupplýsingar, stillingar, o.fl.) og verður venjulegur meðeigandi.
                             </div>
 
-                            <label htmlFor={`${baseId}-transfer-confirm`} className="block text-xs text-stone-500 mb-2 uppercase font-bold tracking-wide">
+                            <label htmlFor={`${baseId}-transfer-confirm`} className="block text-xs text-stone-500 mb-2 font-bold">
                                 Skrifaðu "SAMÞYKKJA" til að staðfesta:
                             </label>
 

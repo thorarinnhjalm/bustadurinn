@@ -210,7 +210,7 @@ export default function SuperAdminPage() {
             <RecentSignups users={stats.allUsers} expandedUid={expandedSignupUid} onExpandedChange={setExpandedSignupUid} />
 
             {/* Premium Sticky Header & Navigation */}
-            <div className="sticky top-0 z-50 flex flex-col bg-white/80 backdrop-blur-xl border-b border-stone-200/60 shadow-sm transition-all duration-300">
+            <div className="sticky top-0 z-50 flex flex-col bg-white/80 backdrop-blur-xl border-b border-stone-200/60 shadow-sm transition duration-300">
                 <div className="max-w-7xl mx-auto w-full px-4 md:px-8">
                     {/* Top Bar */}
                     <div className="flex flex-col md:flex-row md:items-center justify-between py-4 md:h-20 gap-4 md:gap-0">
@@ -248,7 +248,7 @@ export default function SuperAdminPage() {
                                 type="button"
                                 onClick={handleSeedDemo}
                                 disabled={actionLoading === 'seed'}
-                                className="flex items-center gap-2 px-4 py-2 bg-stone-100/50 hover:bg-stone-100 text-stone-600 rounded-lg text-sm font-medium transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
+                                className="flex items-center gap-2 px-4 py-2 bg-stone-100/50 hover:bg-stone-100 text-stone-600 rounded-lg text-sm font-medium transition motion-safe:hover:scale-105 motion-safe:active:scale-95"
                             >
                                 <Database className={`w-4 h-4 ${actionLoading === 'seed' ? 'animate-spin' : ''}`} aria-hidden="true" />
                                 <span className="font-bold">Seed Data</span>
@@ -283,7 +283,7 @@ export default function SuperAdminPage() {
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id as any)}
                                 className={`
-                                    relative flex-shrink-0 flex items-center gap-2 px-4 py-3 text-sm font-medium transition-all duration-300
+                                    relative flex-shrink-0 flex items-center gap-2 px-4 py-3 text-sm font-medium transition duration-300
                                     whitespace-nowrap rounded-t-lg select-none
                                     ${activeTab === tab.id
                                         ? 'text-charcoal'

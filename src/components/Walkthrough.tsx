@@ -102,7 +102,7 @@ export default function Walkthrough({ onClose }: WalkthroughProps) {
                     {STEPS.map((_, idx) => (
                         <div
                             key={idx}
-                            className={`h-1 flex-1 rounded-full transition-all duration-500 ${idx <= currentStep ? 'bg-amber' : 'bg-stone-100'
+                            className={`h-1 flex-1 rounded-full transition duration-500 ${idx <= currentStep ? 'bg-amber' : 'bg-stone-100'
                                 }`}
                         />
                     ))}
@@ -120,11 +120,11 @@ export default function Walkthrough({ onClose }: WalkthroughProps) {
                     </div>
 
                     <div aria-live="polite" className="flex flex-col items-center">
-                        <h2 className="text-2xl font-serif font-bold text-charcoal mb-4 transition-all duration-300">
+                        <h2 className="text-2xl font-serif font-bold text-charcoal mb-4 transition duration-300">
                             {step.title}
                         </h2>
 
-                        <p className="text-stone-500 leading-relaxed mb-8 max-w-sm transition-all duration-300">
+                        <p className="text-stone-500 leading-relaxed mb-8 max-w-sm transition duration-300">
                             {step.description}
                         </p>
                     </div>

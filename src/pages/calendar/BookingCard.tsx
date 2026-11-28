@@ -46,12 +46,12 @@ const BookingCard = ({ booking, onClick, getTypeLabel }: {
         <button
             type="button"
             onClick={() => onClick(booking)}
-            className={`block w-full text-left bg-white rounded-lg border border-stone-200 shadow-sm p-4 cursor-pointer hover:shadow-md transition-all border-l-4 ${colors.border}`}
+            className={`block w-full text-left bg-white rounded-lg border border-stone-200 shadow-sm p-4 cursor-pointer hover:shadow-md transition border-l-4 ${colors.border}`}
         >
             <div className="flex items-start justify-between mb-3">
                 <div>
                     <h3 className="font-bold text-charcoal text-lg">{booking.user_name}</h3>
-                    <span className={`inline-block text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider mt-1 ${colors.bg} ${colors.text}`}>
+                    <span className={`inline-block text-xs px-2.5 py-1 rounded-full font-bold mt-1 ${colors.bg} ${colors.text}`}>
                         {getTypeLabel(booking.type)}
                     </span>
                 </div>

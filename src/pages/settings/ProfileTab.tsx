@@ -242,7 +242,7 @@ export default function ProfileTab({
                                 aria-pressed={currentUser?.language === lang.code}
                                 onClick={() => handleUpdateLanguage(lang.code as any)}
                                 className={`
-                            p-3 rounded-lg border text-sm font-medium transition-all
+                            p-3 rounded-lg border text-sm font-medium transition
                             ${currentUser?.language === lang.code
                                         ? 'border-amber bg-amber/10 text-charcoal ring-1 ring-amber'
                                         : 'border-grey-warm hover:border-grey-mid'
@@ -296,7 +296,7 @@ export default function ProfileTab({
                         <div role="group" aria-labelledby={`${baseId}-notif-email-h`} className="space-y-4">
                             <div className="flex items-center gap-2 mb-2">
                                 <Mail size={16} className="text-stone-500" aria-hidden="true" />
-                                <h4 id={`${baseId}-notif-email-h`} className="text-sm font-bold uppercase tracking-wider text-stone-600">Tölvupóstur</h4>
+                                <h4 id={`${baseId}-notif-email-h`} className="text-sm font-bold text-stone-600">Tölvupóstur</h4>
                             </div>
 
                             <Toggle
@@ -326,7 +326,7 @@ export default function ProfileTab({
                         <div role="group" aria-labelledby={`${baseId}-notif-app-h`} className="space-y-4">
                             <div className="flex items-center gap-2 mb-2">
                                 <Bell size={16} className="text-stone-500" aria-hidden="true" />
-                                <h4 id={`${baseId}-notif-app-h`} className="text-sm font-bold uppercase tracking-wider text-stone-600">Í forritinu</h4>
+                                <h4 id={`${baseId}-notif-app-h`} className="text-sm font-bold text-stone-600">Í forritinu</h4>
                             </div>
 
                             <Toggle
@@ -358,7 +358,7 @@ export default function ProfileTab({
                                 <div aria-hidden="true" className="w-4 h-4 rounded-full bg-amber flex items-center justify-center">
                                     <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
                                 </div>
-                                <h4 className="text-sm font-bold uppercase tracking-wider text-stone-600">Push-tilkynningar</h4>
+                                <h4 className="text-sm font-bold text-stone-600">Push-tilkynningar</h4>
                             </div>
 
                             <div className="p-4 bg-stone-50 rounded-xl border border-stone-100">

@@ -20,7 +20,7 @@ export default function BookingSuccessDialog({ showSuccess, successBooking, onCl
                 <button
                     type="button"
                     onClick={onClose}
-                    className="w-full px-6 py-3 bg-gradient-to-r from-charcoal to-stone-800 text-white rounded-xl font-bold hover:from-stone-800 hover:to-charcoal transition-all shadow-lg active:scale-[0.98]"
+                    className="w-full px-6 py-3 bg-gradient-to-r from-charcoal to-stone-800 text-white rounded-xl font-bold hover:from-stone-800 hover:to-charcoal transition shadow-lg active:scale-[0.98]"
                 >
                     Loka
                 </button>

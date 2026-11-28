@@ -50,7 +50,7 @@ export default function TaskList({ tasks, onStatusChange, onDelete }: TaskListPr
             {tasks.map((task) => (
                 <div
                     key={task.id}
-                    className={`card flex items-center gap-4 p-4 transition-all hover:shadow-md group ${task.status === 'completed' ? 'opacity-60 bg-bone/50' : ''
+                    className={`card flex items-center gap-4 p-4 transition hover:shadow-md group ${task.status === 'completed' ? 'opacity-60 bg-bone/50' : ''
                         }`}
                 >
                     {/* Status Button */}

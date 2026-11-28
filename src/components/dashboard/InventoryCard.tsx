@@ -293,7 +293,7 @@ export default function InventoryCard({
                                             setShowAddForm(false);
                                             setEditingItemId(null);
                                         }}
-                                        className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
+                                        className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
                                             isActive
                                                 ? 'bg-[#1a1a1a] text-white shadow-sm'
                                                 : 'bg-stone-50 text-stone-600 hover:bg-stone-100'
@@ -322,7 +322,7 @@ export default function InventoryCard({
                                 className="bg-amber/5 p-4 rounded-xl border border-amber/20 space-y-3 animate-in fade-in duration-200"
                             >
                                 <div className="flex justify-between items-center">
-                                    <h5 className="text-xs font-bold uppercase tracking-wider text-amber-900">
+                                    <h5 className="text-xs font-bold text-amber-900">
                                         Nýtt atriði í ({activeCategoryConfig.label})
                                     </h5>
                                     <button
@@ -443,7 +443,7 @@ export default function InventoryCard({
                                     return (
                                         <div
                                             key={item.id}
-                                            className={`group/item flex items-center justify-between p-3 rounded-xl border text-left transition-all ${
+                                            className={`group/item flex items-center justify-between p-3 rounded-xl border text-left transition ${
                                                 isOut
                                                     ? 'bg-amber/5 border-amber/20 text-stone-700'
                                                     : 'bg-stone-50 border-stone-100 text-stone-700 hover:border-stone-200'
@@ -485,7 +485,7 @@ export default function InventoryCard({
                                                 <button
                                                     type="button"
                                                     onClick={() => handleToggleStatus(item)}
-                                                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all ${
+                                                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition ${
                                                         isOut
                                                             ? 'bg-amber text-[#1a1a1a] shadow-sm'
                                                             : 'bg-emerald-700 text-white shadow-sm hover:bg-emerald-800'

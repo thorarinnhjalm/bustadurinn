@@ -48,7 +48,7 @@ export default function NextBookingCard({ nextBooking, onOpenDetails }: NextBook
                     </div>
                 )}
             </div>
-            <div className="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm relative overflow-hidden group hover:shadow-lg transition-all duration-300">
+            <div className="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm relative overflow-hidden group hover:shadow-lg transition duration-300">
                 <div className="absolute top-0 left-0 w-1.5 h-full bg-amber" aria-hidden="true"></div>
 
                 {/* Background Pattern */}
@@ -61,7 +61,7 @@ export default function NextBookingCard({ nextBooking, onOpenDetails }: NextBook
                         <>
                             <div className="flex items-start justify-between mb-6">
                                 <div>
-                                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber/10 text-amber-ink font-bold text-xs rounded-full uppercase tracking-wider mb-3">
+                                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber/10 text-amber-ink font-bold text-xs rounded-full mb-3">
                                         <div className="w-1.5 h-1.5 rounded-full bg-amber motion-safe:animate-pulse" aria-hidden="true"></div>
                                         {getDaysUntil(nextBooking.start)}
                                     </div>
@@ -76,7 +76,7 @@ export default function NextBookingCard({ nextBooking, onOpenDetails }: NextBook
 
                             <div className="flex items-center gap-4 pt-4 border-t border-stone-100">
                                 <div className="text-center flex-1">
-                                    <p className="text-[10px] uppercase text-stone-500 font-bold tracking-widest mb-0.5">Nætur</p>
+                                    <p className="text-[10px] text-stone-500 font-bold mb-0.5">Nætur</p>
                                     <p className="font-bold text-lg text-[#1a1a1a]">
                                         {bookingNights(nextBooking.start, nextBooking.end)}
                                     </p>

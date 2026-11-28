@@ -153,7 +153,7 @@ export default function GuestsTab({
                         <h2 className="text-2xl font-serif font-bold text-charcoal mb-2">Fastur Gestahlekkur</h2>
                         <p className="text-grey-mid">Einn fastur hlekkur fyrir húsið sem hægt er að senda handvirkt. Virkur þar til honum er eytt.</p>
                     </div>
-                    <div className="bg-amber/10 text-amber-ink px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">
+                    <div className="bg-amber/10 text-amber-ink px-3 py-1 rounded text-xs font-bold">
                         Mælt með fyrir fjölskyldu
                     </div>
                 </div>
@@ -411,7 +411,7 @@ export default function GuestsTab({
                                     type="button"
                                     aria-pressed={editLang === 'is'}
                                     onClick={() => setEditLang('is')}
-                                    className={`px-3 py-1.5 rounded text-xs font-medium transition-all ${editLang === 'is'
+                                    className={`px-3 py-1.5 rounded text-xs font-medium transition ${editLang === 'is'
                                         ? 'bg-white text-charcoal shadow-sm'
                                         : 'text-grey-mid hover:text-stone-700'
                                         }`}
@@ -422,7 +422,7 @@ export default function GuestsTab({
                                     type="button"
                                     aria-pressed={editLang === 'en'}
                                     onClick={() => setEditLang('en')}
-                                    className={`px-3 py-1.5 rounded text-xs font-medium transition-all ${editLang === 'en'
+                                    className={`px-3 py-1.5 rounded text-xs font-medium transition ${editLang === 'en'
                                         ? 'bg-white text-charcoal shadow-sm'
                                         : 'text-grey-mid hover:text-stone-700'
                                         }`}
@@ -432,11 +432,11 @@ export default function GuestsTab({
                             </div>
                         </div>
 
-                        <div className={`transition-all duration-300 ${editLang === 'en' ? 'bg-amber-50/50 p-4 rounded-lg border border-amber-100' : ''}`}>
+                        <div className={`transition duration-300 ${editLang === 'en' ? 'bg-amber-50/50 p-4 rounded-lg border border-amber-100' : ''}`}>
                             <div className="mb-4">
                                 <label htmlFor={`${baseId}-gi-rules`} className="label flex items-center gap-2">
                                     Húsreglur
-                                    {editLang === 'en' && <span className="text-[10px] uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Enska</span>}
+                                    {editLang === 'en' && <span className="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Enska</span>}
                                 </label>
                                 <textarea
                                     id={`${baseId}-gi-rules`}
@@ -453,7 +453,7 @@ export default function GuestsTab({
                             <div className="mb-4">
                                 <label htmlFor={`${baseId}-gi-directions`} className="label flex items-center gap-2">
                                     Leiðarlýsing (eða hlekkur á kort)
-                                    {editLang === 'en' && <span className="text-[10px] uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Enska</span>}
+                                    {editLang === 'en' && <span className="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Enska</span>}
                                 </label>
                                 <textarea
                                     id={`${baseId}-gi-directions`}
@@ -476,7 +476,7 @@ export default function GuestsTab({
                             <div>
                                 <label htmlFor={`${baseId}-gi-access`} className="label flex items-center gap-2">
                                     Aðgangsleiðbeiningar (Lykilbox ofl.)
-                                    {editLang === 'en' && <span className="text-[10px] uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Enska</span>}
+                                    {editLang === 'en' && <span className="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Enska</span>}
                                 </label>
                                 <textarea
                                     id={`${baseId}-gi-access`}

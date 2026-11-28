@@ -52,7 +52,7 @@ export default function MarketingLayout({
         { name: 'Eiginleikar', path: '/eiginleikar' },
         { name: 'Handbók', path: '/handbok' },
         { name: 'Torgið', path: '/torgid' },
-        { name: 'Fyrir Verktaka', path: '/verktakar' },
+        { name: 'Fyrir verktaka', path: '/verktakar' },
     ];
 
     return (
@@ -85,7 +85,7 @@ export default function MarketingLayout({
                                 key={link.path}
                                 to={link.path}
                                 aria-current={location.pathname === link.path ? 'page' : undefined}
-                                className={`font-medium transition-colors text-sm uppercase tracking-wide ${isCurrent(link.path)}`}
+                                className={`font-medium transition-colors text-sm ${isCurrent(link.path)}`}
                             >
                                 {link.name}
                             </Link>
@@ -137,17 +137,17 @@ export default function MarketingLayout({
                                 key={link.path}
                                 to={link.path}
                                 onClick={() => setIsMenuOpen(false)}
-                                className={`text-lg font-serif font-bold text-charcoal transition-all duration-300 transform ${isMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+                                className={`text-lg font-serif font-bold text-charcoal transition duration-300 transform ${isMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
                                 style={{ transitionDelay: `${idx * 50}ms` }}
                             >
                                 {link.name}
                             </Link>
                         ))}
-                        <div className={`w-12 h-0.5 bg-amber/20 transition-all duration-500 ${isMenuOpen ? 'w-24' : 'w-0'}`}></div>
+                        <div className={`w-12 h-0.5 bg-amber/20 transition-[width] duration-500 ${isMenuOpen ? 'w-24' : 'w-0'}`}></div>
                         <Link
                             to="/login"
                             onClick={() => setIsMenuOpen(false)}
-                            className={`text-lg font-semibold text-charcoal hover:text-amber-ink transition-all duration-300 transform ${isMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+                            className={`text-lg font-semibold text-charcoal hover:text-amber-ink transition duration-300 transform ${isMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
                             style={{ transitionDelay: `${navLinks.length * 50}ms` }}
                         >
                             Innskrá
@@ -185,12 +185,12 @@ export default function MarketingLayout({
                             <Link to="/eiginleikar" className="text-white hover:text-amber transition-colors text-base font-bold">Eiginleikar</Link>
                             <Link to="/handbok" className="text-white hover:text-amber transition-colors text-base font-bold">Handbók</Link>
                             <Link to="/spurt-og-svarad" className="text-white hover:text-amber transition-colors text-base font-bold whitespace-nowrap">Algengar spurningar</Link>
-                            <Link to="/um-okkur" className="text-white hover:text-amber transition-colors text-base font-bold">Um Okkur</Link>
+                            <Link to="/um-okkur" className="text-white hover:text-amber transition-colors text-base font-bold">Um okkur</Link>
                             <Link to="/hafa-samband" className="text-white hover:text-amber transition-colors text-base font-bold whitespace-nowrap">Hafa samband</Link>
                             <Link to="/personuvernd" className="text-white hover:text-amber transition-colors text-base font-bold">Persónuvernd</Link>
                             <Link to="/skilmalar" className="text-white hover:text-amber transition-colors text-base font-bold">Skilmálar</Link>
                             <Link to="/torgid" className="text-white hover:text-amber transition-colors text-base font-bold">Torgið</Link>
-                            <Link to="/verktakar" className="text-amber-400 hover:text-amber-300 transition-colors text-base font-bold">Fyrir Verktaka</Link>
+                            <Link to="/verktakar" className="text-amber-400 hover:text-amber-300 transition-colors text-base font-bold">Fyrir verktaka</Link>
                         </nav>
 
                         <div className="text-center space-y-12">
@@ -200,7 +200,7 @@ export default function MarketingLayout({
                                     href="https://www.facebook.com/bustadurinn.is/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group flex items-center gap-3 px-6 py-3 bg-white/10 hover:bg-white/20 rounded-xl border border-white/20 hover:border-amber/50 transition-all duration-300 motion-safe:hover:scale-105"
+                                    className="group flex items-center gap-3 px-6 py-3 bg-white/10 hover:bg-white/20 rounded-xl border border-white/20 hover:border-amber/50 transition duration-300 motion-safe:hover:scale-105"
                                 >
                                     <svg aria-hidden="true" className="w-5 h-5 text-white group-hover:text-amber transition-colors" fill="currentColor" viewBox="0 0 24 24">
                                         <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
@@ -214,7 +214,7 @@ export default function MarketingLayout({
                                     href="https://www.linkedin.com/company/bústaðurinn-is/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group flex items-center gap-3 px-6 py-3 bg-white/10 hover:bg-white/20 rounded-xl border border-white/20 hover:border-amber/50 transition-all duration-300 motion-safe:hover:scale-105"
+                                    className="group flex items-center gap-3 px-6 py-3 bg-white/10 hover:bg-white/20 rounded-xl border border-white/20 hover:border-amber/50 transition duration-300 motion-safe:hover:scale-105"
                                 >
                                     <svg aria-hidden="true" className="w-5 h-5 text-white group-hover:text-amber transition-colors" fill="currentColor" viewBox="0 0 24 24">
                                         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -229,10 +229,10 @@ export default function MarketingLayout({
                             <p className="text-white font-serif italic text-2xl tracking-wide">Betra skipulag fyrir sumarhúsið.</p>
 
                             <div className="space-y-4">
-                                <p className="text-[12px] text-white uppercase tracking-[0.3em] font-black opacity-90">
+                                <p className="text-sm text-white font-semibold">
                                     © {new Date().getFullYear()} Bústaðurinn.is.
                                 </p>
-                                <p className="text-[11px] text-stone-200 uppercase tracking-[0.2em] font-bold opacity-80">
+                                <p className="text-sm text-stone-200">
                                     Útgefið af Neðri Hóll Hugmyndahús ehf.
                                 </p>
                                 <div className="text-[10px] text-stone-300/70 space-y-1 font-medium">

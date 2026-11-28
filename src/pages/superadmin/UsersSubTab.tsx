@@ -142,11 +142,11 @@ export default function UsersSubTab({ stats, actionLoading, setActionLoading, us
 
                             <div className="grid grid-cols-2 gap-4 text-sm mb-4 border-t border-stone-100 pt-3">
                                 <div>
-                                    <p className="text-[10px] text-stone-500 font-bold uppercase tracking-wider mb-0.5">Hús</p>
+                                    <p className="text-[10px] text-stone-500 font-bold mb-0.5">Hús</p>
                                     <p className="font-mono">{user.house_ids?.length || 0}</p>
                                 </div>
                                 <div>
-                                    <p className="text-[10px] text-stone-500 font-bold uppercase tracking-wider mb-0.5">Skráður</p>
+                                    <p className="text-[10px] text-stone-500 font-bold mb-0.5">Skráður</p>
                                     <p className="font-mono text-xs">{timestamp.toLocaleDateString('is-IS')}</p>
                                 </div>
                             </div>

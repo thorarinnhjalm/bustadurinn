@@ -56,7 +56,7 @@ export default function AdminLayout({
             <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-charcoal text-bone flex items-center justify-between px-4 z-40 border-b border-stone-800">
                 <div className="flex items-center gap-3">
                     <BrandLogo size="sm" className="text-white" />
-                    <span className="text-[10px] bg-amber/20 text-amber px-2 py-0.5 rounded uppercase tracking-wider font-semibold">Kerfisstjórn</span>
+                    <span className="text-sm text-stone-400">Kerfisstjórn</span>
                 </div>
                 <button
                     type="button"
@@ -90,9 +90,7 @@ export default function AdminLayout({
                 {/* Logo / Header (Desktop only) */}
                 <div className="p-6 border-b border-stone-800 hidden md:block">
                     <BrandLogo size="md" className="text-white" />
-                    <div className="mt-2 text-[10px] bg-amber/20 text-amber inline-block px-2 py-0.5 rounded uppercase tracking-wider font-semibold">
-                        Kerfisstjórn
-                    </div>
+                    <p className="mt-2 mb-0 text-sm text-stone-400">Kerfisstjórn</p>
                 </div>
 
                 {/* Header Actions / House Switcher */}
@@ -100,7 +98,7 @@ export default function AdminLayout({
                     {/* If user has houses, list them */}
                     {userHouses.length > 0 ? (
                         <div className="space-y-2">
-                            <p className="text-[10px] uppercase tracking-wider text-stone-400 font-bold px-1">Mín Hús</p>
+                            <p className="text-[10px] text-stone-400 font-bold px-1">Mín Hús</p>
                             {userHouses.map(house => (
                                 <button
                                     type="button"
@@ -151,7 +149,7 @@ export default function AdminLayout({
 
                 {/* System Status */}
                 <div className="px-4 py-3 border-t border-stone-800">
-                    <p className="text-xs text-stone-400 uppercase tracking-wider mb-3">Ástand Kerfis</p>
+                    <p className="text-xs text-stone-400 mb-3">Ástand Kerfis</p>
                     <div className="space-y-2">
                         <div className="flex items-center gap-2 text-xs">
                             <div className="w-2 h-2 bg-green-500 rounded-full"></div>

@@ -77,7 +77,7 @@ export default function CheckInModal({
         >
             <p className="text-sm text-stone-500 mb-4">Skráðu þig inn í húsið</p>
             <fieldset className="bg-stone-50 p-4 rounded-xl border-0 m-0 min-w-0">
-                <legend className="text-xs font-bold text-stone-500 uppercase tracking-wide p-0 mb-3">
+                <legend className="text-xs font-bold text-stone-500 p-0 mb-3">
                     Komugátlisti (valfrjálst)
                 </legend>
                 <div className="space-y-2">
