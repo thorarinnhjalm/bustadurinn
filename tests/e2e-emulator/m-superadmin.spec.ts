@@ -4,7 +4,10 @@ import { H2, H2_NAME, HOUSE_NAME, seedSuperAdmin, C } from './support/seed';
 test.beforeEach(async ({ page }) => {
   await freshSeed();
   await seedSuperAdmin();
-  await page.addInitScript(() => localStorage.setItem('has_seen_walkthrough', 'true'));
+  // Init scripts also run in iframes; the email preview is a sandboxed frame without storage access.
+  await page.addInitScript(() => {
+    try { localStorage.setItem('has_seen_walkthrough', 'true'); } catch { /* sandboxed frame */ }
+  });
 });
 
 const TOP = ['Yfirlit', 'Gögn', 'Samskipti', 'Greining', 'Kerfi'];
@@ -235,6 +238,32 @@ test('m: email templates: edit the subject and save', async ({ page }, testInfo)
   await expect(page.getByText('Nýtt efni: velkomin')).toBeVisible();
   expect((await getDoc('email_templates/welcome'))!.subject).toBe('Nýtt efni: velkomin');
   await shot(page, 'm-superadmin-templates', testInfo);
+});
+
+test('m: email templates: preview renders the HTML with sample values in a sandboxed frame', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'desktop layout');
+  await login(page, A, '/super-admin');
+  await topTab(page, 'Samskipti').click();
+  await subTab(page, 'Sniðmát').click();
+  await page.getByRole('button', { name: 'Forskoða sniðmát welcome' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Breyta sniðmáti: welcome' });
+  await expect(dialog.getByRole('button', { name: 'Forskoðun' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(dialog.getByText('Velkomin í Bústaðurinn.is', { exact: true })).toBeVisible();
+
+  const frameEl = dialog.locator('iframe[title="Forskoðun á tölvupósti"]');
+  await expect(frameEl).toHaveAttribute('sandbox', '');
+  // {name} is filled with the signed-in admin's name, as in the test email
+  await expect(page.frameLocator('iframe[title="Forskoðun á tölvupósti"]').locator('p')).toHaveText(/^Hæ (?!\{name\}).+/);
+
+  await dialog.getByRole('button', { name: 'Sími' }).click();
+  await expect.poll(async () => (await frameEl.boundingBox())!.width).toBeLessThan(400);
+
+  // edits in the HTML view show up in the preview
+  await dialog.getByRole('button', { name: 'HTML' }).click();
+  await dialog.getByLabel('HTML efni').fill('<h1>Halló {name}</h1>');
+  await dialog.getByRole('button', { name: 'Forskoðun' }).click();
+  await expect(page.frameLocator('iframe[title="Forskoðun á tölvupósti"]').locator('h1')).toHaveText(/^Halló (?!\{name\}).+/);
+  await shot(page, 'm-superadmin-template-preview', testInfo);
 });
 
 test('m: feedback: featuring writes a sanitised public copy, unfeaturing removes it', async ({ page }, testInfo) => {
