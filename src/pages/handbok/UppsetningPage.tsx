@@ -353,15 +353,15 @@ export default function UppsetningPage() {
                     <h2 className="text-2xl font-serif font-bold mb-6">Sjá einnig</h2>
                     <div className="grid md:grid-cols-3 gap-4">
                         <Link to="/handbok/bokunarkerfi" className="block bg-stone-50 hover:bg-amber/10 rounded-lg p-5 transition-colors">
-                            <h3 className="font-bold text-charcoal mb-1">Bókunarkerfi fyrir sameignarhús</h3>
+                            <h3 className="text-lg font-bold text-charcoal mb-1">Bókunarkerfi fyrir sameignarhús</h3>
                             <p className="text-sm text-grey-dark">Sanngirnisregla og árekstraviðvörun fyrir bókanir.</p>
                         </Link>
                         <Link to="/handbok/fjarmal" className="block bg-stone-50 hover:bg-amber/10 rounded-lg p-5 transition-colors">
-                            <h3 className="font-bold text-charcoal mb-1">Fjárhaldslausnir</h3>
+                            <h3 className="text-lg font-bold text-charcoal mb-1">Hússjóður og kostnaður</h3>
                             <p className="text-sm text-grey-dark">Hússjóður og kostnaðarskipting milli eigenda.</p>
                         </Link>
                         <Link to="/handbok/vidhald" className="block bg-stone-50 hover:bg-amber/10 rounded-lg p-5 transition-colors">
-                            <h3 className="font-bold text-charcoal mb-1">Viðhald og verkefnastjórnun</h3>
+                            <h3 className="text-lg font-bold text-charcoal mb-1">Verkefnalisti og viðhald</h3>
                             <p className="text-sm text-grey-dark">Verkefnalisti og árstíðabundnir gátlistar.</p>
                         </Link>
                     </div>

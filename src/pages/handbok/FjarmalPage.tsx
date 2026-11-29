@@ -11,8 +11,8 @@ export default function FjarmalPage() {
         "@graph": [
             {
                 "@type": "WebPage",
-                "name": "Hússjóður og rafmagnskostnaður sumarhúss",
-                "description": "Hvernig meðeigendur skipta rafmagni, tryggingum og viðhaldi sumarhúss — jafnt eða eftir eignarhlutföllum. Hússjóður, rekstraráætlun og ársyfirlit.",
+                "name": "Hússjóður og rafmagnsreikningur í sumarhúsi",
+                "description": "Hvernig meðeigendur skipta rafmagni, tryggingum og viðhaldi sumarhúss, hvað rafmagnið kostar á mánuði og hvernig hússjóður og rekstraráætlun virka.",
                 "url": "https://www.bustadurinn.is/handbok/fjarmal"
             },
             {
@@ -20,7 +20,7 @@ export default function FjarmalPage() {
                 "itemListElement": [
                     { "@type": "ListItem", "position": 1, "name": "Heim", "item": "https://www.bustadurinn.is/" },
                     { "@type": "ListItem", "position": 2, "name": "Handbók", "item": "https://www.bustadurinn.is/handbok" },
-                    { "@type": "ListItem", "position": 3, "name": "Fjárhaldslausnir", "item": "https://www.bustadurinn.is/handbok/fjarmal" }
+                    { "@type": "ListItem", "position": 3, "name": "Hússjóður og kostnaður", "item": "https://www.bustadurinn.is/handbok/fjarmal" }
                 ]
             }
         ]
@@ -28,12 +28,13 @@ export default function FjarmalPage() {
 
     return (
         <MarketingLayout
-            // Ranks page 1 for "hár rafmagnsreikningur" (pos 7.5) and
-            // "sameiginlegur (banka)reikningur" (pos 8.5-9.0) with zero clicks —
-            // the old title answered none of those queries.
-            title="Hússjóður og rafmagnskostnaður sumarhúss"
-            description="Hvernig meðeigendur skipta rafmagni, tryggingum og viðhaldi sumarhúss — jafnt eða eftir eignarhlutföllum. Hússjóður, rekstraráætlun og ársyfirlit."
-            keywords="hússjóður, kostnaðarskipting sameignarhús, bókhald sumarhús, rekstraráætlun, fjármál sameign"
+            // Search Console (Aug-Nov 2026): average position 6 with 392 impressions and 4 clicks.
+            // The page most likely ranks for "meðal/hár rafmagnsreikningur" (positions 4-8, no
+            // clicks); Google builds the title link from the <title>, <h1> and page text, so all
+            // three now say what the page answers. The electricity detail lives in /handbok/rafmagn.
+            title="Hússjóður og rafmagnsreikningur í sumarhúsi"
+            description="Hvernig meðeigendur skipta rafmagni, tryggingum og viðhaldi sumarhúss, hvað rafmagnið kostar á mánuði og hvernig hússjóður og rekstraráætlun virka."
+            keywords="hússjóður, rafmagnsreikningur sumarhús, kostnaðarskipting sameignarhús, rekstraráætlun, fjármál sameign"
             structuredData={structuredData}
             canonical="https://www.bustadurinn.is/handbok/fjarmal"
         >
@@ -58,12 +59,13 @@ export default function FjarmalPage() {
                             <TrendingUp aria-hidden="true" className="w-7 h-7 text-emerald-600" />
                         </div>
                         <h1 className="text-4xl md:text-5xl font-serif font-bold">
-                            Fjárhaldslausnir
+                            Hússjóður og kostnaður í sumarhúsi
                         </h1>
                     </div>
                     <p className="text-xl text-grey-dark leading-relaxed">
-                        Ein stærsta áskorunin í sameignarhúsum er að halda utan um kostnað á sanngjarnan hátt.
-                        Hver á að borga fyrir hvað? Hvernig skiptum við rafmagnsreikningum? Hver greiðir fyrir viðhald?
+                        Hvað kostar rafmagnið í sumarhúsinu, hver á að borga fyrir hvað og hvernig skiptið þið
+                        rafmagnsreikningnum, tryggingum og viðhaldi á sanngjarnan hátt? Hér er farið yfir hússjóð,
+                        rekstraráætlun og skiptingu kostnaðar milli meðeigenda.
                     </p>
                 </div>
             </section>
@@ -247,19 +249,23 @@ export default function FjarmalPage() {
 
                     {/* Hár rafmagnsreikningur */}
                     <div>
-                        <h2 className="text-3xl font-serif font-bold mb-6">Hár rafmagnsreikningur í sumarhúsi — Hvað er meðalkostnaðurinn?</h2>
+                        <h2 className="text-3xl font-serif font-bold mb-6">Hvað kostar rafmagnið í sumarhúsi?</h2>
                         <div className="bg-white rounded-xl p-8 shadow-sm space-y-4">
                             <p className="text-lg text-grey-dark leading-relaxed">
                                 Margir rekast á það að <strong>rafmagnsreikningurinn í bústaðnum er óvenju hár</strong>, sérstaklega yfir vetrarmánuðina. 
                                 Sumarhús á Íslandi eru oft kynt með rafmagni (ýmist með ofnum eða gólfhita) og ef heitur pottur er kyntur allan ársins hring getur það kostað sitt.
                             </p>
                             <div className="bg-stone-50 border border-stone-200 rounded-lg p-5 my-4">
-                                <h3 className="text-2xl font-bold text-charcoal mb-2">Hvað er meðal rafmagnsreikningur í sumarhúsi?</h3>
-                                <ul className="space-y-2 text-sm text-grey-dark">
-                                    <li>• <strong>Sumar:</strong> 4.000 – 8.000 kr. á mánuði (lágmarks kynding, enginn heitur pottur).</li>
-                                    <li>• <strong>Vetur (meðal kynding):</strong> 12.000 – 20.000 kr. á mánuði.</li>
-                                    <li>• <strong>Vetur (mikil kynding + heitur pottur):</strong> 25.000 – 45.000+ kr. á mánuði.</li>
+                                <h3 className="text-xl font-bold text-charcoal mb-2">Meðal rafmagnsreikningur í rafkyntu sumarhúsi</h3>
+                                <ul className="space-y-2 text-grey-dark">
+                                    <li>• <strong>Sumar:</strong> um 5.000–10.000 kr. á mánuði (lítil kynding, enginn heitur pottur).</li>
+                                    <li>• <strong>Vetur, meðalkynding:</strong> um 15.000–30.000 kr. á mánuði.</li>
+                                    <li>• <strong>Vetur, mikil kynding og heitur pottur:</strong> um 30.000–60.000 kr. eða meira á mánuði.</li>
                                 </ul>
+                                <p className="text-sm text-grey-mid mt-3 mb-0">
+                                    Gróft mat fyrir um 70 m² hús í dreifbýli, miðað við verð í nóvember 2026.{' '}
+                                    <Link to="/handbok/rafmagn" className="underline hover:text-amber-ink">Forsendur, heimildir og ráð til að lækka reikninginn</Link>.
+                                </p>
                             </div>
                             <p className="text-lg text-grey-dark leading-relaxed">
                                 <strong>Hvernig er best að skipta rafmagnsreikningi í sameign?</strong>
@@ -366,16 +372,16 @@ export default function FjarmalPage() {
                     <h2 className="text-2xl font-serif font-bold mb-6">Sjá einnig</h2>
                     <div className="grid md:grid-cols-3 gap-4">
                         <Link to="/handbok/bokunarkerfi" className="block bg-stone-50 hover:bg-amber/10 rounded-lg p-5 transition-colors">
-                            <h3 className="font-bold text-charcoal mb-1">Bókunarkerfi fyrir sameignarhús</h3>
+                            <h3 className="text-lg font-bold text-charcoal mb-1">Bókunarkerfi fyrir sameignarhús</h3>
                             <p className="text-sm text-grey-dark">Sanngirnisregla og árekstraviðvörun fyrir bókanir.</p>
                         </Link>
                         <Link to="/handbok/vidhald" className="block bg-stone-50 hover:bg-amber/10 rounded-lg p-5 transition-colors">
-                            <h3 className="font-bold text-charcoal mb-1">Viðhald og verkefnastjórnun</h3>
+                            <h3 className="text-lg font-bold text-charcoal mb-1">Verkefnalisti og viðhald</h3>
                             <p className="text-sm text-grey-dark">Verkefnalisti og árstíðabundnir gátlistar.</p>
                         </Link>
-                        <Link to="/handbok/uppsetning" className="block bg-stone-50 hover:bg-amber/10 rounded-lg p-5 transition-colors">
-                            <h3 className="font-bold text-charcoal mb-1">Hvernig á að setja upp kerfið</h3>
-                            <p className="text-sm text-grey-dark">Skref-fyrir-skref leiðarvísir til að byrja.</p>
+                        <Link to="/handbok/rafmagn" className="block bg-stone-50 hover:bg-amber/10 rounded-lg p-5 transition-colors">
+                            <h3 className="text-lg font-bold text-charcoal mb-1">Rafmagnsreikningur í sumarhúsi</h3>
+                            <p className="text-sm text-grey-dark">Meðalkostnaður á mánuði og hvernig má lækka hann.</p>
                         </Link>
                     </div>
                 </div>

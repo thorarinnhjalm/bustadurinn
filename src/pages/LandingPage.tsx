@@ -394,13 +394,13 @@ export default function LandingPage() {
                         </Link>
 
                         <Link
-                            to="/handbok/uppsetning"
+                            to="/handbok/sameign"
                             className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow group"
                         >
                             <Users aria-hidden="true" className="w-8 h-8 text-amber-ink mb-4" />
-                            <h3 className="font-serif text-xl mb-2 group-hover:text-amber-ink transition-colors">Að stofna til sameignar</h3>
+                            <h3 className="font-serif text-xl mb-2 group-hover:text-amber-ink transition-colors">Sumarhús í sameign</h3>
                             <p className="text-base text-grey-dark leading-relaxed">
-                                Skref fyrir skref leiðbeiningar um að setja upp sameign frá grunni.
+                                Hvað á að semja um, hvernig á að skipta kostnaði og hvernig á að skipta helgum.
                             </p>
                         </Link>
                     </div>

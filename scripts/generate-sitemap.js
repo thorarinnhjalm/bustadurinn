@@ -35,6 +35,8 @@ export const routes = [
     { path: '/handbok/fjarmal', priority: '0.9', changefreq: 'monthly' },
     { path: '/handbok/vidhald', priority: '0.9', changefreq: 'monthly' },
     { path: '/handbok/uppsetning', priority: '0.9', changefreq: 'monthly' },
+    { path: '/handbok/rafmagn', priority: '0.9', changefreq: 'monthly' },
+    { path: '/handbok/sameign', priority: '0.9', changefreq: 'monthly' },
 
     // Legal
     { path: '/personuvernd', priority: '0.5', changefreq: 'yearly' },

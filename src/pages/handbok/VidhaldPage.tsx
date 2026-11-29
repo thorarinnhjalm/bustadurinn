@@ -11,8 +11,8 @@ export default function VidhaldPage() {
         "@graph": [
             {
                 "@type": "WebPage",
-                "name": "Viðhald og verkefnastjórnun",
-                "description": "Hvernig á að halda utan um viðhald og verkefni í sumarhúsi. Verkefnalisti, árstíðabundinn gátlisti og skipulag fyrir eigendur.",
+                "name": "Verkefnalisti og viðhald sumarhúss",
+                "description": "Verkefnalisti fyrir sumarhúsið: gátlistar fyrir vor-opnun og vetrarfrágang, komu- og brottfarargátlistar og skipting verka milli eigenda.",
                 "url": "https://www.bustadurinn.is/handbok/vidhald"
             },
             {
@@ -20,7 +20,7 @@ export default function VidhaldPage() {
                 "itemListElement": [
                     { "@type": "ListItem", "position": 1, "name": "Heim", "item": "https://www.bustadurinn.is/" },
                     { "@type": "ListItem", "position": 2, "name": "Handbók", "item": "https://www.bustadurinn.is/handbok" },
-                    { "@type": "ListItem", "position": 3, "name": "Viðhald og verkefnastjórnun", "item": "https://www.bustadurinn.is/handbok/vidhald" }
+                    { "@type": "ListItem", "position": 3, "name": "Verkefnalisti og viðhald", "item": "https://www.bustadurinn.is/handbok/vidhald" }
                 ]
             }
         ]
@@ -28,9 +28,11 @@ export default function VidhaldPage() {
 
     return (
         <MarketingLayout
-            title="Viðhald og verkefnastjórnun - Bústaðurinn.is"
-            description="Hvernig á að halda utan um viðhald og verkefni í sumarhúsi. Verkefnalisti, árstíðabundinn gátlisti og skipulag fyrir eigendur."
-            keywords="viðhald sumarhús, verkefnastjórnun, task management, seasonal checklist, sumarhús skipulag"
+            // Search Console (Aug-Nov 2026): "verkefnalisti" at position 7 with no clicks, most likely
+            // on this page; the old title and <h1> never said "verkefnalisti".
+            title="Verkefnalisti og viðhald sumarhúss"
+            description="Verkefnalisti fyrir sumarhúsið: gátlistar fyrir vor-opnun og vetrarfrágang, komu- og brottfarargátlistar og skipting verka milli eigenda."
+            keywords="verkefnalisti, viðhald sumarhús, gátlisti sumarhús, vetrarfrágangur, vor-opnun"
             structuredData={structuredData}
             canonical="https://www.bustadurinn.is/handbok/vidhald"
         >
@@ -55,12 +57,13 @@ export default function VidhaldPage() {
                             <CheckSquare aria-hidden="true" className="w-7 h-7 text-blue-600" />
                         </div>
                         <h1 className="text-4xl md:text-5xl font-serif font-bold">
-                            Viðhald og verkefnastjórnun
+                            Verkefnalisti og viðhald sumarhúss
                         </h1>
                     </div>
                     <p className="text-xl text-grey-dark leading-relaxed">
-                        Sumarhús þarf viðhald. Grasið þarf að klippa, potturinn þarf að hreinsa, og eitthvað þarf alltaf að laga.
-                        Hvernig heldur maður utan um þetta þegar margir eiga húsið?
+                        Sameiginlegur verkefnalisti og gátlistar fyrir vor-opnun, vetrarfrágang, komu og brottför.
+                        Grasið þarf að slá, pottinn þarf að hreinsa og eitthvað þarf alltaf að laga: svona heldur
+                        þú utan um það þegar margir eiga húsið.
                     </p>
                 </div>
             </section>
@@ -293,15 +296,15 @@ export default function VidhaldPage() {
                     <h2 className="text-2xl font-serif font-bold mb-6">Sjá einnig</h2>
                     <div className="grid md:grid-cols-3 gap-4">
                         <Link to="/handbok/bokunarkerfi" className="block bg-stone-50 hover:bg-amber/10 rounded-lg p-5 transition-colors">
-                            <h3 className="font-bold text-charcoal mb-1">Bókunarkerfi fyrir sameignarhús</h3>
+                            <h3 className="text-lg font-bold text-charcoal mb-1">Bókunarkerfi fyrir sameignarhús</h3>
                             <p className="text-sm text-grey-dark">Sanngirnisregla og árekstraviðvörun fyrir bókanir.</p>
                         </Link>
                         <Link to="/handbok/fjarmal" className="block bg-stone-50 hover:bg-amber/10 rounded-lg p-5 transition-colors">
-                            <h3 className="font-bold text-charcoal mb-1">Fjárhaldslausnir</h3>
+                            <h3 className="text-lg font-bold text-charcoal mb-1">Hússjóður og kostnaður</h3>
                             <p className="text-sm text-grey-dark">Hússjóður og kostnaðarskipting milli eigenda.</p>
                         </Link>
                         <Link to="/handbok/uppsetning" className="block bg-stone-50 hover:bg-amber/10 rounded-lg p-5 transition-colors">
-                            <h3 className="font-bold text-charcoal mb-1">Hvernig á að setja upp kerfið</h3>
+                            <h3 className="text-lg font-bold text-charcoal mb-1">Hvernig á að setja upp kerfið</h3>
                             <p className="text-sm text-grey-dark">Skref-fyrir-skref leiðarvísir til að byrja.</p>
                         </Link>
                     </div>

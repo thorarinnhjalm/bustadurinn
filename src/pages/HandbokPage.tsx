@@ -1,6 +1,6 @@
 import MarketingLayout from '@/components/MarketingLayout';
 import { Link } from 'react-router-dom';
-import { BookOpen, Calendar, TrendingUp, CheckSquare, Home, ArrowRight, ChevronRight } from 'lucide-react';
+import { BookOpen, Calendar, TrendingUp, CheckSquare, Home, ArrowRight, ChevronRight, Zap, Users } from 'lucide-react';
 
 // Tailwind's JIT compiler only picks up class names it can find literally in
 // source — `bg-${section.color}/10` is invisible to it and gets purged from
@@ -16,6 +16,14 @@ const SECTION_COLOR_CLASSES: Record<string, { bg: string; text: string }> = {
 export default function HandbokPage() {
     const sections = [
         {
+            id: 'sameign',
+            icon: Users,
+            title: 'Sumarhús í sameign',
+            color: 'amber',
+            description: 'Hvað á að vera í samkomulagi eigenda, hvernig á að skipta kostnaði og hvernig á að skipta helgum sanngjarnt.',
+            path: '/handbok/sameign'
+        },
+        {
             id: 'bokunarkerfi',
             icon: Calendar,
             title: 'Bókunarkerfi fyrir sameignarhús',
@@ -26,15 +34,23 @@ export default function HandbokPage() {
         {
             id: 'fjarmal',
             icon: TrendingUp,
-            title: 'Fjárhaldslausnir',
+            title: 'Hússjóður og kostnaður',
             color: 'emerald',
             description: 'Hvað er hússjóður? Hvernig á að skipta kostnaði? Allt sem þú þarft að vita um fjármálastjórnun í sameignarhúsum.',
             path: '/handbok/fjarmal'
         },
         {
+            id: 'rafmagn',
+            icon: Zap,
+            title: 'Rafmagnsreikningur í sumarhúsi',
+            color: 'emerald',
+            description: 'Hvað kostar rafmagnið á mánuði, sumar og vetur, hvað ræður upphæðinni og hvernig má lækka reikninginn.',
+            path: '/handbok/rafmagn'
+        },
+        {
             id: 'vidhald',
             icon: CheckSquare,
-            title: 'Viðhald og verkefnastjórnun',
+            title: 'Verkefnalisti og viðhald',
             color: 'blue',
             description: 'Haltu utan um viðhald yfir árið. Verkefnalisti, árstíðabundinn gátlisti og góð ráð fyrir eigendur.',
             path: '/handbok/vidhald'
@@ -49,7 +65,7 @@ export default function HandbokPage() {
         }
     ];
 
-    // This page is a hub linking out to four guide pages — it is not itself a
+    // This page is a hub linking out to the guide pages — it is not itself a
     // set of instructions, so the nested items are WebPage entries (truthful
     // to what they are) rather than HowTo objects, which would require a
     // `step` array this page does not have.
