@@ -70,6 +70,8 @@ const BokunarkerfiPage = lazy(() => import('@/pages/handbok/BokunarkerfiPage'));
 const FjarmalPage = lazy(() => import('@/pages/handbok/FjarmalPage'));
 const VidhaldPage = lazy(() => import('@/pages/handbok/VidhaldPage'));
 const UppsetningPage = lazy(() => import('@/pages/handbok/UppsetningPage'));
+const RafmagnPage = lazy(() => import('@/pages/handbok/RafmagnPage'));
+const SameignPage = lazy(() => import('@/pages/handbok/SameignPage'));
 
 // Organization pages
 const OrganizationSignupPage = lazy(() => import('@/pages/organizations/OrganizationSignupPage'));
@@ -161,6 +163,8 @@ function App() {
                 <Route path="/handbok/fjarmal" element={<FjarmalPage />} />
                 <Route path="/handbok/vidhald" element={<VidhaldPage />} />
                 <Route path="/handbok/uppsetning" element={<UppsetningPage />} />
+                <Route path="/handbok/rafmagn" element={<RafmagnPage />} />
+                <Route path="/handbok/sameign" element={<SameignPage />} />
                 <Route path="/prufa" element={<SandboxPage />} />
 
                 <Route path="/personuvernd" element={<PrivacyPage />} />

@@ -235,6 +235,8 @@ Kerfið er með komu- og brottfarargátlista með íslenskum sjálfgefnum atrið
 - [Handbók: Fjármál](https://www.bustadurinn.is/handbok/fjarmal)
 - [Handbók: Viðhald](https://www.bustadurinn.is/handbok/vidhald)
 - [Handbók: Uppsetning](https://www.bustadurinn.is/handbok/uppsetning)
+- [Handbók: Rafmagnsreikningur í sumarhúsi](https://www.bustadurinn.is/handbok/rafmagn)
+- [Handbók: Sumarhús í sameign](https://www.bustadurinn.is/handbok/sameign)
 - [Starfsmannafélag — Fá tilboð](https://www.bustadurinn.is/organizations/signup)
 - [Verktakar / Þjónustuveitendur](https://www.bustadurinn.is/verktakar)
 - [Markaðstorg (Torgið)](https://www.bustadurinn.is/torgid)
