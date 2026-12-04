@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from 'react';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Sparkles } from 'lucide-react';
+import '@/components/wrapped/recap.css';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAppStore } from '@/store/appStore';
 import { useEffectiveUser } from '@/hooks/useEffectiveUser';
@@ -33,7 +34,7 @@ import PageTitle from '@/components/PageTitle';
 const UserDashboard = () => {
     const navigate = useNavigate();
     const currentHouse = useAppStore((state) => state.currentHouse);
-    const { user: currentUser } = useEffectiveUser();
+    const { user: currentUser, isImpersonating } = useEffectiveUser();
 
     // UI state
     const [showWalkthrough, setShowWalkthrough] = useState(false);
@@ -155,6 +156,14 @@ const UserDashboard = () => {
 
             {/* --- MAIN CONTENT --- */}
             <div className="max-w-5xl mx-auto px-4 relative z-10 space-y-8 -mt-8 pt-10">
+
+                {currentUser && !isImpersonating && currentHouse.owner_ids?.includes(currentUser.uid) && (
+                    <Link className="recap-entry" to="/arid" reloadDocument>
+                        <Sparkles size={20} aria-hidden="true" />
+                        <strong>Árið í bústaðnum</strong>
+                        <span>Sjá ársuppgjörið →</span>
+                    </Link>
+                )}
 
                 {/* Push notification opt-in nudge (booking + weather alerts) */}
                 <PushOptInPrompt currentUser={currentUser} />

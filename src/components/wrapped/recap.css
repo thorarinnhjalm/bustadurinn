@@ -1,0 +1,37 @@
+.recap-page { min-height: 100vh; background: #f8f5e9; color: #16342e; padding: 18px 16px 72px; }
+.recap-shell { max-width: 760px; margin: 0 auto; }
+.recap-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom: 20px; }
+.recap-top select { background:#fff; border:1px solid #a6b1a5; border-radius:8px; padding:8px; color:#16342e; }
+.recap-page h1 {font:700 clamp(2rem, 6vw, 3rem)/1.08 Georgia,serif; margin: 18px 0; }
+.recap-story { display:grid; justify-items:start; gap:14px; }
+.recap-slide { box-sizing:border-box; position: relative; width:100%; display:flex; isolation:isolate; overflow:hidden; flex-direction:column; justify-content:space-between; min-height:clamp(395px, 74vw, 500px); border-radius:27px; padding:clamp(17px,6vw,45px); background:#123e38; color:#fff6df; touch-action:pan-y; }
+.recap-slide img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-3; }
+.recap-slide.cover::before { content:''; position:absolute; inset:0; background:linear-gradient(150deg,#0f2a28e6,#0d28258a 50%,#0e2c28ed); z-index:-2; }
+.recap-slide.green { background:#154b40; color:#e2ffbb; }
+.recap-slide.gold { background:#f4cf78; color:#352509; }
+.recap-slide.rose { background:#742c51; color:#ffe6bb; }
+.recap-slide.blue { background:#223964; color:#e7efff; }
+.recap-rings { position:absolute; z-index:-1; top:-110px; right:-120px; width:360px; aspect-ratio:4/5; transform:rotate(-28deg); border-radius:50%; border:1px solid currentColor; opacity:.33; box-shadow:0 0 0 24px currentColor, inset 0 0 0 30px transparent; pointer-events:none; }
+.recap-progress { display:flex; gap:5px; }
+.recap-progress span { height:4px; border-radius:8px; flex:1; background:currentColor; opacity:.25; }
+.recap-progress span[data-active="true"] { opacity:.95; }
+.recap-kicker { font-size:.82rem; text-transform:uppercase; letter-spacing:.13em; font-weight:800; }
+.recap-copy { padding:26px 0; }
+.recap-copy h2 { color:inherit; font:700 clamp(4rem,15vw,8rem)/.98 Georgia,serif; margin:10px 0; overflow-wrap:anywhere; }
+.recap-copy h2.recap-long { font-size:clamp(2.5rem,9vw,5rem); }
+.recap-copy p { font-size:clamp(1.1rem,4vw,1.5rem); font-weight:650; overflow-wrap:anywhere; }
+.recap-controls { display:flex; align-items:center; gap:12px; font-weight:700; }
+.recap-controls button { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; border:1px solid currentColor; color:inherit; background:#0001; }
+.recap-controls button:last-child { margin-left:auto; }
+.recap-controls button:disabled { opacity:.45; }
+.recap-controls button:focus-visible, .recap-action:focus-visible, .recap-page a:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+.recap-action { color:#10332a; background:#e2e9d2; font-weight:750; padding:10px 15px; min-height:44px; border-radius:10px; display:inline-flex; gap:9px; align-items:center; }
+.recap-action:disabled { opacity:.55; }
+.recap-sharing { border-top:1px solid #bdc6b6; margin-top:24px; padding-top:18px; }
+.recap-sharing h2 { font-size:1.28rem; font-weight:750; }
+.recap-sharing p { margin:8px 0; }
+.recap-share-buttons { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.recap-sharing input { display:block; width:100%; max-width:580px; background:#fff; border:1px solid #a6b1a5; border-radius:8px; padding:8px; margin-top:10px; }
+.recap-entry { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; padding:16px 21px; border-radius:16px; color:#f8f4df; background:linear-gradient(115deg,#153f37,#234c48); }
+.recap-entry strong { color:#e4ffbc; }
+.recap-entry:hover { background:#24584a; }

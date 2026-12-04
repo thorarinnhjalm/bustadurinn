@@ -151,6 +151,11 @@ service cloud.firestore {
         allow read, write: if isHouseMember(houseId) || isSuperAdmin();
       }
 
+      // Annual recap link management is server-only.
+      match /annual_recap_private/{year} {
+        allow read, write: if false;
+      }
+
       match /shopping_list/{itemId} {
         allow read, write: if isHouseMember(houseId) || isSuperAdmin();
       }
@@ -409,6 +414,11 @@ service cloud.firestore {
     // (Admin SDK) by api/send-email.ts.
     match /email_templates/{id} {
       allow read, write: if isSuperAdmin();
+    }
+
+    // Share tokens and snapshots are accessed only via the server.
+    match /annual_recap_links/{key} {
+      allow read, write: if false;
     }
 
     // Legacy top-level bookings: real bookings live in houses/{id}/bookings.

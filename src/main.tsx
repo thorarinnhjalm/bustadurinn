@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import * as Sentry from '@sentry/react';
 import { logger } from './utils/logger';
@@ -10,11 +10,16 @@ import './index.css'
 import App from './App.tsx'
 import UpdateBanner from './components/UpdateBanner'
 
+const pagePath = window.location.pathname.replace(/\/+$/, '');
+const publicRecap = pagePath === '/arid/deila';
+const recapPath = publicRecap || pagePath === '/arid';
+const PublicAnnualRecapPage = lazy(() => import('./pages/PublicAnnualRecapPage'));
+
 // Initialize Sentry
 // Initialize Sentry only if DSN is present
 // Never report from the local emulator e2e build.
 const dsn = import.meta.env.VITE_USE_EMULATORS === 'true' ? undefined : import.meta.env.VITE_SENTRY_DSN;
-if (dsn) {
+if (dsn && !recapPath) {
   Sentry.init({
     dsn: dsn,
     environment: import.meta.env.MODE,
@@ -97,10 +102,10 @@ if (dsn) {
 }
 
 // Initialize performance monitoring
-initPerformanceMonitoring();
+if (!recapPath) initPerformanceMonitoring();
 
 // Record uncaught errors on signup/login/onboarding pages in funnel_events.
-installFunnelErrorCapture();
+if (!recapPath) installFunnelErrorCapture();
 
 // Force deploy check
 // Register the merged Service Worker (Workbox app-shell precache + FCM
@@ -108,7 +113,7 @@ installFunnelErrorCapture();
 // builds: vite-plugin-pwa's injectManifest strategy runs at build time, so
 // there is no generated worker to register during `vite dev`
 // (devOptions.enabled: false in vite.config.ts).
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+if (!publicRecap && 'serviceWorker' in navigator && import.meta.env.PROD) {
   // Whether a worker was already in charge when this page loaded. On a first
   // ever visit there is none, and clientsClaim() fires controllerchange
   // immediately — reloading then would be a pointless flash.
@@ -163,7 +168,7 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
 // handles background messages) are wired up by AuthBootstrap once Firebase has loaded.
 // App routes start fetching AuthHandler (and with it Firebase) now, in parallel with
 // React's first render; public marketing routes start it when the page is usable.
-if (!isDeferredAuthPath(window.location.pathname)) {
+if (!publicRecap && !isDeferredAuthPath(window.location.pathname)) {
   void loadAuthHandler().catch(() => {});
 }
 
@@ -172,7 +177,7 @@ markPerformance('react-render-start');
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {publicRecap ? <Suspense fallback={<p role="status">Sæki ársuppgjörið…</p>}><PublicAnnualRecapPage /></Suspense> : <App />}
   </StrictMode>,
 )
 

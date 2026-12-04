@@ -321,3 +321,13 @@ export function getCspReportRateLimit(): Ratelimit {
     }
     return _cspReportRateLimit;
 }
+
+/** Bounded annual recap reads and anonymous link lookups. */
+let annualRecapRateLimit: Ratelimit | null = null;
+export function getAnnualRecapRateLimit(): Ratelimit {
+    return (annualRecapRateLimit ??= new Ratelimit({
+        redis: getRedis(),
+        limiter: Ratelimit.slidingWindow(60, '1 h'),
+        prefix: 'ratelimit:annual-recap',
+    }));
+}
