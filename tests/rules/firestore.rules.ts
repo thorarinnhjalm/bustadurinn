@@ -914,3 +914,20 @@ describe('multi-write client flows', () => {
     await assertSucceeds(b.commit());
   });
 });
+
+describe('annual recap shares are server-only', () => {
+  it('rejects direct reads and writes even from the manager and super admin', async () => {
+    const paths = ['houses/H1/annual_recap_private/2025', 'annual_recap_links/sample'];
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      for (const path of paths) await setDoc(doc(ctx.firestore(), path), { saved: true });
+    });
+    for (const uid of [undefined, 'alice', 'bob', 'root']) {
+      const ctx = uid ? env.authenticatedContext(uid) : env.unauthenticatedContext();
+      for (const path of paths) {
+        const ref = doc(ctx.firestore(), path);
+        await assertFails(getDoc(ref));
+        await assertFails(setDoc(ref, { saved: false }));
+      }
+    }
+  });
+});

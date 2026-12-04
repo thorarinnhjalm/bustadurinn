@@ -5,14 +5,9 @@
  * entries, and contested-holiday rotation winners for a given calendar year.
  *
  * Data sources (verified against the actual code, not docs):
- * - Bookings: `houses/{houseId}/bookings` subcollection. `end` is an
- *   EXCLUSIVE checkout day (see bookingService.ts). Fetched by a range query
- *   on `start` (`>= yearStart && < yearEnd`), matching the single-field range
- *   pattern used elsewhere (findConflictingBookings, fetchWindowBookings).
- *   Note: a booking that STARTS before the year but checks out inside it
- *   (e.g. booked Dec 30 last year, checks out Jan 3) is not picked up by this
- *   query — only bookings starting within the year are counted, with their
- *   nights clamped down if they run past the year's end.
+ * - Bookings: `houses/{houseId}/bookings`, same overlap query and aggregation
+ *   as the interactive annual recap. Checkout is exclusive; nights outside
+ *   the selected year or yet to pass are excluded.
  * - Guestbook: top-level `guestbook` collection (NOT `guestbook_entries` —
  *   that name doesn't exist anywhere in the code; confirmed via
  *   DashboardPage.tsx's checkout write, GuestPage.tsx, and
@@ -40,6 +35,7 @@
 import { collection, query, where, orderBy, getDocs } from 'firebase/firestore';
 import { differenceInCalendarDays, addDays, getYear, startOfDay } from 'date-fns';
 import { db } from '@/lib/firebase';
+import { recapBookingWindow, summarizeRecapBookings } from '@/lib/annualRecap';
 import { logger } from '@/utils/logger';
 import { getHolidayHistory } from '@/services/fairnessService';
 import {
@@ -70,7 +66,7 @@ export interface LongestStayEntry {
     userName: string;
     /** Nights clamped to the árbók year. */
     nights: number;
-    /** Actual (unclamped) booking start/end, for display. */
+    /** Booking start/end inside the reported period, for display. */
     start: Date;
     end: Date;
 }
@@ -132,9 +128,7 @@ export interface Yearbook {
 
 /**
  * Nights a booking contributes to `year`, clamping the end down to the
- * year's boundary if the stay runs past Dec 31 (and the start up to Jan 1,
- * for defensiveness, even though the fetch query already guarantees
- * `start >= yearStart`).
+ * year's boundary if the stay runs past Dec 31, and the start up to Jan 1.
  */
 export function clampBookingNights(booking: Pick<Booking, 'start' | 'end'>, year: number): number {
     const yearStart = new Date(year, 0, 1);
@@ -349,14 +343,13 @@ export function selectYearGuestbookEntries(
    FIRESTORE FETCHES (each individually resilient — failures degrade to empty)
    ============================================================================= */
 
-async function fetchYearBookings(houseId: string, year: number): Promise<Booking[]> {
-    const yearStart = new Date(year, 0, 1);
-    const yearEnd = new Date(year + 1, 0, 1);
+async function fetchYearBookings(houseId: string, year: number, now: Date): Promise<Booking[]> {
+    const { low, high } = recapBookingWindow(year, now);
 
     const q = query(
         collection(db, 'houses', houseId, 'bookings'),
-        where('start', '>=', yearStart),
-        where('start', '<', yearEnd),
+        where('start', '<', high),
+        where('end', '>', low),
         orderBy('start')
     );
 
@@ -455,9 +448,10 @@ async function fetchHolidayResults(houseId: string, year: number): Promise<Holid
  */
 export async function buildYearbook(houseId: string, year: number, house: House): Promise<Yearbook> {
     const errors: string[] = [];
+    const now = new Date();
 
     const [bookings, guestbook, holidays] = await Promise.all([
-        fetchYearBookings(houseId, year).catch((err) => {
+        fetchYearBookings(houseId, year, now).catch((err) => {
             logger.error('arbokService: failed to fetch bookings', err);
             errors.push(`bókanir: ${err?.message ?? err}`);
             return [] as Booking[];
@@ -474,22 +468,26 @@ export async function buildYearbook(houseId: string, year: number, house: House)
         }),
     ]);
 
-    const familyNights = aggregateFamilyNights(bookings, year);
-    const busiestMonth = computeBusiestMonth(bookings, year);
-    const longestStay = computeLongestStay(bookings, year);
-    const { first, last } = computeFirstAndLastVisit(bookings);
-    const bookingTypeBreakdown = computeBookingTypeBreakdown(bookings);
+    const summary = summarizeRecapBookings(year, now, bookings);
+    // Rebuild local-midnight dates from the canonical Icelandic day for
+    // existing calendar-day helpers and date display (regardless of browser TZ).
+    const asCalendarDate = (d: Date) => new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    const inYear = summary.ranges.map(({ booking, start, end }) => ({
+        ...booking, start: asCalendarDate(start), end: asCalendarDate(end),
+    }));
+    const longestStay = computeLongestStay(inYear, year);
+    const { first, last } = computeFirstAndLastVisit(inYear);
+    const bookingTypeBreakdown = computeBookingTypeBreakdown(inYear);
     const { quotes, totalCount } = selectYearGuestbookEntries(guestbook, year);
-    const totalNights = familyNights.reduce((sum, f) => sum + f.nights, 0);
 
     return {
         houseId,
         houseName: house.name,
         year,
-        totalNights,
-        totalBookings: bookings.length,
-        familyNights,
-        busiestMonth,
+        totalNights: summary.nights,
+        totalBookings: summary.stays,
+        familyNights: summary.families,
+        busiestMonth: summary.busiestMonth,
         longestStay,
         firstVisit: first,
         lastVisit: last,
@@ -497,7 +495,7 @@ export async function buildYearbook(houseId: string, year: number, house: House)
         guestbookEntries: quotes,
         guestbookTotalCount: totalCount,
         bookingTypeBreakdown,
-        occupancy: computeOccupancy(computeOccupiedNights(bookings, year), year),
+        occupancy: computeOccupancy(computeOccupiedNights(inYear, year), year, asCalendarDate(now)),
         errors,
     };
 }

@@ -1,0 +1,9 @@
+# Árið í bústaðnum
+
+- Ársuppgjörið er myndræn viðbót við Árbók bústaðarins; hnappur þar opnar valið ár og flýtileið er á stjórnborðinu. Árbók og ársuppgjör nota sama bókunarútreikning. Gestabók og stórhelgar halda sínum stað í Árbókinni og fara ekki í deiliútgáfuna. Aðeins skráðir meðeigendur sækja tölur; bústaðastjóri einn virkjar/afvirkjar hlekkinn.
+- Ár miðast við íslenska almanaksdaga. Bókaðar nætur teljast til og með gærdegi; brottfarardagur telst ekki með. Bókanir yfir áramót skipta nóttunum milli ára. Persónulegar bókanir telja í röðun, gestabókanir/leiga telja í heild, viðhald telst ekki með. Þetta mælir bókanir, ekki mætingu.
+- Innkaupalisti sýnir elstu afgreiðslulausu vöruna eins og listinn stendur núna, líka þegar eldra ár er valið. Færslur án dagsetningar eru ekki notaðar.
+- Innri saga notar skráða húsmynd. PNG og deilihlekkur sýna eingöngu heildartölur og biðtíma án heitis húss, ljósmyndar, nafna, vörulýsingar eða dagsetninga.
+- Einn hlekkur á hús/ár. Við birtingu er vistuð afmörkuð mynd af tölunum; síðar breyttar bókanir breyta henni ekki. Til að birta nýjar tölur þarf að afturkalla hlekkinn og búa til nýjan. Afritað PNG verður ekki afturkallað.
+- Firestore notar núverandi `bookings(start ASC, end ASC)` safnvísitölu. Engin gagnaflutningur er nauðsynlegur. Nýju server-only slóðirnar eru `houses/{houseId}/annual_recap_private/{year}` og `annual_recap_links/{hash}`; ómunstraðar slóðir eru þegar lokaðar sjálfgefið. Athugið að indexinn sé tilbúinn og að núverandi Firebase Admin/Upstash stillingar séu tengdar í Vercel fyrir útgáfu. Nafnlausi endapunkturinn hafnar beiðnum í framleiðslu ef hraðatakmörkun er ótiltæk.
+- Prófanir: `npm run verify`, `npm run test:rules` og `npm run test:e2e:emulator -- r-annual-recap` (sjá uppsetningu í Playwright-stillingum). Síðasta prófið notar raunverulegan API-handler og Firebase hermana, ekkert úr framleiðslu.

@@ -27,12 +27,13 @@
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <link rel="dns-prefetch" href="https://connect.facebook.net" />
 
-  <!-- Analytics privacy: /guest/<token>, /join... and any ?token= / ?returnUrl= URL carry
-       bearer secrets (guest links, invitations). Never report those URLs to third parties. -->
+  <!-- Analytics privacy: guest, invite, and recap screens handle bearer secrets.
+       Recap screens do not load third-party analytics at all. -->
   <script>
+    window.__isRecap = /^\/arid(?:\/deila)?\/*$/.test(location.pathname);
     window.__analyticsSensitive = function () {
       var p = location.pathname, q = location.search;
-      return p.indexOf('/guest/') === 0 || p.indexOf('/join') === 0 ||
+      return window.__isRecap || p.indexOf('/guest/') === 0 || p.indexOf('/join') === 0 ||
         /[?&](token|returnUrl|code)=/i.test(q);
     };
     // Redacted location to report instead of the real URL (null = report as-is).
@@ -73,6 +74,7 @@
 
   <!-- Google Analytics - Deferred for performance -->
   <script>
+    if (!window.__isRecap) {
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
@@ -120,10 +122,12 @@
       script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZK96M9074D';
       document.head.appendChild(script);
     });
+    }
   </script>
 
   <!-- Meta Pixel Code - Performance Optimized -->
   <script>
+    if (!window.__isRecap) {
     !function (f, b, e, v, n, t, s) {
       if (f.fbq) return; n = f.fbq = function () {
         n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
@@ -171,6 +175,7 @@
       };
     });
     window.addEventListener('popstate', onPixelRouteChange);
+    }
   </script>
   <!-- End Meta Pixel Code -->
 

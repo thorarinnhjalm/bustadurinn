@@ -43,6 +43,7 @@ if (typeof window !== 'undefined') {
 const MARKETING_PREFETCH = [importSignupPage, importLoginPage];
 
 // Lazy-loaded pages - code split for better performance
+const AnnualRecapPage = lazy(() => import('@/pages/AnnualRecapPage'));
 const CalendarPage = lazy(() => import('@/pages/CalendarPage'));
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 const FinancePage = lazy(() => import('@/pages/FinancePage'));
@@ -188,6 +189,7 @@ function App() {
                 <Route path="/organizations/:orgId/request-access" element={<AccessRequestFormPage />} />
 
                 {/* Protected Routes */}
+                <Route path="/arid" element={<ProtectedRoute><AnnualRecapPage /></ProtectedRoute>} />
                 <Route
                   path="/onboarding"
                   element={

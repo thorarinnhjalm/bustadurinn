@@ -10,6 +10,7 @@
  */
 
 import { useState, useEffect, useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, Printer, Moon, Users, CalendarDays, Sparkles, Quote } from 'lucide-react';
 import { format, getYear } from 'date-fns';
 import { is } from 'date-fns/locale';
@@ -21,6 +22,8 @@ import type { Yearbook } from '@/services/arbokService';
 import { logger } from '@/utils/logger';
 import PageTitle from '@/components/PageTitle';
 import PageHeader from '@/components/PageHeader';
+import { FIRST_RECAP_YEAR } from '@/lib/annualRecap';
+import { useImpersonation } from '@/contexts/ImpersonationContext';
 
 const PRINT_STYLES = `
 @media print {
@@ -37,8 +40,14 @@ const dateLabel = (date: Date) => format(date, 'd. MMMM', { locale: is });
 
 export default function ArbokPage() {
     const currentHouse = useAppStore((state) => state.currentHouse);
+    const currentUser = useAppStore((state) => state.currentUser);
+    const { isImpersonating } = useImpersonation();
+    const [params] = useSearchParams();
 
-    const currentYear = getYear(new Date());
+    const currentYear = new Date().getUTCFullYear();
+    const requestedYear = Number(params.get('ar'));
+    const routeYear = Number.isInteger(requestedYear) && requestedYear >= FIRST_RECAP_YEAR && requestedYear <= currentYear
+        ? requestedYear : currentYear;
     // `currentHouse` comes straight from the Firestore snapshot in the store,
     // so `created_at` is still a Timestamp (not a Date) — getYear() on it
     // yields NaN, which made the year loop below produce ZERO options.
@@ -54,8 +63,8 @@ export default function ArbokPage() {
                         : null;
         const y = asDate && !isNaN(asDate.getTime()) ? getYear(asDate) : currentYear;
         // Never let a bogus/future created_at collapse the selector.
-        return Math.min(y, currentYear);
-    }, [currentHouse?.created_at, currentYear]);
+        return Math.min(y, currentYear, routeYear);
+    }, [currentHouse?.created_at, currentYear, routeYear]);
 
     const yearOptions = useMemo(() => {
         const years: number[] = [];
@@ -63,7 +72,7 @@ export default function ArbokPage() {
         return years.length > 0 ? years : [currentYear];
     }, [currentYear, earliestYear]);
 
-    const [year, setYear] = useState(currentYear);
+    const [year, setYear] = useState(routeYear);
     const [yearbook, setYearbook] = useState<Yearbook | null>(null);
     // Which (house, year) the latest finished request was for. `loading` is
     // derived: anything other than the current inputs having completed counts
@@ -127,7 +136,7 @@ export default function ArbokPage() {
                 title="Árbók bústaðarins"
                 description={`Sjálfvirkt samantekt ársins fyrir ${currentHouse.name}`}
                 actions={
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                         <select
                             value={year}
                             onChange={(e) => setYear(Number(e.target.value))}
@@ -140,6 +149,12 @@ export default function ArbokPage() {
                                 </option>
                             ))}
                         </select>
+                        {!isImpersonating && currentUser && currentHouse.owner_ids?.includes(currentUser.uid) && year >= FIRST_RECAP_YEAR && (
+                            <Link to={`/arid?ar=${year}`} reloadDocument className="btn btn-secondary">
+                                <Sparkles className="w-4 h-4 mr-2" aria-hidden="true" />
+                                Skoða ársuppgjör
+                            </Link>
+                        )}
                         <button type="button" onClick={() => window.print()} className="btn btn-primary">
                             <Printer className="w-4 h-4 mr-2" aria-hidden="true" />
                             Prenta / vista sem PDF
@@ -221,10 +236,10 @@ export default function ArbokPage() {
 
                     {/* Big stats */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div className="arbok-card card text-center">
+                        <div className="arbok-card card text-center" role="group" aria-label="Bókaðar gistinætur">
                             <Moon className="w-5 h-5 text-amber-ink mx-auto mb-2" aria-hidden="true" />
                             <p className="text-4xl font-serif text-charcoal">{yearbook.totalNights}</p>
-                            <p className="text-sm text-grey-mid mt-1">nætur</p>
+                            <p className="text-sm text-grey-mid mt-1">bókaðar gistinætur</p>
                             {yearbook.occupancy.availableNights > 0 && (
                                 <div className="mt-3">
                                     <div
@@ -282,7 +297,7 @@ export default function ArbokPage() {
                                 )}
                                 {yearbook.longestStay && (
                                     <div>
-                                        <p className="text-grey-mid">Lengsta dvölin</p>
+                                        <p className="text-grey-mid">Lengsta bókunin</p>
                                         <p className="text-charcoal font-medium">
                                             {yearbook.longestStay.userName} — {yearbook.longestStay.nights} nætur (
                                             {dateLabel(yearbook.longestStay.start)} – {dateLabel(yearbook.longestStay.end)})
@@ -291,7 +306,7 @@ export default function ArbokPage() {
                                 )}
                                 {yearbook.firstVisit && (
                                     <div>
-                                        <p className="text-grey-mid">Fyrsta heimsóknin</p>
+                                        <p className="text-grey-mid">Fyrsta bókunin</p>
                                         <p className="text-charcoal font-medium">
                                             {yearbook.firstVisit.userName} — {dateLabel(yearbook.firstVisit.start)}
                                         </p>
@@ -299,7 +314,7 @@ export default function ArbokPage() {
                                 )}
                                 {yearbook.lastVisit && (
                                     <div>
-                                        <p className="text-grey-mid">Síðasta heimsóknin</p>
+                                        <p className="text-grey-mid">Síðasta bókunin</p>
                                         <p className="text-charcoal font-medium">
                                             {yearbook.lastVisit.userName} — {dateLabel(yearbook.lastVisit.start)}
                                         </p>
