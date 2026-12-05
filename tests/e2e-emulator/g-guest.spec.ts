@@ -1,15 +1,36 @@
 import { test, expect, freshSeed, shot } from './support/fixtures';
 import { GUEST_TOKEN, HOUSE_NAME, A } from './support/seed';
-import { listDocs } from './support/emulator';
+import { getDoc, listDocs, setDoc } from './support/emulator';
 
 test.beforeEach(async () => { await freshSeed(); });
 
 test('g: anonymous guest sees the house, lightbox is dark, guestbook form works @mobile', async ({ page }, testInfo) => {
-  await page.goto(`/guest/${GUEST_TOKEN}`);
+  const path = `guest_views/${GUEST_TOKEN}`;
+  let releaseWeather!: () => void;
+  const weatherGate = new Promise<void>(resolve => { releaseWeather = resolve; });
+  await page.route('https://api.open-meteo.com/**', async route => {
+    await weatherGate;
+    await route.fallback();
+  });
+  await setDoc(path, { ...await getDoc(path), image_url: '/hero_summer_house.jpg', access_instructions: 'Lyklaboxið er við dyrnar. Kóði: 1234.' });
+  const wifi = page.getByRole('button', { name: /Wi-Fi lykilorð/ });
+  try {
+    await page.goto(`/guest/${GUEST_TOKEN}`);
+    await expect(wifi).toBeInViewport();
+  } finally {
+    releaseWeather();
+  }
   await expect(page.getByRole('heading', { name: 'Góðan daginn!' })).toBeVisible();
   await expect(page.getByText(HOUSE_NAME).first()).toBeVisible();
   await expect(page.getByText('HollWifi')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Rata í hús/ })).toBeVisible();
+  const arrival = page.getByRole('region', { name: 'Koma í hús' });
+  await expect(arrival.getByRole('link', { name: /Rata í hús/ })).toHaveAttribute('href', 'https://www.google.com/maps/dir/?api=1&destination=64%2C-20.9');
+  await expect(arrival.getByText('Beygðu til vinstri við brúna.')).toBeVisible();
+  await expect(arrival.getByText('Lyklaboxið er við dyrnar. Kóði: 1234.')).toBeVisible();
+  await expect(arrival.getByRole('button', { name: /Wi-Fi lykilorð/ })).toBeInViewport();
+  const galleryTitle = await page.getByRole('heading', { name: 'Myndir', exact: true }).boundingBox();
+  const arrivalBox = await arrival.boundingBox();
+  expect(arrivalBox!.y + arrivalBox!.height).toBeLessThan(galleryTitle!.y);
   await shot(page, 'g-guest-top', testInfo);
 
   // --- House rules tile opens the rules (it used to be a button that did nothing)
@@ -54,4 +75,18 @@ test('g: unknown guest token shows the not-found/expired state @mobile', async (
   await page.goto('/guest/does-not-exist');
   await expect(page.getByText('Hlekkurinn er útrunninn eða ógildur.')).toBeVisible();
   await shot(page, 'g-guest-unknown', testInfo);
+});
+
+test('g: directions work without GPS and no empty arrival panel is shown @mobile', async ({ page }) => {
+  const path = `guest_views/${GUEST_TOKEN}`;
+  const guest = await getDoc(path);
+  await setDoc(path, { ...guest, location: null, directions: '', wifi_ssid: '', wifi_password: '' });
+  await page.goto(`/guest/${GUEST_TOKEN}`);
+  const maps = page.getByRole('link', { name: /Rata í hús/ });
+  await expect(maps).toHaveAttribute('href', `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('Hólsvegur 1, 801 Selfoss')}`);
+  await setDoc(path, { ...guest, location: null, address: '', directions: '', wifi_ssid: '', wifi_password: '' });
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Góðan daginn!' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Koma í hús' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Myndir' })).toBeVisible();
 });

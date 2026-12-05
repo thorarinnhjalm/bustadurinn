@@ -55,3 +55,30 @@
     .cabin-weekend__nights { flex-basis: 100%; }
     .cabin-weekend__body .cabin-link { min-height: 40px; }
 }
+
+/* Guest arrival and checkout use the same paper/forest palette as the dashboard. */
+.cabin-guest { background: var(--cabin-paper); }
+.cabin-arrival {
+    display: grid;
+    gap: .9rem;
+    padding: clamp(.9rem, 4vw, 1.35rem);
+    background: var(--cabin-mist);
+    color: var(--cabin-ink);
+    border: 1px solid var(--cabin-line);
+    border-radius: var(--cabin-radius);
+}
+.cabin-arrival__directions { display: grid; justify-items: start; gap: .4rem; }
+.cabin-arrival__note { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; font-size: .88rem; color: var(--cabin-muted); }
+.cabin-arrival__wifi { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); }
+.cabin-arrival__wifi > * { text-align: left; min-width: 0; border: 1px solid var(--cabin-line); border-radius: .75rem; padding: .55rem .65rem; background: var(--cabin-surface); }
+.cabin-arrival__wifi > button:hover { border-color: var(--cabin-green); }
+.cabin-arrival__wifi p, .cabin-arrival__wifi span { display: flex; align-items: center; gap: .25rem; font-size: .75rem; color: var(--cabin-muted); }
+.cabin-arrival__wifi strong { display: block; font-size: .9rem; margin-top: .2rem; overflow-wrap: anywhere; }
+.cabin-arrival__wifi .cabin-arrival__copy { margin-top: .25rem; color: var(--cabin-green); font-weight: 700; }
+.cabin-arrival__entry { border-top: 1px solid var(--cabin-line); padding-top: .65rem; }
+.cabin-checkout__section { border: 1px solid var(--cabin-line); border-radius: .75rem; background: var(--cabin-paper); padding: .6rem .8rem; min-width: 0; }
+.cabin-checkout__section legend { padding: 0 .35rem; font-weight: 700; font-size: .86rem; color: var(--cabin-ink); }
+.cabin-checkout__supply { display: inline-flex; border: 1px solid var(--cabin-line); border-radius: .5rem; background: var(--cabin-surface); }
+.cabin-checkout__supply button { min-height: 44px; padding: .3rem .55rem; border-radius: .4rem; color: var(--cabin-ink); font-size: .76rem; font-weight: 700; }
+.cabin-checkout__supply button[aria-pressed="true"] { background: var(--cabin-green); color: white; }
+.cabin-checkout__supply button:last-child[aria-pressed="true"] { background: #75402a; }

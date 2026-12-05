@@ -1,4 +1,4 @@
-import { test, expect, freshSeed, login, shot, B, H1, listDocs } from './support/fixtures';
+import { test, expect, freshSeed, login, shot, B, H1, listDocs, getDoc } from './support/fixtures';
 
 test.beforeEach(async ({ page }) => {
   await freshSeed();
@@ -64,4 +64,41 @@ test('b: dashboard renders the cards, check-in and checkout dialogs behave @mobi
   await page.keyboard.press('Escape');
   await expect(outDialog).toBeHidden();
   await expect(checkout).toBeFocused();
+});
+
+test('b: checkout prioritises the checklist and supplies; guestbook is optional @mobile', async ({ page }, testInfo) => {
+  await login(page, B);
+  const checkIn = page.getByRole('button', { name: 'Skrá komu', exact: true });
+  await checkIn.click();
+  await page.getByRole('dialog', { name: 'Skrá komu' }).getByRole('button', { name: 'Skrá komu' }).click();
+  await page.getByRole('button', { name: 'Skrá brottför', exact: true }).click();
+  const modal = page.getByRole('dialog', { name: 'Skrá brottför' });
+  const task = modal.getByRole('checkbox', { name: 'Slökkva á ofnum' });
+  const out = modal.getByRole('group', { name: 'Salt', exact: true }).getByRole('button', { name: 'Á þrotum' });
+  const summary = modal.locator('summary').filter({ hasText: 'Skilaboð í gestabók' });
+  const guestbook = modal.getByRole('textbox', { name: 'Skilaboð í gestabók (valfrjálst)' });
+  await expect(task).toBeFocused();
+  await expect(guestbook).toBeHidden();
+  expect((await task.boundingBox())!.y).toBeLessThan((await out.boundingBox())!.y);
+  expect((await out.boundingBox())!.y).toBeLessThan((await summary.boundingBox())!.y);
+  await task.check();
+  await out.click();
+  await expect(out).toHaveAttribute('aria-pressed', 'true');
+  await summary.click();
+  await expect(guestbook).toBeVisible();
+  await guestbook.fill('Drög sem voru hreinsuð');
+  await expect(task).toBeChecked();
+  await expect(out).toHaveAttribute('aria-pressed', 'true');
+  await guestbook.fill('');
+  await summary.click();
+  await shot(page, 'b-brottfor-ready', testInfo);
+  await modal.getByRole('button', { name: 'Skrá brottför' }).click();
+  await expect(modal).toBeHidden();
+  await expect(checkIn).toBeVisible();
+  const checkout = (await listDocs(`houses/${H1}/internal_logs`)).find(log => log.kind === 'check_out');
+  expect(checkout?.checklist).toMatchObject({ 'Slökkva á ofnum': true, 'Taka út rusl': false });
+  const supplies = await listDocs(`houses/${H1}/shopping_list`);
+  expect(supplies.filter(item => item.item === 'Salt')).toHaveLength(1);
+  expect((await getDoc(`houses/${H1}/inventory/inv-1`))?.status).toBe('out');
+  expect(await listDocs('guestbook')).toHaveLength(1);
 });
