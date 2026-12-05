@@ -11,6 +11,7 @@ import { fetchWeather } from '@/utils/weather';
 import { logger } from '@/utils/logger';
 import Modal from '@/components/ui/Modal';
 import Logo from '@/components/Logo';
+import '@/styles/cabin-refresh.css';
 
 // A-Frame Logo
 export default function GuestPage() {
@@ -27,10 +28,16 @@ export default function GuestPage() {
     const [formStatus, setFormStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
     useEffect(() => {
+        let active = true;
         const fetchView = async () => {
             if (!token) return;
+            setLoading(true);
+            setError('');
+            setData(null);
+            setWeather({ temp: '—', condition: 'Hleður...' });
             try {
                 const docSnap = await getDoc(doc(db, 'guest_views', token));
+                if (!active) return;
                 if (docSnap.exists()) {
                     const viewData = docSnap.data();
 
@@ -53,11 +60,14 @@ export default function GuestPage() {
 
                     setData(viewData);
 
-                    // Fetch weather
+                    // Arrival details are usable as soon as the guest view is valid.
+                    setLoading(false);
+
+                    // Weather is supplemental; do not block the directions or Wi-Fi on it.
                     if (viewData.location?.lat && viewData.location?.lng) {
                         try {
                             const wData = await fetchWeather(viewData.location.lat, viewData.location.lng);
-                            if (wData) {
+                            if (active && wData) {
                                 setWeather({ temp: `${wData.temp}°C`, condition: wData.condition });
                             }
                         } catch (e) {
@@ -70,6 +80,7 @@ export default function GuestPage() {
                     setError('Hlekkurinn er útrunninn eða ógildur.');
                 }
             } catch (err: any) {
+                if (!active) return;
                 if (err?.code === 'permission-denied') {
                     setError('Þessi hlekkur er útrunninn.');
                 } else {
@@ -77,10 +88,11 @@ export default function GuestPage() {
                     setError('Villa kom upp. Gakktu úr skugga um að hlekkurinn sé réttur.');
                 }
             } finally {
-                setLoading(false);
+                if (active) setLoading(false);
             }
         };
-        fetchView();
+        void fetchView();
+        return () => { active = false; };
     }, [token]);
 
     const copyToClipboard = async (text: string, label: string) => {
@@ -144,26 +156,33 @@ export default function GuestPage() {
 
 
     const houseName = data.house_name ?? data.name ?? 'Sumarhús';
+    const address = typeof data.address === 'string' ? data.address.trim() : '';
+    const directions = typeof data.directions === 'string' ? data.directions.trim() : '';
+    const accessInstructions = typeof data.access_instructions === 'string' ? data.access_instructions.trim() : '';
+    const accessCode = accessInstructions.match(/\b\d{4,6}\b/)?.[0];
+    const { lat, lng } = data.location ?? {};
+    const destination = Number.isFinite(lat) && Number.isFinite(lng) ? `${lat},${lng}` : address;
+    const mapsUrl = destination ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}` : null;
 
     return (
-        <div className="min-h-screen bg-[#FDFCF8] text-[#1a1a1a] font-sans pb-10">
+        <div className="cabin-guest min-h-screen text-[#1a1a1a] font-sans pb-10">
 
             {/* HERO HEADER with Background Image */}
-            <header className="relative pt-8 pb-24 px-6 rounded-b-[2.5rem] shadow-2xl overflow-hidden min-h-[340px] flex flex-col justify-between">
+            <header className="relative py-5 px-5 rounded-b-[1.5rem] overflow-hidden">
 
                 {/* Background Image with Overlay */}
                 <div className="absolute inset-0 z-0">
                     <img
-                        src={data.image_url || "https://images.unsplash.com/photo-1542718610-a1d656d1884c?q=80&w=2670&auto=format&fit=crop"}
+                        src={data.image_url || "/hero_summer_house.jpg"}
                         alt={`Mynd af ${houseName}`}
                         className="w-full h-full object-cover"
                     />
                     {/* Gradient Overlay - Darkened top for visibility */}
-                    <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/80"></div>
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/75 to-black/70"></div>
                 </div>
 
-                <div className="relative z-10">
-                    <div className="flex justify-between items-center mb-8">
+                <div className="relative z-10 max-w-xl mx-auto">
+                    <div className="flex justify-between items-center gap-2 mb-4">
                         {/* Glass Container for Logo & Name */}
                         <div className="flex items-center gap-2 text-[#e8b058] bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 shadow-sm">
                             <Logo size={20} decorative />
@@ -185,20 +204,16 @@ export default function GuestPage() {
                         </button>
                     </div>
 
-                    <div className="space-y-3 mt-8">
-                        {/* Glass Pill for "Velkomin" */}
-                        <div className="inline-block">
-                            <p className="text-[#e8b058] text-[10px] font-bold bg-black/40 backdrop-blur-sm px-2 py-1 rounded-md border border-white/5 inline-block">Velkomin</p>
-                        </div>
-                        <h1 className="font-serif text-4xl md:text-5xl font-bold text-white drop-shadow-xl leading-tight">
+                    <div className="space-y-2">
+                        <h1 className="font-serif text-3xl md:text-4xl font-medium text-white mb-1 leading-tight">
                             Góðan daginn!
                         </h1>
 
                         {/* Information Pills */}
                         <div className="flex flex-wrap gap-2">
-                            <div className="inline-flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full">
+                            <div className="inline-flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/10 px-2.5 py-1 rounded-full">
                                 <div className="w-2 h-2 bg-emerald-400 rounded-full motion-safe:animate-pulse" aria-hidden="true"></div>
-                                <p className="text-stone-200 text-sm font-medium">Dvalaðgangur virkur</p>
+                                <p className="text-stone-200 text-xs font-medium">Dvalaðgangur virkur</p>
                             </div>
 
                             {/* Expiration Notice (if available) */}
@@ -207,11 +222,11 @@ export default function GuestPage() {
                                 const isExpiringSoon = (expiryDate.getTime() - Date.now()) < (24 * 60 * 60 * 1000); // Less than 24h
 
                                 return (
-                                    <div className={`inline-flex items-center gap-2 backdrop-blur-md border px-4 py-2 rounded-full ${isExpiringSoon
+                                    <div className={`inline-flex items-center gap-2 backdrop-blur-md border px-2.5 py-1 rounded-full ${isExpiringSoon
                                         ? 'bg-red-500/40 border-red-300/30'
                                         : 'bg-black/40 border-white/10'
                                         }`}>
-                                        <p className="text-stone-200 text-sm font-medium">
+                                        <p className="text-stone-200 text-xs font-medium">
                                             Gildir til {expiryDate.toLocaleDateString('is-IS', { day: 'numeric', month: 'short' })}
                                         </p>
                                     </div>
@@ -222,153 +237,97 @@ export default function GuestPage() {
                 </div>
             </header>
 
-            {/* MAIN CONTENT CARD */}
-            <main className="px-4 -mt-16 relative z-20 space-y-4 max-w-md mx-auto">
+            <main className="px-4 pt-4 space-y-4 max-w-xl mx-auto">
 
-                {/* ACCESS CARD */}
-                <section aria-labelledby={`${formId}-access`} className="bg-white p-6 rounded-2xl shadow-xl shadow-stone-200 border border-stone-100">
-                    <h2 id={`${formId}-access`} className="sr-only">Aðgangur og upplýsingar</h2>
-                    <div className="flex justify-between items-start mb-6 border-b border-stone-100 pb-4">
-                        <div>
-                            <div className="flex items-center gap-2 mb-1">
-                                <Sun size={18} className="text-amber-ink" aria-hidden="true" />
-                                <span className="font-bold text-xl">{weather.temp}</span>
+                {(mapsUrl || directions || data.wifi_ssid || data.wifi_password || accessInstructions) && (
+                    <section aria-labelledby={`${formId}-access`} className="cabin-arrival">
+                        <h2 id={`${formId}-access`} className="cabin-eyebrow">
+                            <MapPin size={17} aria-hidden="true" /> Koma í hús
+                        </h2>
+                        {(mapsUrl || directions) && (
+                            <div className="cabin-arrival__directions">
+                                {address && <p className="font-semibold text-sm break-words">{address}</p>}
+                                {directions && <p className="cabin-arrival__note">{directions}</p>}
+                                {mapsUrl && (
+                                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="cabin-button">
+                                        <Navigation size={17} aria-hidden="true" /> Rata í hús
+                                        <span className="sr-only"> í Google Maps (opnast í nýjum glugga)</span>
+                                        <ArrowRight size={16} aria-hidden="true" />
+                                    </a>
+                                )}
                             </div>
-                            <p className="text-xs text-stone-500">{weather.condition}</p>
-                        </div>
-                        <div className="bg-stone-50 p-2 rounded-lg">
-                            <MapPin size={20} className="text-[#1a1a1a]" aria-hidden="true" />
-                        </div>
-                    </div>
+                        )}
 
-                    <div className="space-y-4">
-                        {/* Door Code */}
-                        {(() => {
-                            const accessCode = data.access_instructions?.match(/\d{4,6}/)?.[0];
-                            return accessCode ? (
-                                <button
-                                    type="button"
-                                    onClick={() => copyToClipboard(accessCode, 'code')}
-                                    className="block w-full bg-[#1a1a1a] rounded-xl p-4 text-center relative overflow-hidden group cursor-pointer shadow-lg shadow-stone-200"
-                                >
-                                    <span className="block text-stone-300 text-[10px] mb-1">Lyklabox / Kóði</span>
-                                    <span className="block text-white font-mono text-3xl font-bold tracking-[0.2em]">{accessCode}</span>
-                                    <span className="sr-only">Ýttu til að afrita kóðann</span>
-                                    <span aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 group-hover:text-[#e8b058] transition-colors">
-                                        {copied === 'code' ? <span className="text-xs">✓</span> : <Copy size={16} />}
-                                    </span>
-                                </button>
-                            ) : null;
-                        })()}
-
-                        {/* WiFi */}
                         {(data.wifi_ssid || data.wifi_password) && (
-                            <div className="flex gap-3">
+                            <div className="cabin-arrival__wifi">
                                 {data.wifi_ssid && (
-                                    <div className="flex-1 bg-stone-50 rounded-xl p-3 border border-stone-100">
-                                        <div className="flex items-center gap-2 mb-1 text-stone-500">
-                                            <Wifi size={14} aria-hidden="true" /> <span className="text-[10px] font-bold">Netið</span>
-                                        </div>
-                                        <p className="font-bold text-sm text-[#1a1a1a] truncate">{data.wifi_ssid}</p>
+                                    <div>
+                                        <p><Wifi size={15} aria-hidden="true" /> Wi-Fi netheiti</p>
+                                        <strong>{data.wifi_ssid}</strong>
                                     </div>
                                 )}
                                 {data.wifi_password && (
-                                    <button
-                                        type="button"
-                                        onClick={() => copyToClipboard(data.wifi_password, 'wifi')}
-                                        className="flex-1 min-w-0 text-left bg-stone-50 rounded-xl p-3 border border-stone-100 cursor-pointer hover:border-[#e8b058] transition-colors relative group"
-                                    >
-                                        <span className="flex items-center gap-2 mb-1 text-stone-500">
-                                            <Key size={14} aria-hidden="true" /> <span className="text-[10px] font-bold">Wi-Fi lykilorð</span>
-                                        </span>
-                                        <span className="block font-bold text-sm text-[#1a1a1a] truncate">{data.wifi_password}</span>
-                                        <span className="sr-only">Ýttu til að afrita lykilorðið</span>
-                                        <span aria-hidden="true" className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
-                                            {copied === 'wifi' ? <span className="text-xs text-amber-ink">✓</span> : <Copy size={12} className="text-amber-ink" />}
+                                    <button type="button" onClick={() => copyToClipboard(data.wifi_password, 'wifi')}>
+                                        <span><Key size={15} aria-hidden="true" /> Wi-Fi lykilorð</span>
+                                        <strong>{data.wifi_password}</strong>
+                                        <span className="cabin-arrival__copy">
+                                            <Copy size={13} aria-hidden="true" /> {copied === 'wifi' ? 'Afritað' : 'Afrita'}
                                         </span>
                                     </button>
                                 )}
                             </div>
                         )}
-                    </div>
-                    <p role="status" className="sr-only">
-                        {copied === 'code' ? 'Kóði afritaður' : copied === 'wifi' ? 'Lykilorð afritað' : ''}
-                    </p>
-                </section>
 
-                {/* GALLERY SECTION */}
-                {data.gallery_urls && data.gallery_urls.length > 0 && (
-                    <div className="bg-white p-1 rounded-2xl shadow-xl shadow-stone-200 border border-stone-100 overflow-hidden">
-                        <div className="px-5 py-4 flex justify-between items-center">
-                            <h2 className="font-serif text-lg font-bold">Myndir</h2>
-                            <span className="text-[10px] font-bold text-stone-500 underline decoration-amber underline-offset-4">{data.gallery_urls.length} myndir</span>
-                        </div>
-                        <div className="grid grid-cols-2 gap-1 p-1">
-                            {data.gallery_urls.map((url: string, i: number) => (
-                                <div key={i} className={`relative overflow-hidden ${i === 0 && data.gallery_urls.length % 2 !== 0 ? 'col-span-2 aspect-video' : 'aspect-square'}`}>
-                                    <button
-                                        type="button"
-                                        onClick={() => setSelectedImage(url)}
-                                        aria-label={`Opna mynd ${i + 1} í fullri stærð`}
-                                        className="block w-full h-full"
-                                    >
-                                        <img
-                                            src={url}
-                                            alt={`Mynd ${i + 1} úr myndasafni`}
-                                            loading="lazy"
-                                            className="w-full h-full object-cover cursor-pointer motion-safe:hover:scale-105 transition-transform duration-500"
-                                        />
+                        {accessInstructions && (
+                            <div className="cabin-arrival__entry">
+                                <h3 className="font-semibold text-sm mb-1">Aðgangur að húsinu</h3>
+                                <p className="cabin-arrival__note">{accessInstructions}</p>
+                                {accessCode && (
+                                    <button type="button" onClick={() => copyToClipboard(accessCode, 'code')} className="cabin-link">
+                                        <Copy size={15} aria-hidden="true" /> {copied === 'code' ? 'Kóði afritaður' : 'Afrita kóða'}
                                     </button>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+                                )}
+                            </div>
+                        )}
+                        <p role="status" className="sr-only">
+                            {copied === 'code' ? 'Kóði afritaður' : copied === 'wifi' ? 'Lykilorð afritað' : ''}
+                        </p>
+                    </section>
                 )}
 
-                {/* GUIDES GRID */}
-                <section aria-labelledby={`${formId}-guides`} className="grid grid-cols-2 gap-3">
-                    <h2 id={`${formId}-guides`} className="sr-only">Leiðbeiningar og leiðarlýsing</h2>
-                    {/* Directions Button (Dynamic based on GPS) */}
-                    {data.location?.lat && data.location?.lng && (
-                        <a
-                            href={`https://www.google.com/maps/dir/?api=1&destination=${data.location.lat},${data.location.lng}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="bg-white p-4 rounded-xl shadow-sm border border-stone-100 hover:border-[#e8b058] transition group text-left col-span-2 flex items-center gap-4"
-                        >
-                            <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                                <Navigation size={20} aria-hidden="true" />
+                {guides.length > 0 && (
+                    <section aria-labelledby={`${formId}-guides`} className="grid grid-cols-2 gap-3">
+                        <h2 id={`${formId}-guides`} className="sr-only">Húsreglur og aðstaða</h2>
+                        {guides.map(guide => guide.id === 'rules' ? (
+                            // The house rules tile opens the rules text; amenity tiles below are informational only.
+                            <button
+                                type="button"
+                                key={guide.id}
+                                onClick={() => setShowRules(true)}
+                                className="bg-white p-4 rounded-xl shadow-sm border border-stone-100 hover:border-[#e8b058] transition group text-left"
+                            >
+                                <div className="w-10 h-10 rounded-full bg-stone-50 text-[#1a1a1a] flex items-center justify-center mb-3 group-hover:bg-[#1a1a1a] group-hover:text-white transition-colors">
+                                    {guide.icon}
+                                </div>
+                                <span className="font-bold text-sm text-[#1a1a1a]">{guide.title}</span>
+                            </button>
+                        ) : (
+                            <div key={guide.id} className="bg-white p-4 rounded-xl shadow-sm border border-stone-100 text-left">
+                                <div className="w-10 h-10 rounded-full bg-stone-50 text-[#1a1a1a] flex items-center justify-center mb-3">
+                                    {guide.icon}
+                                </div>
+                                <span className="font-bold text-sm text-[#1a1a1a]">{guide.title}</span>
                             </div>
-                            <div>
-                                <span className="font-bold text-sm text-[#1a1a1a] block">Rata í hús</span>
-                                <span className="text-xs text-stone-500">Opna í Google Maps<span className="sr-only"> (opnast í nýjum glugga)</span></span>
-                            </div>
-                            <ArrowRight size={16} aria-hidden="true" className="ml-auto text-stone-300 group-hover:text-emerald-600" />
-                        </a>
-                    )}
+                        ))}
+                    </section>
+                )}
 
-                    {guides.map(guide => guide.id === 'rules' ? (
-                        // The house rules tile opens the rules text; amenity tiles below are informational only.
-                        <button
-                            type="button"
-                            key={guide.id}
-                            onClick={() => setShowRules(true)}
-                            className="bg-white p-4 rounded-xl shadow-sm border border-stone-100 hover:border-[#e8b058] transition group text-left"
-                        >
-                            <div className="w-10 h-10 rounded-full bg-stone-50 text-[#1a1a1a] flex items-center justify-center mb-3 group-hover:bg-[#1a1a1a] group-hover:text-white transition-colors">
-                                {guide.icon}
-                            </div>
-                            <span className="font-bold text-sm text-[#1a1a1a]">{guide.title}</span>
-                        </button>
-                    ) : (
-                        <div key={guide.id} className="bg-white p-4 rounded-xl shadow-sm border border-stone-100 text-left">
-                            <div className="w-10 h-10 rounded-full bg-stone-50 text-[#1a1a1a] flex items-center justify-center mb-3">
-                                {guide.icon}
-                            </div>
-                            <span className="font-bold text-sm text-[#1a1a1a]">{guide.title}</span>
-                        </div>
-                    ))}
-                </section>
+                {weather.temp !== '—' && weather.temp !== '?' && (
+                    <aside aria-label="Veður við húsið" className="flex flex-wrap items-center gap-2 px-1 text-sm text-stone-600">
+                        <Sun size={17} className="text-amber-ink" aria-hidden="true" />
+                        <strong>{weather.temp}</strong><span>{weather.condition}</span>
+                    </aside>
+                )}
 
                 {/* CONTACT OWNER / EMERGENCY */}
                 <section aria-labelledby={`${formId}-contact`} className="space-y-3">
@@ -409,6 +368,35 @@ export default function GuestPage() {
                         </a>
                     )}
                 </section>
+
+                {/* GALLERY SECTION */}
+                {data.gallery_urls && data.gallery_urls.length > 0 && (
+                    <div className="bg-white p-1 rounded-2xl shadow-xl shadow-stone-200 border border-stone-100 overflow-hidden">
+                        <div className="px-5 py-4 flex justify-between items-center">
+                            <h2 className="font-serif text-lg font-bold">Myndir</h2>
+                            <span className="text-[10px] font-bold text-stone-500 underline decoration-amber underline-offset-4">{data.gallery_urls.length} myndir</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-1 p-1">
+                            {data.gallery_urls.map((url: string, i: number) => (
+                                <div key={i} className={`relative overflow-hidden ${i === 0 && data.gallery_urls.length % 2 !== 0 ? 'col-span-2 aspect-video' : 'aspect-square'}`}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedImage(url)}
+                                        aria-label={`Opna mynd ${i + 1} í fullri stærð`}
+                                        className="block w-full h-full"
+                                    >
+                                        <img
+                                            src={url}
+                                            alt={`Mynd ${i + 1} úr myndasafni`}
+                                            loading="lazy"
+                                            className="w-full h-full object-cover cursor-pointer motion-safe:hover:scale-105 transition-transform duration-500"
+                                        />
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
                 {/* GUESTBOOK CTA */}
                 <div className="pt-4 pb-8">
