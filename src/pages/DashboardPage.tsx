@@ -30,6 +30,8 @@ import InventorySection from './dashboard/InventorySection';
 import TasksCard from './dashboard/TasksCard';
 import BookingDetailDialog from './dashboard/BookingDetailDialog';
 import PageTitle from '@/components/PageTitle';
+import WeekendPanel from '@/components/weekend/WeekendPanel';
+import { upcomingFriday } from '@/utils/weekendAvailability';
 
 const UserDashboard = () => {
     const navigate = useNavigate();
@@ -144,7 +146,7 @@ const UserDashboard = () => {
     }
 
     return (
-        <DashboardLayout>
+        <DashboardLayout refresh>
             <PageTitle title="Stjórnborð" />
             {/* --- HERO IMAGE & STATUS --- */}
             <DashboardHero
@@ -155,15 +157,10 @@ const UserDashboard = () => {
             />
 
             {/* --- MAIN CONTENT --- */}
-            <div className="max-w-5xl mx-auto px-4 relative z-10 space-y-8 -mt-8 pt-10">
+            <div className="max-w-5xl mx-auto px-4 relative z-10 space-y-6 pt-3 md:pt-5">
 
-                {currentUser && !isImpersonating && currentHouse.owner_ids?.includes(currentUser.uid) && (
-                    <Link className="recap-entry" to="/arid" reloadDocument>
-                        <Sparkles size={20} aria-hidden="true" />
-                        <strong>Árið í bústaðnum</strong>
-                        <span>Sjá ársuppgjörið →</span>
-                    </Link>
-                )}
+                <WeekendPanel key={`weekend-${currentHouse.id}`} houseId={currentHouse.id} friday={upcomingFriday(new Date())} />
+                <StayActionsBar isCheckedIn={isCheckedIn} onStayButtonClick={stay.onStayButtonClick} />
 
                 {/* Push notification opt-in nudge (booking + weather alerts) */}
                 <PushOptInPrompt currentUser={currentUser} />
@@ -173,6 +170,7 @@ const UserDashboard = () => {
 
                 {/* Setup Progress (shows if incomplete) */}
                 <SetupProgress
+                    key={`setup-${currentHouse.id}`}
                     house={currentHouse}
                     onShowWalkthrough={() => setShowWalkthrough(true)}
                 />
@@ -184,9 +182,6 @@ const UserDashboard = () => {
                     bookingsCount={nextBooking ? 1 : 0}
                     membersCount={currentHouse?.owner_ids?.length || 1}
                 />
-
-                {/* Quick Actions Bar */}
-                <StayActionsBar isCheckedIn={isCheckedIn} onStayButtonClick={stay.onStayButtonClick} />
 
                 {/* Seasonal checklist nudge (spring-opening / winter-closing) */}
                 <SeasonalChecklistSection
@@ -233,6 +228,14 @@ const UserDashboard = () => {
 
                     <TasksCard tasks={tasks} />
                 </div>
+
+                {currentUser && !isImpersonating && currentHouse.owner_ids?.includes(currentUser.uid) && (
+                    <Link className="recap-entry" to="/arid" reloadDocument>
+                        <Sparkles size={20} aria-hidden="true" />
+                        <strong>Árið í bústaðnum</strong>
+                        <span>Sjá ársuppgjörið →</span>
+                    </Link>
+                )}
 
                 {/* WEATHER FORECAST (only when a booking is coming up within the next 7 days) */}
                 {nextBooking && currentHouse?.location?.lat && currentHouse?.location?.lng && shouldShowWeather(nextBooking.start) && (

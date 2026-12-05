@@ -12,6 +12,7 @@ interface MarketingLayoutProps {
     keywords?: string;
     structuredData?: object;
     canonical?: string;
+    heroSignup?: boolean;
 }
 
 export default function MarketingLayout({
@@ -20,7 +21,8 @@ export default function MarketingLayout({
     description,
     keywords,
     structuredData,
-    canonical
+    canonical,
+    heroSignup = false
 }: MarketingLayoutProps) {
     const location = useLocation();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -93,12 +95,14 @@ export default function MarketingLayout({
                     </div>
 
                     <div className="flex items-center gap-2 md:gap-4">
-                        <Link
-                            to="/signup"
-                            className="btn btn-primary px-4 py-2 text-sm md:px-6 md:py-2.5 shadow-sm"
-                        >
-                            Byrja núna
-                        </Link>
+                        {!heroSignup && (
+                            <Link
+                                to="/signup"
+                                className="btn btn-primary px-4 py-2 text-sm md:px-6 md:py-2.5 shadow-sm"
+                            >
+                                Byrja núna
+                            </Link>
+                        )}
 
                         <div className="hidden md:block">
                             <Link

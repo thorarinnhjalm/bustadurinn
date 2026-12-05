@@ -2,7 +2,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import {
     Calendar, CheckCircle, ArrowRight, Users,
-    Home, Plus, Shield, Bell, Sparkles, CheckCircle2,
+    Home, Plus, Shield, Bell, Sparkles,
     TrendingUp, CheckSquare, Settings
 } from 'lucide-react';
 import MarketingLayout from '@/components/MarketingLayout';
@@ -12,6 +12,7 @@ import Testimonials from '@/components/landing/Testimonials';
 import HolidayPriorityVisualizer from '@/components/landing/HolidayPriorityVisualizer';
 
 import { whenPageUsable } from '@/utils/authBootstrap';
+import '@/styles/cabin-refresh.css';
 import type { Feedback } from '@/types/models';
 // NewsletterPopup moved to MarketingLayout
 
@@ -139,170 +140,41 @@ export default function LandingPage() {
 
     return (
         <MarketingLayout
+            heroSignup
             title="Bústaðurinn.is | Ókeypis app og bókunarkerfi fyrir sumarhús"
             description="Ókeypis app fyrir sumarhúsið þitt. Bókunardagatal, hússjóður, verkefnalisti og sanngirnisregla — allt á einum stað, beint í símanum. Engin binding."
             keywords="sumarhúsaforrit, sumarhús app, bókunarkerfi sumarhús, ókeypis sumarhús kerfi, hússjóður, sumarhús dagatal, skipulag sumarhúss, sumarhús í sameign, bókunardagatal"
             structuredData={combinedSchema}
         >
 
-            {/* Hero Section */}
-            <section className="relative overflow-x-clip flex flex-col justify-center pt-12 pb-24 lg:pt-20 lg:pb-32">
-                {/* Background Decor - Mesh Gradient - Optimized */}
-                <div className="absolute inset-0 bg-[#FDFCF8] overflow-hidden pointer-events-none">
-                    <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-gradient-to-br from-amber/20 to-transparent rounded-full blur-[80px] opacity-60 translate-z-0 will-change-transform"></div>
-                    <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-gradient-to-tr from-stone-200/40 to-transparent rounded-full blur-[60px] opacity-60 translate-z-0 will-change-transform"></div>
-                </div>
-
-                <div className="container mx-auto px-6 relative z-10">
-                    <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
-                        {/* Text Content */}
-                        <div className="w-full lg:w-1/2 relative">
-                            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-serif font-medium leading-[1.1] mb-8 text-charcoal tracking-tight">
-                                Sumarbústaðurinn, <br />
-                                <span className="text-amber-ink italic">eins og hann á að vera.</span>
-                            </h1>
-
-                            <p className="text-xl md:text-2xl mb-10 text-stone-600 leading-relaxed font-light max-w-xl">
-                                Ókeypis app fyrir sumarhúsið þitt. Bókaðu daga, haltu utan um fjármál og skipulagðu viðhald — allt á einum stað, beint í símanum.
-                            </p>
-
-                            <div className="flex flex-col sm:flex-row gap-4 mb-12">
-                                <Link
-                                    to="/signup"
-                                    className="btn btn-primary bg-charcoal hover:bg-black text-white text-lg px-8 py-4 h-auto shadow-[0_10px_30px_rgba(0,0,0,0.15)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)] transform motion-safe:hover:-translate-y-1 transition duration-300 flex items-center justify-center gap-3 rounded-2xl group border-0"
-                                >
-                                    <div className="bg-white/10 p-2 rounded-full group-hover:bg-amber group-hover:text-charcoal transition-colors">
-                                        <Home aria-hidden="true" className="w-5 h-5" />
-                                    </div>
-                                    <span className="font-bold">Stofna aðgang — ókeypis</span>
-                                </Link>
-
-                                <Link
-                                    to="/prufa"
-                                    className="btn btn-secondary bg-white/50 backdrop-blur-md border border-white/60 hover:bg-white text-stone-600 hover:text-charcoal text-lg px-8 py-4 h-auto shadow-sm hover:shadow-md transition rounded-2xl flex items-center justify-center gap-2"
-                                >
-                                    <Sparkles aria-hidden="true" className="w-5 h-5 opacity-60" />
-                                    Skoða prufu-útgáfu (Engin skráning)
-                                </Link>
-                            </div>
-
-                            <div className="flex items-center gap-8 text-sm text-stone-500 font-medium border-t border-stone-200/60 pt-8 max-w-md">
-                                <div className="flex items-center gap-2">
-                                    <CheckCircle aria-hidden="true" className="w-4 h-4 text-green-500" />
-                                    <span>100% ókeypis</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <CheckCircle aria-hidden="true" className="w-4 h-4 text-green-500" />
-                                    <span>Engin binding</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <CheckCircle aria-hidden="true" className="w-4 h-4 text-green-500" />
-                                    <span>Virkar í öllum tækjum</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Hero Visual - Phone Mockup */}
-                        <div aria-hidden="true" className="w-full lg:w-1/2 relative perspective-1000 hidden lg:block">
-                            {/* Blobs */}
-                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-amber/10 rounded-full blur-3xl -z-10"></div>
-
-                            <div className="relative transform rotate-y-[-5deg] rotate-x-[5deg] motion-safe:hover:rotate-0 transition duration-700 ease-out z-10">
-                                {/* Use a placeholder frame if no image, or a nice CSS mock */}
-                                <div className="relative mx-auto border-gray-800 dark:border-gray-800 bg-gray-800 border-[14px] rounded-[2.5rem] h-[600px] w-[300px] shadow-xl">
-                                    <div className="w-[148px] h-[18px] bg-gray-800 top-0 rounded-b-[1rem] left-1/2 -translate-x-1/2 absolute"></div>
-                                    <div className="h-[32px] w-[3px] bg-gray-800 absolute -start-[17px] top-[72px] rounded-s-lg"></div>
-                                    <div className="h-[46px] w-[3px] bg-gray-800 absolute -start-[17px] top-[124px] rounded-s-lg"></div>
-                                    <div className="h-[46px] w-[3px] bg-gray-800 absolute -start-[17px] top-[178px] rounded-s-lg"></div>
-                                    <div className="h-[64px] w-[3px] bg-gray-800 absolute -end-[17px] top-[142px] rounded-e-lg"></div>
-                                    <div className="rounded-[2rem] overflow-hidden w-[272px] h-[572px] bg-white dark:bg-gray-800 relative">
-                                        {/* Mock Screen Content */}
-                                        <div className="bg-bone h-full w-full flex flex-col relative overflow-hidden">
-                                            {/* Header */}
-                                            <div className="bg-white p-6 pt-12 border-b border-stone-100 flex justify-between items-center">
-                                                <div>
-                                                    <div className="text-xs text-stone-500 font-medium">Bústaðurinn</div>
-                                                    <div className="font-serif font-bold text-xl text-charcoal">Yfirlit</div>
-                                                </div>
-                                                <div className="w-8 h-8 bg-amber/10 rounded-full flex items-center justify-center">
-                                                    <div className="w-4 h-4 bg-amber rounded-full"></div>
-                                                </div>
-                                            </div>
-
-                                            {/* Content */}
-                                            <div className="p-4 space-y-4">
-                                                {/* Booking Card */}
-                                                <div className="bg-white p-4 rounded-xl shadow-sm border border-stone-100">
-                                                    <div className="flex justify-between items-start mb-2">
-                                                        <span className="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Næsta helgi</span>
-                                                        <span className="text-stone-500 text-xs">3 dagar</span>
-                                                    </div>
-                                                    <div className="font-bold text-charcoal">Jón & Sigga</div>
-                                                    <div className="text-xs text-stone-500 flex items-center gap-1 mt-1">
-                                                        <Calendar size={12} />
-                                                        14. Júl - 17. Júl
-                                                    </div>
-                                                </div>
-
-                                                {/* Task Card */}
-                                                <div className="bg-white p-4 rounded-xl shadow-sm border border-stone-100">
-                                                    <div className="flex items-center gap-3">
-                                                        <div className="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center">
-                                                            <CheckCircle size={14} className="text-stone-400" />
-                                                        </div>
-                                                        <div>
-                                                            <div className="text-sm font-bold text-stone-600">Klárað verkefni</div>
-                                                            <div className="text-xs text-stone-500 line-through">Mála pallinn</div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                {/* Floating 'Add' Button Mock */}
-                                                <div className="absolute bottom-6 right-6 w-12 h-12 bg-charcoal rounded-full flex items-center justify-center shadow-lg text-white">
-                                                    <Plus size={24} />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Floating Badges - Outside Phone */}
-                                <div className="absolute right-0 top-24 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/50 w-56 z-20">
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-10 h-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center">
-                                            <CheckCircle2 size={20} />
-                                        </div>
-                                        <div>
-                                            <p className="text-xs font-bold text-stone-900">Bókun staðfest</p>
-                                            <p className="text-[10px] text-stone-500">Jón var að bóka helgina</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="absolute left-12 bottom-32 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/50 w-64 z-20">
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-10 h-10 rounded-full bg-amber/10 text-amber flex items-center justify-center">
-                                            <Shield className="w-5 h-5" />
-                                        </div>
-                                        <div>
-                                            <p className="text-xs font-bold text-stone-900">Sanngirnisregla</p>
-                                            <p className="text-[10px] text-stone-500">Allir fá jafnan aðgang í sumar</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <p className="sr-only">Myndskreyting: yfirlitssíða appsins með næstu bókun og kláruðu verkefni.</p>
+            <section className="cabin-landing" aria-labelledby="cabin-landing-title">
+                <div className="cabin-landing__grid">
+                    <div>
+                        <p className="cabin-eyebrow">Fyrir fólk sem deilir bústað</p>
+                        <h1 id="cabin-landing-title" className="cabin-landing__title">
+                            Sumarbústaðurinn, <em>eins og hann á að vera.</em>
+                        </h1>
+                        <p className="cabin-landing__intro">
+                            Sjáðu hvenær er laust, bókaðu dvöl og haltu utan um bústaðinn með meðeigendum. Eitt dagatal fyrir alla.
+                        </p>
+                        <Link to="/signup" className="cabin-button">
+                            Setja upp bústaðinn minn <ArrowRight size={18} aria-hidden="true" />
+                        </Link>
+                        <p className="cabin-landing__note">Ókeypis. Engin áskrift.</p>
+                        <a href="#eiginleikar" className="cabin-link mt-2">Sjá hvernig það virkar</a>
                     </div>
+                    <figure className="cabin-landing__photo">
+                        <img src="/hero_summer_house.jpg" alt="Sumarbústaður í íslenskri náttúru"
+                            width={800} height={600} fetchPriority="high" decoding="async" />
+                    </figure>
                 </div>
             </section>
-
 
             {/* Testimonials Section (Dynamic) */}
             <Testimonials reviews={reviews} />
 
             {/* Features Preview */}
-            <section className="py-24 bg-bone">
+            <section id="eiginleikar" className="py-24 bg-bone scroll-mt-24">
                 <div className="container max-w-6xl mx-auto px-6">
                     <div className="text-center mb-16">
                         <h2 className="text-4xl md:text-5xl font-serif mb-4">Allt sem þarf fyrir ánægjulega samveru</h2>
@@ -712,7 +584,7 @@ export default function LandingPage() {
                             </ul>
 
                             <Link to="/signup" className="btn btn-primary bg-amber text-charcoal w-full py-4 text-base shadow-lg shadow-amber/20 border-0">
-                                Stofna ókeypis aðgang
+                                Setja upp bústaðinn minn
                             </Link>
                         </div>
                     </div>
@@ -782,7 +654,7 @@ export default function LandingPage() {
                             to="/signup"
                             className="btn btn-primary bg-amber text-charcoal hover:bg-amber-dark text-base px-8 py-4 shadow-xl shadow-amber/20"
                         >
-                            Stofna ókeypis aðgang
+                            Setja upp bústaðinn minn
                         </Link>
                         <Link
                             to="/prufa"

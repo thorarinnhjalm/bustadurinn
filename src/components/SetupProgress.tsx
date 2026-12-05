@@ -101,11 +101,16 @@ export default function SetupProgress({ house, onShowWalkthrough }: SetupProgres
     }
 
     return (
-        <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-5 mb-6 relative">
+        <details key={house.id} className="rounded-xl border border-stone-200 bg-white">
+            <summary className="cursor-pointer min-h-11 px-4 py-3 text-sm font-semibold text-charcoal">
+                Uppsetning húss <span className="ml-2 font-normal text-stone-600">{completedCount} af {totalCount} lokið</span>
+            </summary>
+            <div className="px-4 pb-4 pt-2">
+
             <div className="flex items-start justify-between gap-3 mb-4">
                 <div className="min-w-0">
                     <h3 className="font-serif font-bold text-lg text-charcoal">
-                        Uppsetning húss
+                        Að klára uppsetningu
                     </h3>
                     <p className="text-sm text-stone-500">
                         {percentage}% tilbúið
@@ -185,6 +190,7 @@ export default function SetupProgress({ house, onShowWalkthrough }: SetupProgres
                     );
                 })}
             </div>
-        </div>
+            </div>
+        </details>
     );
 }

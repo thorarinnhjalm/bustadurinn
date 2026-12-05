@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { Calendar as BigCalendar, dateFnsLocalizer } from 'react-big-calendar';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import '@/styles/calendar.css'; // must follow the library CSS
-import { format, parse, startOfWeek, getDay } from 'date-fns';
+import { addDays, isSameDay, format, parse, startOfWeek, getDay } from 'date-fns';
 import { dateLocales, calendarMessages, type SupportedLanguage } from '@/utils/i18n';
 import { isHoliday } from '@/utils/icelandicHolidays';
 import CalendarToolbar from './CalendarToolbar';
@@ -12,6 +12,7 @@ interface BookingMonthViewProps {
     language: SupportedLanguage;
     events: BookingEvent[];
     date: Date;
+    selectedFriday: Date;
     onNavigate: (newDate: Date) => void;
     onView: (newView: any) => void;
     onSelectSlot: (slotInfo: any) => void;
@@ -22,6 +23,7 @@ export default function BookingMonthView({
     language,
     events,
     date,
+    selectedFriday,
     onNavigate,
     onView,
     onSelectSlot,
@@ -43,6 +45,9 @@ export default function BookingMonthView({
     // Booked days need no tint of their own: the booking bar already marks them.
     const dayPropGetter = useCallback((date: Date) => {
         const holiday = isHoliday(date);
+        if (isSameDay(date, selectedFriday) || isSameDay(date, addDays(selectedFriday, 1))) {
+            return { className: holiday ? 'cabin-calendar__selected cabin-calendar__selected--holiday' : 'cabin-calendar__selected' };
+        }
         if (!holiday) return {};
         return {
             style: {
@@ -50,7 +55,7 @@ export default function BookingMonthView({
                 boxShadow: 'inset 0 2px 0 #e8b058',
             },
         };
-    }, []);
+    }, [selectedFriday]);
 
     return (
         <BigCalendar
