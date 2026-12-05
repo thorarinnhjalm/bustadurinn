@@ -22,9 +22,10 @@ const ICON_BTN = 'inline-flex h-10 w-10 shrink-0 items-center justify-center rou
 
 interface DashboardLayoutProps {
     children: React.ReactNode;
+    refresh?: boolean;
 }
 
-export default function DashboardLayout({ children }: DashboardLayoutProps) {
+export default function DashboardLayout({ children, refresh = false }: DashboardLayoutProps) {
     const navigate = useNavigate();
     const location = useLocation();
     // '/' and '/dashboard' both render the dashboard.
@@ -70,7 +71,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     const hasUnread = notifications.some(n => !n.read);
 
     return (
-        <div className="min-h-screen bg-[#FDFCF8] text-[#1a1a1a] font-sans pb-24 md:pb-0">
+        <div className={`min-h-screen text-[#1a1a1a] font-sans pb-24 md:pb-0 ${refresh ? "cabin-dashboard" : "bg-[#FDFCF8]"}`}>
             {/* --- TOP NAVIGATION (Mobile & Desktop) --- */}
             <nav aria-label="Efri valmynd" className="fixed top-0 w-full bg-[#FDFCF8]/90 backdrop-blur-md border-b border-stone-100 z-50 px-4 md:px-6 h-16 flex items-center justify-between gap-2 max-w-5xl mx-auto left-0 right-0">
                 <div className="flex items-center gap-2 relative min-w-0 flex-1">

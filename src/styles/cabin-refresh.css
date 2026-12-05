@@ -1,0 +1,57 @@
+/* Shared visual language for the first Bústaðurinn refresh. */
+:root {
+    --cabin-paper: #f7f4e9;
+    --cabin-ink: #20392f;
+    --cabin-green: #254c3e;
+    --cabin-green-hover: #183b2e;
+    --cabin-muted: #536459;
+    --cabin-line: #d7dfd1;
+    --cabin-mist: #e8efe4;
+    --cabin-surface: #fffdf7;
+    --cabin-radius: 1.125rem;
+}
+.cabin-landing { background: var(--cabin-paper); color: var(--cabin-ink); }
+.cabin-landing__grid { display: grid; max-width: 78rem; margin: auto; padding: clamp(1.5rem,5vw,5rem) clamp(1rem,4vw,3rem); align-items: center; gap: clamp(1.5rem,5vw,5rem); }
+.cabin-landing__title { font-size: clamp(2.6rem,5.7vw,5.8rem); font-weight: 500; line-height: .98; color: var(--cabin-ink); letter-spacing: -.055em; margin: 1rem 0 1.25rem; }
+.cabin-landing__title em { display: block; color: var(--cabin-green); font-weight: 400; }
+.cabin-landing__intro { max-width: 37ch; color: var(--cabin-muted); font-size: clamp(1rem,2vw,1.22rem); line-height: 1.65; margin: 0 0 1.4rem; }
+.cabin-landing__note { margin: .6rem 0 0; color: var(--cabin-muted); font-size: .9rem; }
+.cabin-landing__photo { margin: 0; }
+.cabin-landing__photo img { display: block; border-radius: var(--cabin-radius); width: 100%; height: clamp(12rem,65vw,26rem); object-fit: cover; object-position: center 58%; }
+.cabin-eyebrow { display: flex; align-items: center; gap: .55rem; margin: 0; font: 700 .76rem/1.3 Inter, sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--cabin-green); }
+.cabin-button, .cabin-link { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font-weight: 700; min-height: 44px; }
+.cabin-button { border-radius: .65rem; background: var(--cabin-green); color: #fff; padding: .7rem 1rem; }
+.cabin-button:hover { background: var(--cabin-green-hover); color: #fff; }
+.cabin-link { color: var(--cabin-green); text-decoration: underline; text-underline-offset: .18em; }
+.cabin-link:hover { color: var(--cabin-green-hover); }
+.cabin-dashboard, .cabin-calendar { background: var(--cabin-paper); }
+.cabin-dashboard__photo { height: clamp(8.25rem, 22vw, 13rem); border-radius: 0 0 var(--cabin-radius) var(--cabin-radius); }
+.cabin-dashboard__quick { display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; }
+.cabin-dashboard__quick .cabin-link { border: 1px solid var(--cabin-line); border-radius: .65rem; padding: .3rem .8rem; background: var(--cabin-surface); text-decoration: none; }
+.cabin-dashboard__quick [data-checked-in="true"] { background: var(--cabin-mist); }
+.cabin-dashboard__quick .cabin-link:hover { background: var(--cabin-mist); }
+.cabin-weekend { padding: clamp(.85rem,3vw,1.5rem); background: var(--cabin-mist); color: var(--cabin-ink); border: 1px solid var(--cabin-line); border-radius: var(--cabin-radius); }
+.cabin-weekend__top, .cabin-weekend__body { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.25rem; }
+.cabin-weekend__body { margin-top: .6rem; }
+.cabin-weekend__status { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.55rem,3vw,2.3rem); letter-spacing: -.035em; line-height: 1.06; margin: 0 0 .25rem; }
+.cabin-weekend__date { color: var(--cabin-muted); font-size: .85rem; margin: 0; }
+.cabin-weekend__nights { display: flex; gap: .45rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.cabin-weekend__nights li { display: flex; flex-direction: column; min-width: 6.25rem; padding: .32rem .6rem; border: 1px solid var(--cabin-line); border-radius: .65rem; background: var(--cabin-surface); font-size: .82rem; line-height: 1.32; }
+.cabin-weekend__nights li span { color: var(--cabin-muted); }
+.cabin-weekend__nights li:not([data-status="free"]) strong { color: #75402a; }
+.cabin-weekend__controls { display: flex; align-items: center; gap: .35rem; max-width: 100%; }
+.cabin-weekend__controls button, .cabin-weekend__controls input { display: inline-grid; place-items: center; min-height: 44px; padding: 0 .5rem; border: 1px solid var(--cabin-line); border-radius: .5rem; background: var(--cabin-surface); color: var(--cabin-ink); font-size: .85rem; }
+.cabin-weekend__controls button { width: 44px; }
+.cabin-weekend__controls button:disabled { opacity: .48; }
+.cabin-calendar__sheet { background: var(--cabin-surface); border: 1px solid var(--cabin-line); border-radius: var(--cabin-radius); }
+.cabin-calendar .cabin-calendar__selected { background-color: var(--cabin-mist); box-shadow: inset 0 2px 0 var(--cabin-green); }
+.cabin-calendar .cabin-calendar__selected--holiday { box-shadow: inset 0 2px 0 #e8b058, inset 0 -2px 0 var(--cabin-green); }
+.cabin-calendar__toggle { background: var(--cabin-mist); }
+@media (min-width: 820px) {
+    .cabin-landing__grid { grid-template-columns: 1.05fr 1fr; }
+    .cabin-landing__photo img { height: clamp(24rem,42vw,37rem); }
+}
+@media (max-width: 540px) {
+    .cabin-weekend__nights { flex-basis: 100%; }
+    .cabin-weekend__body .cabin-link { min-height: 40px; }
+}

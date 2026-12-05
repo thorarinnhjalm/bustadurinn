@@ -5,6 +5,7 @@
  */
 
 import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Plus, Calendar as CalendarIcon } from 'lucide-react';
 import { useAppStore } from '@/store/appStore';
 import { useEffectiveUser } from '@/hooks/useEffectiveUser';
@@ -26,6 +27,9 @@ import { useBookingForm } from './calendar/useBookingForm';
 import type { BookingEvent, CalendarView } from './calendar/calendarTypes';
 import PageTitle from '@/components/PageTitle';
 import PageHeader, { PageContainer } from '@/components/PageHeader';
+import WeekendPanel from '@/components/weekend/WeekendPanel';
+import { fridayOfWeek, upcomingFriday } from '@/utils/weekendAvailability';
+import { fromDateInputValue, toDateInputValue } from '@/utils/localDate';
 
 export default function CalendarPage() {
     const { user: currentUser } = useEffectiveUser();
@@ -38,7 +42,20 @@ export default function CalendarPage() {
     const [language] = useState<SupportedLanguage>('is');
     // Only use month and agenda views (no week view with hours)
     const [view, setView] = useState<CalendarView>(window.innerWidth < 768 ? 'agenda' : 'month');
-    const [date, setDate] = useState(new Date());
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [earliest] = useState(() => upcomingFriday(new Date()));
+    const fromLink = fromDateInputValue(searchParams.get('helgi') ?? '');
+    const friday = fromLink && fridayOfWeek(fromLink) >= earliest ? fridayOfWeek(fromLink) : earliest;
+    const [date, setDate] = useState(() => fromLink && fridayOfWeek(fromLink) >= earliest ? friday : new Date());
+
+    const selectWeekend = (day: Date) => {
+        setDate(day);
+        setSearchParams(params => {
+            const next = new URLSearchParams(params);
+            next.set('helgi', toDateInputValue(day));
+            return next;
+        }, { replace: true });
+    };
 
     // Handle window resize to switch views
     useEffect(() => {
@@ -137,7 +154,7 @@ export default function CalendarPage() {
     };
 
     return (
-        <main className="min-h-screen bg-bone">
+        <main className="cabin-calendar min-h-screen">
             <PageTitle title="Bókunardagatal" />
             <PageHeader
                 width="wide"
@@ -147,7 +164,7 @@ export default function CalendarPage() {
                     <button
                         type="button"
                         onClick={openModal}
-                        className="btn btn-primary flex items-center gap-2 whitespace-nowrap"
+                        className="cabin-button whitespace-nowrap"
                     >
                         <Plus className="w-5 h-5" aria-hidden="true" />
                         Ný bókun
@@ -157,8 +174,12 @@ export default function CalendarPage() {
 
             {/* Calendar */}
             <PageContainer width="wide" className="pb-24 md:pb-8">
+                <div className="mb-4">
+                    <WeekendPanel houseId={houseId} friday={friday} earliest={earliest} onSelect={selectWeekend}
+                        onBook={(start, end) => handleSelectSlot({ start, end })} />
+                </div>
                 {/* View Toggle - Controls Month vs List View */}
-                <div role="group" aria-label="Yfirlit dagatals" className="flex p-1 bg-stone-100 rounded-lg mb-4 w-full md:w-auto md:inline-flex">
+                <div role="group" aria-label="Yfirlit dagatals" className="cabin-calendar__toggle flex p-1 rounded-lg mb-4 w-full md:w-auto md:inline-flex">
                     <button
                         type="button"
                         aria-pressed={view === 'month'}
@@ -183,7 +204,7 @@ export default function CalendarPage() {
                     </button>
                 </div>
 
-                <div className="bg-white rounded-lg shadow-sm p-2 md:p-6 mb-8">
+                <div className="cabin-calendar__sheet p-2 md:p-6 mb-8">
                     <div
                         className="calendar-wrapper"
                         style={{ height: view === 'month' ? '750px' : 'auto', minHeight: '600px' }}
@@ -194,6 +215,7 @@ export default function CalendarPage() {
                                 language={language}
                                 events={events}
                                 date={date}
+                                selectedFriday={friday}
                                 onNavigate={handleNavigate}
                                 onView={handleViewChange}
                                 onSelectSlot={handleSelectSlot}

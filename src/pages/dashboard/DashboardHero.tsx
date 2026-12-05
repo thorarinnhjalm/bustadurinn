@@ -16,7 +16,7 @@ export default function DashboardHero({ currentHouse, currentUser, weather, isOc
 
     return (
         <div className="max-w-5xl mx-auto">
-            <div className="relative h-48 w-full overflow-hidden md:rounded-b-3xl shadow-xl shadow-stone-200/50">
+            <div className="cabin-dashboard__photo relative w-full overflow-hidden">
                 <img
                     src={currentHouse?.image_url || "/hero_summer_house.jpg"}
                     alt={currentHouse?.name ? `Mynd af ${currentHouse.name}` : "Mynd af bústaðnum"}
@@ -59,7 +59,7 @@ export default function DashboardHero({ currentHouse, currentUser, weather, isOc
                 {/* Scrim behind the text: transparent at the top, ~85% charcoal by the time the greeting starts (the amber
                     greeting needs a background no lighter than ~rgb(74,74,74) to reach 4.5:1, even over a white sky).
                     The hero is 192px tall, so the greeting, name, weather and status share one row. */}
-                <div className="absolute bottom-0 left-0 right-0 px-5 pb-5 pt-10 md:px-8 md:pb-6 md:pt-12 text-white bg-gradient-to-b from-[#1a1a1a]/0 via-[#1a1a1a]/85 via-20% to-[#1a1a1a]/90 flex flex-row items-end justify-between gap-4">
+                <div className="absolute bottom-0 left-0 right-0 px-4 pb-3 pt-8 md:px-8 md:pb-4 md:pt-12 text-white bg-gradient-to-b from-[#1a1a1a]/0 via-[#1a1a1a]/85 via-20% to-[#1a1a1a]/90 flex flex-row items-end justify-between gap-4">
                     <div>
                         <p className="text-amber font-semibold text-sm mb-1">
                             {(() => {
@@ -69,7 +69,7 @@ export default function DashboardHero({ currentHouse, currentUser, weather, isOc
                                 return 'Góða kvöldið';
                             })()}
                         </p>
-                        <h1 className="text-3xl md:text-4xl font-serif font-bold mb-2 text-white/95">
+                        <h1 className="text-2xl md:text-4xl font-serif font-medium mb-1 text-white/95 break-words">
                             {currentUser?.name?.split(' ')[0] || 'Gestur'}
                         </h1>
                         <div className="flex items-center gap-4 text-stone-300 text-sm font-medium">
