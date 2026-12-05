@@ -82,3 +82,5 @@
 .cabin-checkout__supply button { min-height: 44px; padding: .3rem .55rem; border-radius: .4rem; color: var(--cabin-ink); font-size: .76rem; font-weight: 700; }
 .cabin-checkout__supply button[aria-pressed="true"] { background: var(--cabin-green); color: white; }
 .cabin-checkout__supply button:last-child[aria-pressed="true"] { background: #75402a; }
+/* The wrapping label supplies the 44px target; the visible checkbox stays small. */
+.cabin-checkout__section input[type="checkbox"] { min-width: 0; min-height: 0; }

@@ -111,7 +111,7 @@ describe('CheckoutModal', () => {
             />
         );
 
-        expect(screen.queryByText('Birgðastaða')).not.toBeInTheDocument();
+        expect(screen.queryByRole('group', { name: 'Er eitthvað á þrotum?' })).not.toBeInTheDocument();
     });
 
     it('defaults supply items to "Til" and reports only items marked "Á þrotum" as suppliesOut', () => {
@@ -129,7 +129,7 @@ describe('CheckoutModal', () => {
             />
         );
 
-        expect(screen.getByText('Birgðastaða')).toBeInTheDocument();
+        expect(screen.getByRole('group', { name: 'Er eitthvað á þrotum?' })).toBeInTheDocument();
 
         // Mark "Klósettpappír" and "Eldiviður" as out; leave "Kaffi" as "Til".
         const outButtons = screen.getAllByRole('button', { name: 'Á þrotum' });
