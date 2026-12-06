@@ -3,6 +3,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import * as crypto from 'crypto';
 import { initializeFirebaseAdmin, getDb } from './utils/firebaseAdmin.js';
 import admin from 'firebase-admin';
+import { checkRateLimit, getInviteDailyRateLimit, getInviteRateLimit, reserveDailyUserEmails, tryGetRateLimit } from './utils/ratelimit.js';
 
 // Initialize Firebase Admin
 initializeFirebaseAdmin();
@@ -89,14 +90,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             return res.status(errorResponse.status).json(errorResponse.body);
         }
 
-        const { email, houseId, houseName, senderName, senderUid } = req.body;
-        console.log('🔍 Request body:', { email, houseId, houseName, senderName, senderUid });
+        // houseName/senderName in the body are ignored: the email uses the house
+        // and profile names stored in Firestore (still chosen by users, at most
+        // 100 characters each, HTML-escaped), limited by the rate limits below.
+        const { email, houseId, senderUid } = req.body || {};
+        console.log('🔍 Request body:', { houseId, senderUid });
 
         // Constant base URL for links (never derived from request headers)
         const baseUrl = 'https://www.bustadurinn.is';
 
         if (!email || !houseId || !senderUid) {
             return res.status(400).json({ error: 'Missing required fields' });
+        }
+        if (typeof email !== 'string' || email.length > 320 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+            typeof houseId !== 'string' || houseId.length > 128 || houseId.includes('/')) {
+            return res.status(400).json({ error: 'Invalid input' });
         }
 
         // 🔒 SECURITY: Verify the authenticated user is the one sending the invite
@@ -121,20 +129,46 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             return res.status(403).json({ error: 'Forbidden: Only house owners/managers can invite members' });
         }
 
+        // 🔒 Rate limit per sender (fail open when Redis is unavailable, like other signed-in routes)
+        for (const getter of [getInviteRateLimit, getInviteDailyRateLimit]) {
+            const limiter = tryGetRateLimit(getter);
+            if (!limiter) continue;
+            const rl = await checkRateLimit(limiter, senderUid, { failOpen: true });
+            if (!rl.allowed) {
+                return res.status(rl.error.status).json(rl.error.body);
+            }
+        }
+
+        const houseName: string = typeof houseData?.name === 'string' && houseData.name.trim()
+            ? houseData.name.trim().slice(0, 100) : 'sumarbústað';
+        const senderSnap = await db.collection('users').doc(senderUid).get();
+        const senderDocName = senderSnap.data()?.name;
+        const senderName: string = (typeof senderDocName === 'string' && senderDocName.trim()
+            ? senderDocName.trim()
+            : (typeof authenticatedUser.name === 'string' && authenticatedUser.name.trim() ? authenticatedUser.name.trim() : 'Eigandi')
+        ).slice(0, 100);
+
         const targetEmail = email.trim().toLowerCase();
 
-        // 1. Check if user exists
-        const userSnapshot = await db.collection('users').where('email', '==', targetEmail).limit(1).get();
-        const userExists = !userSnapshot.empty;
-
-        if (userExists) {
-            const userDoc = userSnapshot.docs[0];
-            const userId = userDoc.id;
-            const userData = userDoc.data();
-
-            if (userData.house_ids?.includes(houseId)) {
+        // 1. Find an existing account by its Firebase Auth email, never by the
+        // profile doc (users/{uid}.email). Only a VERIFIED address is added
+        // directly; otherwise an invitation link goes to the mailbox, so only
+        // whoever reads that mailbox can join.
+        let existingUid: string | null = null;
+        try {
+            const authUser = await admin.auth().getUserByEmail(targetEmail);
+            if (owners.includes(authUser.uid)) {
                 return res.status(400).json({ error: 'User is already a member of this house.' });
             }
+            if (authUser.emailVerified) existingUid = authUser.uid;
+        } catch (lookupError: any) {
+            if (lookupError?.code !== 'auth/user-not-found') throw lookupError;
+        }
+        const existingUserDoc = existingUid ? await db.collection('users').doc(existingUid).get() : null;
+
+        if (existingUid && existingUserDoc?.exists) {
+            const userId = existingUid;
+            const userData = existingUserDoc.data() || {};
 
             await db.runTransaction(async (t: any) => {
                 const houseRef = db!.collection('houses').doc(houseId);
@@ -149,9 +183,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             });
 
             // Send "Added" Email - Sanitize all user-controlled data
-            const sanitizedHouseName = escapeHtml(houseName || 'sumarbústað');
-            const sanitizedUserName = escapeHtml(userData.name || 'vinur');
-            const sanitizedSenderName = escapeHtml(senderName || 'Eigandi');
+            const sanitizedHouseName = escapeHtml(houseName);
+            const sanitizedUserName = escapeHtml(typeof userData.name === 'string' && userData.name ? userData.name : 'vinur');
+            const sanitizedSenderName = escapeHtml(senderName);
 
             const subject = `Þér hefur verið bætt við ${sanitizedHouseName}`;
             const html = `
@@ -167,6 +201,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                     </div>
                 </div>
             `;
+
+            // The member is added either way; past the daily cap only the email is skipped.
+            if (!(await reserveDailyUserEmails(1))) {
+                return res.status(200).json({ success: true, message: 'Existing user added (daily email limit reached, not notified).' });
+            }
 
             await resendClient.emails.send({
                 from: 'Bústaðurinn <hallo@bustadurinn.is>',
@@ -190,6 +229,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
             if (!existingInvite.empty) {
                 return res.status(400).json({ error: 'Invite already pending for this user.' });
+            }
+
+            // Global daily cap: no invitation is created if its email cannot be sent.
+            if (!(await reserveDailyUserEmails(1))) {
+                return res.status(429).json({ error: 'Too many requests', message: 'Daily email limit reached. Please try again tomorrow.' });
             }
 
             // Create Invitation Token

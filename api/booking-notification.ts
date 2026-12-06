@@ -2,7 +2,7 @@ import { Resend } from 'resend';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { initializeFirebaseAdmin, getDb, admin } from './utils/firebaseAdmin.js';
 import { requireAuth, getAuthErrorResponse } from './utils/apiAuth.js';
-import { checkRateLimit, getBookingNotificationRateLimit, tryGetRateLimit } from './utils/ratelimit.js';
+import { checkRateLimit, getBookingNotificationRateLimit, reserveDailyUserEmails, tryGetRateLimit } from './utils/ratelimit.js';
 
 const SITE_ORIGIN = 'https://www.bustadurinn.is';
 
@@ -239,6 +239,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 // 2. Email notification
                 const emailEnabled = settings?.emails?.new_bookings ?? true;
                 if (emailEnabled && typeof userData.email === 'string' && userData.email && resend) {
+                    // Global daily cap: skip the email (in-app and push still go out).
+                    if (!(await reserveDailyUserEmails(1))) {
+                        failCount++;
+                        continue;
+                    }
                     try {
                         const result = await resend.emails.send({
                             from: 'Bústaðurinn <hallo@bustadurinn.is>',

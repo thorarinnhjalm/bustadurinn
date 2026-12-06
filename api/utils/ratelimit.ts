@@ -331,3 +331,65 @@ export function getAnnualRecapRateLimit(): Ratelimit {
         prefix: 'ratelimit:annual-recap',
     }));
 }
+
+/**
+ * Rate limiters for house invitations (api/invite-member.ts)
+ * Limit: 20 per hour and 50 per day per user, so one account cannot use up
+ * the site-wide daily email cap on its own.
+ */
+let _inviteDailyRateLimit: Ratelimit | null = null;
+export function getInviteDailyRateLimit(): Ratelimit {
+    return (_inviteDailyRateLimit ??= new Ratelimit({
+        redis: getRedis(),
+        limiter: Ratelimit.slidingWindow(50, '1 d'),
+        analytics: true,
+        prefix: 'ratelimit:invite-member-daily',
+    }));
+}
+
+let _inviteRateLimit: Ratelimit | null = null;
+export function getInviteRateLimit(): Ratelimit {
+    return (_inviteRateLimit ??= new Ratelimit({
+        redis: getRedis(),
+        limiter: Ratelimit.slidingWindow(20, '1 h'),
+        analytics: true,
+        prefix: 'ratelimit:invite-member',
+    }));
+}
+
+/**
+ * Global daily cap on emails that ordinary users can cause to be sent
+ * to other people (invite-member, send-email for non-admins,
+ * booking-notification). Admin and cron mail is not counted, nor the contact
+ * form (it only mails the site owner and has its own per-IP limit). One shared counter for the whole site,
+ * so many accounts together cannot exceed it either.
+ */
+export const DAILY_USER_EMAIL_CAP = 500;
+let _dailyUserEmailCap: Ratelimit | null = null;
+function getDailyUserEmailCap(): Ratelimit {
+    return (_dailyUserEmailCap ??= new Ratelimit({
+        redis: getRedis(),
+        limiter: Ratelimit.fixedWindow(DAILY_USER_EMAIL_CAP, '1 d'),
+        prefix: 'cap:user-emails',
+    }));
+}
+
+/**
+ * Reserve `count` emails from today's global cap. Returns false (and logs an
+ * error) when the cap is reached. If the limiter backend is unavailable the
+ * email is allowed and a warning logged, like the other authenticated limits.
+ */
+export async function reserveDailyUserEmails(count = 1): Promise<boolean> {
+    const limiter = tryGetRateLimit(getDailyUserEmailCap);
+    if (!limiter) return true;
+    try {
+        const { success } = await limiter.limit('global', { rate: count });
+        if (!success) {
+            console.error(`Daily user email cap reached (${DAILY_USER_EMAIL_CAP}/day); email not sent`);
+        }
+        return success;
+    } catch (error) {
+        console.warn('Daily email cap check failed, allowing email (fail-open):', error);
+        return true;
+    }
+}

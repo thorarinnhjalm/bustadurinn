@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { admin, getDb, initializeFirebaseAdmin } from './utils/firebaseAdmin.js';
 
 /**
  * 🔒 SECURITY: Escape HTML entities to prevent XSS injection.
@@ -15,30 +16,23 @@ function escapeHtml(str: string): string {
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-// Firestore REST API helper (no SDK needed in serverless)
-async function saveToFirestore(data: any) {
-    const projectId = process.env.VITE_FIREBASE_PROJECT_ID || 'bustadurinn-599f2';
-    const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/contact_submissions`;
-
-    const doc = {
-        fields: {
-            name: { stringValue: data.name },
-            email: { stringValue: data.email },
-            message: { stringValue: data.message },
-            created_at: { timestampValue: new Date().toISOString() },
-            status: { stringValue: 'new' }
-        }
-    };
-
+// Saved with the Admin SDK: firestore.rules allow no client writes to
+// contact_submissions, so the rate limit above cannot be bypassed.
+async function saveToFirestore(data: { name: string; email: string; message: string }) {
     try {
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(doc)
+        initializeFirebaseAdmin();
+        const db = getDb();
+        if (!db) throw new Error('Firebase Admin not configured');
+        await db.collection('contact_submissions').add({
+            name: data.name,
+            email: data.email,
+            message: data.message,
+            created_at: admin.firestore.FieldValue.serverTimestamp(),
+            status: 'new',
         });
-        return response.ok;
+        return true;
     } catch (error) {
-        console.error('Failed to save to Firestore:', error);
+        console.error('Failed to save contact submission:', error);
         return false;
     }
 }
@@ -76,8 +70,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             return res.status(400).json({ error: 'Invalid input' });
         }
 
-        // Save to Firestore (don't block on this)
-        saveToFirestore({ name, email, message }).catch(console.error);
+        // Save to Firestore (awaited so the write is not cut off when the function ends)
+        await saveToFirestore({ name, email, message });
 
         // 🔒 SECURITY: Sanitize message to prevent XSS in admin emails
         const sanitizedName = escapeHtml(name);

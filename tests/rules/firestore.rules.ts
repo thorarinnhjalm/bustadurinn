@@ -163,6 +163,24 @@ describe('users', () => {
     await assertFails(deleteDoc(doc(p.bob, 'users/alice')));
     await assertSucceeds(deleteDoc(doc(p.root, 'users/alice')));
   });
+  it('profile email must be the signed-in account email (or empty)', async () => {
+    const erla = env.authenticatedContext('erla', { email: 'Erla@x.is', email_verified: true }).firestore();
+    const noEmail = env.authenticatedContext('fbuser', {}).firestore();
+    // SignupPage/AuthHandler/LoginPage shapes: own email (case-insensitive), or ''.
+    await assertSucceeds(setDoc(doc(erla, 'users/erla'), { name: 'E', email: 'erla@x.is', house_ids: [] }));
+    await assertSucceeds(setDoc(doc(noEmail, 'users/fbuser'), { name: 'F', email: '', house_ids: [] }));
+    // LoginPage/SignupPage Facebook branches write user.email, which is null without an email.
+    await assertSucceeds(setDoc(doc(noEmail, 'users/fbuser'), { name: 'F', email: null, house_ids: [] }));
+    // Someone else's address is refused on create and on update.
+    await assertFails(setDoc(doc(p.carol, 'users/carol'), { name: 'C', email: 'victim@x.is' }));
+    await assertFails(setDoc(doc(noEmail, 'users/fbuser'), { name: 'F', email: 'victim@x.is' }));
+    await assertFails(updateDoc(doc(erla, 'users/erla'), { email: 'victim@x.is' }));
+    await assertFails(updateDoc(doc(p.alice, 'users/alice'), { email: 'victim@x.is' }));
+    await assertFails(updateDoc(doc(erla, 'users/erla'), { email: 123 }));
+    // Existing profiles whose email is unchanged keep working (ProfileTab, PushOptInPrompt).
+    await assertSucceeds(updateDoc(doc(p.alice, 'users/alice'), { language: 'en', push_prompt_dismissed: true }));
+    await assertSucceeds(setDoc(doc(p.alice, 'users/alice'), { name: 'A3' }, { merge: true }));
+  });
 });
 
 describe('user_roles', () => {
@@ -467,6 +485,12 @@ describe('notifications', () => {
     await assertFails(updateDoc(doc(p.bob, 'notifications/n_alice'), { read: true }));
     await assertFails(deleteDoc(doc(p.bob, 'notifications/n_alice')));
     await assertSucceeds(deleteDoc(doc(p.alice, 'notifications/n_alice')));
+  });
+  it('recipient may only change read/read_at, not move or rewrite the notification', async () => {
+    await assertSucceeds(updateDoc(doc(p.alice, 'notifications/n_alice'), { read: true, read_at: serverTimestamp() }));
+    await assertFails(updateDoc(doc(p.alice, 'notifications/n_alice'), { user_id: 'bob' }));
+    await assertFails(updateDoc(doc(p.alice, 'notifications/n_alice'), { read: true, message: 'x' }));
+    await assertFails(updateDoc(doc(p.alice, 'notifications/n_alice'), { house_id: 'H2' }));
   });
   it('nobody creates from the client, not even for themselves', async () => {
     await assertFails(addDoc(collection(p.alice, 'notifications'), { user_id: 'alice', house_id: 'H1' }));
@@ -784,6 +808,16 @@ describe('service_providers', () => {
   it('contacts: readable when signed in, not anon; update/delete root only', async () => {
     await assertSucceeds(getDoc(doc(p.carol, 'service_provider_contacts/P_active')));
     await assertFails(getDoc(doc(p.anon, 'service_provider_contacts/P_active')));
+    // Pending applicants' details: owner and root only.
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'service_provider_contacts/P_pending'), { contact_email: 'c@b.is', contact_phone: '2', address: 'y', owner_uid: 'carol' });
+    });
+    await assertFails(getDoc(doc(p.bob, 'service_provider_contacts/P_pending')));
+    await assertFails(getDoc(doc(p.anon, 'service_provider_contacts/P_pending')));
+    await assertSucceeds(getDoc(doc(p.carol, 'service_provider_contacts/P_pending')));
+    await assertSucceeds(getDoc(doc(p.root, 'service_provider_contacts/P_pending')));
+    await assertFails(getDocs(collection(p.bob, 'service_provider_contacts')));
+    await assertSucceeds(getDocs(collection(p.root, 'service_provider_contacts')));
     await assertFails(updateDoc(doc(p.dave, 'service_provider_contacts/P_active'), { address: 'y' }));
     await assertFails(deleteDoc(doc(p.dave, 'service_provider_contacts/P_active')));
     await assertSucceeds(updateDoc(doc(p.root, 'service_provider_contacts/P_active'), { address: 'y' }));
@@ -852,13 +886,24 @@ describe('platform collections', () => {
     await assertFails(getDoc(doc(p.carol, 'internal_logs/l1')));
     await assertSucceeds(getDoc(doc(p.root, 'internal_logs/l1')));
   });
-  it('contact_submissions: anyone creates; read root only', async () => {
-    await assertSucceeds(addDoc(collection(p.anon, 'contact_submissions'), { m: 1 }));
+  it('contact_submissions: no client creates (api/contact.ts uses the Admin SDK); read root only', async () => {
+    await assertFails(addDoc(collection(p.anon, 'contact_submissions'), { name: 'a', email: 'a@b.is', message: 'm' }));
+    await assertFails(addDoc(collection(p.carol, 'contact_submissions'), { m: 1 }));
     await assertFails(getDoc(doc(p.carol, 'contact_submissions/c1')));
     await assertSucceeds(getDoc(doc(p.root, 'contact_submissions/c1')));
   });
-  it('newsletter_subscribers: anyone creates; read root only', async () => {
-    await assertSucceeds(addDoc(collection(p.anon, 'newsletter_subscribers'), { email: 'a@b.is' }));
+  it('newsletter_subscribers: anyone creates with the NewsletterSignup fields only; read root only', async () => {
+    const sub = (extra: Record<string, unknown> = {}) => ({
+      email: 'a@b.is', created_at: serverTimestamp(), source: '/', status: 'active', ...extra,
+    });
+    await assertSucceeds(addDoc(collection(p.anon, 'newsletter_subscribers'), sub()));
+    await assertFails(addDoc(collection(p.anon, 'newsletter_subscribers'), { email: 'a@b.is' }));
+    await assertFails(addDoc(collection(p.anon, 'newsletter_subscribers'), sub({ extra: 'x' })));
+    await assertFails(addDoc(collection(p.anon, 'newsletter_subscribers'), sub({ email: 'not-an-email' })));
+    await assertFails(addDoc(collection(p.anon, 'newsletter_subscribers'), sub({ email: 'a'.repeat(250) + '@b.is' })));
+    await assertFails(addDoc(collection(p.anon, 'newsletter_subscribers'), sub({ source: 'x'.repeat(201) })));
+    await assertFails(addDoc(collection(p.anon, 'newsletter_subscribers'), sub({ status: 'vip' })));
+    await assertFails(addDoc(collection(p.anon, 'newsletter_subscribers'), sub({ created_at: Timestamp.fromMillis(0) })));
     await assertFails(getDocs(collection(p.carol, 'newsletter_subscribers')));
     await assertSucceeds(getDocs(collection(p.root, 'newsletter_subscribers')));
   });

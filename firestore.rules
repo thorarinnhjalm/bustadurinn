@@ -93,9 +93,24 @@ service cloud.firestore {
     // Users & Roles
     // ============================================
 
+    // The profile email must be the signed-in account's own email (or empty/null,
+    // e.g. Facebook sign-ins without one: LoginPage/SignupPage write user.email). The API finds users by this field
+    // and sends mail to it, so nobody may put someone else's address here.
+    function profileEmailIsOwn(data) {
+      return !('email' in data) || data.email == null || data.email == '' ||
+             (request.auth.token.get('email', null) is string &&
+              data.email is string &&
+              data.email.lower() == request.auth.token.email.lower());
+    }
+
     match /users/{userId} {
       allow read: if isAuthenticated() && (userId == getUserId() || isSuperAdmin());
-      allow create, update: if isAuthenticated() && userId == getUserId();
+      allow create: if isAuthenticated() && userId == getUserId() &&
+                       profileEmailIsOwn(request.resource.data);
+      // An unchanged email is always allowed, so existing profiles keep working.
+      allow update: if isAuthenticated() && userId == getUserId() &&
+                       (request.resource.data.get('email', null) == resource.data.get('email', null) ||
+                        profileEmailIsOwn(request.resource.data));
       allow delete: if isSuperAdmin();
     }
 
@@ -269,7 +284,11 @@ service cloud.firestore {
     }
 
     match /notifications/{notifId} {
-      allow read, update: if isAuthenticated() && resource.data.user_id == getUserId();
+      allow read: if isAuthenticated() && resource.data.user_id == getUserId();
+      // Recipients may only mark a notification read; they cannot move it to
+      // another user or rewrite its text.
+      allow update: if isAuthenticated() && resource.data.user_id == getUserId() &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'read_at']);
       // Notifications are written by the API with the Admin SDK
       // (booking-notification, house-notification, guestbook-entry, cron).
       // Clients never create them, so nobody can push text into another
@@ -327,13 +346,22 @@ service cloud.firestore {
       allow read, update, delete: if isSuperAdmin();
     }
 
+    // Written only by api/contact.ts (Admin SDK, rate-limited).
     match /contact_submissions/{id} {
-      allow create: if true;
+      allow create: if false;
       allow read, update, delete: if isSuperAdmin();
     }
 
+    // NewsletterSignup.tsx writes exactly these fields.
     match /newsletter_subscribers/{id} {
-      allow create: if true;
+      allow create: if request.resource.data.keys().hasOnly(['email', 'created_at', 'source', 'status']) &&
+                       request.resource.data.email is string &&
+                       request.resource.data.email.size() <= 254 &&
+                       request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$') &&
+                       request.resource.data.created_at == request.time &&
+                       request.resource.data.status == 'active' &&
+                       (!('source' in request.resource.data) ||
+                        (request.resource.data.source is string && request.resource.data.source.size() <= 200));
       allow read, update, delete: if isSuperAdmin();
     }
 
@@ -365,13 +393,16 @@ service cloud.firestore {
     }
 
     // Provider contact details (email, phone, address) live apart from the
-    // world-readable service_providers docs; only signed-in users see them
-    // (matches the UI). The doc id equals the provider id. Applicants create the
+    // world-readable service_providers docs; signed-in users see them only for
+    // approved ('active') providers, so applicants' details stay private until
+    // approval. The owner and super admins always can. The doc id equals the provider id. Applicants create the
     // contact doc in the same batch as their (new, pending) provider doc:
     // the provider must not exist yet but must exist after the batch, with the
     // same owner_uid, so nobody can attach contact data to an existing provider.
     match /service_provider_contacts/{providerId} {
-      allow read: if isAuthenticated() || isSuperAdmin();
+      allow read: if isSuperAdmin() || (isAuthenticated() && (
+                       resource.data.owner_uid == getUserId() ||
+                       get(/databases/$(database)/documents/service_providers/$(providerId)).data.status == 'active'));
       allow create: if isSuperAdmin() || (
         request.resource.data.keys().hasOnly([
           'contact_email', 'contact_phone', 'address', 'owner_uid'

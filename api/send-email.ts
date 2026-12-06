@@ -2,7 +2,7 @@ import { Resend } from 'resend';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { initializeFirebaseAdmin, getDb } from './utils/firebaseAdmin.js';
 import { requireAuth, getAuthErrorResponse, isAdminIdentity } from './utils/apiAuth.js';
-import { checkRateLimit, getEmailRateLimit, getUnverifiedEmailRateLimit, tryGetRateLimit } from './utils/ratelimit.js';
+import { checkRateLimit, getEmailRateLimit, getUnverifiedEmailRateLimit, reserveDailyUserEmails, tryGetRateLimit } from './utils/ratelimit.js';
 
 const SITE_ORIGIN = 'https://www.bustadurinn.is';
 const TEMPLATE_ID_PATTERN = /^[a-z0-9_-]{1,64}$/i;
@@ -369,6 +369,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         // Send email via Resend
         if (!process.env.RESEND_API_KEY) {
             throw new Error('RESEND_API_KEY is not configured on the server');
+        }
+
+        // Global daily cap on user-triggered mail (admins exempt).
+        if (!isAdmin && !(await reserveDailyUserEmails(1))) {
+            return res.status(429).json({ error: 'Too many requests', message: 'Daily email limit reached. Please try again tomorrow.' });
         }
 
         const response = await resend.emails.send({
