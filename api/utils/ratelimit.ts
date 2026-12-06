@@ -331,3 +331,53 @@ export function getAnnualRecapRateLimit(): Ratelimit {
         prefix: 'ratelimit:annual-recap',
     }));
 }
+
+/**
+ * Rate limiter for house invitations (api/invite-member.ts)
+ * Limit: 20 requests per hour per user
+ */
+let _inviteRateLimit: Ratelimit | null = null;
+export function getInviteRateLimit(): Ratelimit {
+    return (_inviteRateLimit ??= new Ratelimit({
+        redis: getRedis(),
+        limiter: Ratelimit.slidingWindow(20, '1 h'),
+        analytics: true,
+        prefix: 'ratelimit:invite-member',
+    }));
+}
+
+/**
+ * Global daily cap on emails that ordinary users can cause to be sent
+ * (invite-member, send-email for non-admins, booking-notification, contact).
+ * Admin and cron mail is not counted. One shared counter for the whole site,
+ * so many accounts together cannot exceed it either.
+ */
+export const DAILY_USER_EMAIL_CAP = 500;
+let _dailyUserEmailCap: Ratelimit | null = null;
+function getDailyUserEmailCap(): Ratelimit {
+    return (_dailyUserEmailCap ??= new Ratelimit({
+        redis: getRedis(),
+        limiter: Ratelimit.fixedWindow(DAILY_USER_EMAIL_CAP, '1 d'),
+        prefix: 'cap:user-emails',
+    }));
+}
+
+/**
+ * Reserve `count` emails from today's global cap. Returns false (and logs an
+ * error) when the cap is reached. If the limiter backend is unavailable the
+ * email is allowed and a warning logged, like the other authenticated limits.
+ */
+export async function reserveDailyUserEmails(count = 1): Promise<boolean> {
+    const limiter = tryGetRateLimit(getDailyUserEmailCap);
+    if (!limiter) return true;
+    try {
+        const { success } = await limiter.limit('global', { rate: count });
+        if (!success) {
+            console.error(`Daily user email cap reached (${DAILY_USER_EMAIL_CAP}/day); email not sent`);
+        }
+        return success;
+    } catch (error) {
+        console.warn('Daily email cap check failed, allowing email (fail-open):', error);
+        return true;
+    }
+}

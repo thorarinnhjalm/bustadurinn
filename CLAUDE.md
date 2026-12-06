@@ -106,10 +106,14 @@ Sentry is configured for error tracking and performance monitoring (`@sentry/rea
 
 Routes are grouped by what the code requires today (check the file's own auth call before relying on this list):
 
-- **No auth:** `contact.ts` (rate-limited via Upstash), `road-conditions.ts`, `weather.ts`, `invite-info.ts`, `guestbook-entry.ts` (the guest-link token is the credential), `account/data-deletion-callback.ts` (verifies Facebook's `signed_request` signature), `csp-report.ts` (CSP violation sink, rate-limited via Upstash, always 204), `search-console.ts` (currently has NO auth check although it should be admin-only)
-- **Any signed-in user** (Firebase ID token): `send-email.ts` (own address only unless super admin), `invite-member.ts`, `join-house.ts`, `booking-notification.ts`, `push-notification.ts`, `house-members.ts`, `house-notification.ts`, `leave-house.ts`, `remove-member.ts` and `transfer-manager.ts` (house-manager checks inside), `delete-account.ts` (needs a sign-in less than 10 minutes old)
-- **Admin only:** `payday-create-invoice.ts`, `admin-delete-house.ts`, `admin-send-reply.ts`, `admin-audit-users.ts`, `admin-delete-user.ts`, `admin-repair-user.ts`, `analytics.ts` (GA4)
+- **No auth:** `contact.ts` (rate-limited via Upstash), `road-conditions.ts`, `weather.ts`, `invite-info.ts`, `guestbook-entry.ts` (the guest-link token is the credential), `account/data-deletion-callback.ts` (verifies Facebook's `signed_request` signature), `csp-report.ts` (CSP violation sink, rate-limited via Upstash, always 204)
+- **Any signed-in user** (Firebase ID token): `send-email.ts` (own address only unless super admin), `invite-member.ts` (20/h per user; finds existing accounts by their Firebase Auth email and adds only verified ones directly, everyone else gets an invitation link; house and sender names come from Firestore, not the request), `join-house.ts`, `booking-notification.ts`, `push-notification.ts`, `house-members.ts`, `house-notification.ts`, `leave-house.ts`, `remove-member.ts` and `transfer-manager.ts` (house-manager checks inside), `delete-account.ts` (needs a sign-in less than 10 minutes old)
+- **Admin only:** `search-console.ts`, `payday-create-invoice.ts`, `admin-delete-house.ts`, `admin-send-reply.ts`, `admin-audit-users.ts`, `admin-delete-user.ts`, `admin-repair-user.ts`, `analytics.ts` (GA4)
 - **Cron (Bearer `CRON_SECRET`):** `cron/recover-orphans.ts`, `cron/weather-alerts.ts`. Cron routes fail closed: they return 500 and do nothing when `CRON_SECRET` is unset.
+
+**Daily email cap:** `reserveDailyUserEmails()` in `api/utils/ratelimit.ts` is one site-wide Upstash counter (`DAILY_USER_EMAIL_CAP`, 500/day) for mail ordinary users can trigger: `invite-member`, `send-email` (non-admins), `booking-notification` and `contact`. Admin and cron mail is not counted. Past the cap the email is skipped and an error logged.
+
+**Never trust `users/{uid}.email` for identity:** `firestore.rules` only lets a user store their own sign-in email there, but older profiles may hold anything. Look accounts up with `admin.auth().getUserByEmail()`.
 
 `api/utils/ratelimit.ts` `checkRateLimit` fails closed by default (503 if the Upstash backend errors). Authenticated routes pass `{ failOpen: true }` so a Redis outage does not take the feature down.
 
@@ -220,7 +224,7 @@ Client-side vars (prefixed `VITE_`) are documented in `.env.example`. Server-sid
 
 **B2B:** `organizations/{orgId}/` with subcollections: `members`, `access_requests`, `booking_requests`, `admin_actions`
 
-**Platform:** `contact_submissions`, `email_templates`, `coupons`, `feedback`, `funnel_events`
+**Platform:** `contact_submissions` (written only by `api/contact.ts` with the Admin SDK; no client writes), `email_templates`, `coupons`, `feedback`, `funnel_events`
 
 Security rules in `firestore.rules`, storage rules in `storage.rules`. `admin_actions` is immutable — updates and deletes are blocked at the rules level. Composite indexes defined in `firestore.indexes.json`. **`firestore.rules` and `storage.rules` are NOT deployed by Vercel** — publish them manually (Firebase console, or `firebase deploy --only firestore:rules,storage`), together with the code that depends on them.
 

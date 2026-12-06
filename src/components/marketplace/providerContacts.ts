@@ -10,7 +10,7 @@ export interface ProviderContact {
 
 /**
  * Contact details live in service_provider_contacts/{providerId} (signed-in
- * readers only). Providers not yet migrated still carry the three fields on
+ * readers, approved providers only; the owner always). Providers not yet migrated still carry the three fields on
  * the provider doc, so fall back to those when no contact doc exists.
  */
 export async function fetchProviderContact(
