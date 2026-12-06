@@ -79,6 +79,7 @@ vi.mock('resend', () => ({
 vi.mock('./utils/ratelimit.js', () => ({
     tryGetRateLimit: () => ({}),
     getInviteRateLimit: () => ({}),
+    getInviteDailyRateLimit: () => ({}),
     checkRateLimit: async () => h.limits.perUserAllowed
         ? { allowed: true }
         : { allowed: false, error: { status: 429, body: { error: 'Too many requests' } } },
@@ -138,6 +139,16 @@ describe('invite-member', () => {
         expect(h.store['houses/H1'].owner_ids).toEqual(['manager', 'jon']);
         expect(h.store['users/jon'].house_ids).toEqual(['H1']);
         expect(h.sent[0].to).toBe('jon@x.is');
+    });
+
+    it('an existing member (verified or not) gets "already a member", no new invitation or email', async () => {
+        h.authUsers['unv@x.is'] = { uid: 'unv', emailVerified: false };
+        h.store['houses/H1'].owner_ids = ['manager', 'unv'];
+        const res = await invite('unv@x.is');
+        expect(res.statusCode).toBe(400);
+        expect(res.body.error).toMatch(/already a member/);
+        expect(h.sent).toHaveLength(0);
+        expect(Object.keys(h.store).some((p) => p.startsWith('invitations/'))).toBe(false);
     });
 
     it('takes house and sender names from Firestore, ignoring houseName/senderName in the body', async () => {

@@ -333,9 +333,20 @@ export function getAnnualRecapRateLimit(): Ratelimit {
 }
 
 /**
- * Rate limiter for house invitations (api/invite-member.ts)
- * Limit: 20 requests per hour per user
+ * Rate limiters for house invitations (api/invite-member.ts)
+ * Limit: 20 per hour and 50 per day per user, so one account cannot use up
+ * the site-wide daily email cap on its own.
  */
+let _inviteDailyRateLimit: Ratelimit | null = null;
+export function getInviteDailyRateLimit(): Ratelimit {
+    return (_inviteDailyRateLimit ??= new Ratelimit({
+        redis: getRedis(),
+        limiter: Ratelimit.slidingWindow(50, '1 d'),
+        analytics: true,
+        prefix: 'ratelimit:invite-member-daily',
+    }));
+}
+
 let _inviteRateLimit: Ratelimit | null = null;
 export function getInviteRateLimit(): Ratelimit {
     return (_inviteRateLimit ??= new Ratelimit({
@@ -348,8 +359,9 @@ export function getInviteRateLimit(): Ratelimit {
 
 /**
  * Global daily cap on emails that ordinary users can cause to be sent
- * (invite-member, send-email for non-admins, booking-notification, contact).
- * Admin and cron mail is not counted. One shared counter for the whole site,
+ * to other people (invite-member, send-email for non-admins,
+ * booking-notification). Admin and cron mail is not counted, nor the contact
+ * form (it only mails the site owner and has its own per-IP limit). One shared counter for the whole site,
  * so many accounts together cannot exceed it either.
  */
 export const DAILY_USER_EMAIL_CAP = 500;

@@ -93,11 +93,11 @@ service cloud.firestore {
     // Users & Roles
     // ============================================
 
-    // The profile email must be the signed-in account's own email (or empty,
-    // e.g. Facebook sign-ins without one). The API finds users by this field
+    // The profile email must be the signed-in account's own email (or empty/null,
+    // e.g. Facebook sign-ins without one: LoginPage/SignupPage write user.email). The API finds users by this field
     // and sends mail to it, so nobody may put someone else's address here.
     function profileEmailIsOwn(data) {
-      return !('email' in data) || data.email == '' ||
+      return !('email' in data) || data.email == null || data.email == '' ||
              (request.auth.token.get('email', null) is string &&
               data.email is string &&
               data.email.lower() == request.auth.token.email.lower());

@@ -169,6 +169,8 @@ describe('users', () => {
     // SignupPage/AuthHandler/LoginPage shapes: own email (case-insensitive), or ''.
     await assertSucceeds(setDoc(doc(erla, 'users/erla'), { name: 'E', email: 'erla@x.is', house_ids: [] }));
     await assertSucceeds(setDoc(doc(noEmail, 'users/fbuser'), { name: 'F', email: '', house_ids: [] }));
+    // LoginPage/SignupPage Facebook branches write user.email, which is null without an email.
+    await assertSucceeds(setDoc(doc(noEmail, 'users/fbuser'), { name: 'F', email: null, house_ids: [] }));
     // Someone else's address is refused on create and on update.
     await assertFails(setDoc(doc(p.carol, 'users/carol'), { name: 'C', email: 'victim@x.is' }));
     await assertFails(setDoc(doc(noEmail, 'users/fbuser'), { name: 'F', email: 'victim@x.is' }));

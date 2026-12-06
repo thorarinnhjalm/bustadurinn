@@ -3,7 +3,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import * as crypto from 'crypto';
 import { initializeFirebaseAdmin, getDb } from './utils/firebaseAdmin.js';
 import admin from 'firebase-admin';
-import { checkRateLimit, getInviteRateLimit, reserveDailyUserEmails, tryGetRateLimit } from './utils/ratelimit.js';
+import { checkRateLimit, getInviteDailyRateLimit, getInviteRateLimit, reserveDailyUserEmails, tryGetRateLimit } from './utils/ratelimit.js';
 
 // Initialize Firebase Admin
 initializeFirebaseAdmin();
@@ -90,8 +90,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             return res.status(errorResponse.status).json(errorResponse.body);
         }
 
-        // houseName/senderName in the body are ignored: the email text comes from
-        // the database, so nobody can put their own text in a mail from our domain.
+        // houseName/senderName in the body are ignored: the email uses the house
+        // and profile names stored in Firestore (still chosen by users, at most
+        // 100 characters each, HTML-escaped), limited by the rate limits below.
         const { email, houseId, senderUid } = req.body || {};
         console.log('🔍 Request body:', { houseId, senderUid });
 
@@ -129,8 +130,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         }
 
         // 🔒 Rate limit per sender (fail open when Redis is unavailable, like other signed-in routes)
-        const limiter = tryGetRateLimit(getInviteRateLimit);
-        if (limiter) {
+        for (const getter of [getInviteRateLimit, getInviteDailyRateLimit]) {
+            const limiter = tryGetRateLimit(getter);
+            if (!limiter) continue;
             const rl = await checkRateLimit(limiter, senderUid, { failOpen: true });
             if (!rl.allowed) {
                 return res.status(rl.error.status).json(rl.error.body);
@@ -155,15 +157,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         let existingUid: string | null = null;
         try {
             const authUser = await admin.auth().getUserByEmail(targetEmail);
+            if (owners.includes(authUser.uid)) {
+                return res.status(400).json({ error: 'User is already a member of this house.' });
+            }
             if (authUser.emailVerified) existingUid = authUser.uid;
         } catch (lookupError: any) {
             if (lookupError?.code !== 'auth/user-not-found') throw lookupError;
         }
         const existingUserDoc = existingUid ? await db.collection('users').doc(existingUid).get() : null;
-
-        if (existingUid && owners.includes(existingUid)) {
-            return res.status(400).json({ error: 'User is already a member of this house.' });
-        }
 
         if (existingUid && existingUserDoc?.exists) {
             const userId = existingUid;

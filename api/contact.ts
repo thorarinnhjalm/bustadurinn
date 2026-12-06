@@ -45,7 +45,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     try {
         // 🔒 RATE LIMITING: Prevent spam/abuse (5 requests per hour)
-        const { checkRateLimit, getContactRateLimit, getIdentifier, reserveDailyUserEmails } = await import('./utils/ratelimit.js');
+        const { checkRateLimit, getContactRateLimit, getIdentifier } = await import('./utils/ratelimit.js');
         const identifier = getIdentifier(req);
         const rateLimitResult = await checkRateLimit(getContactRateLimit(), identifier);
 
@@ -71,12 +71,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         }
 
         // Save to Firestore (awaited so the write is not cut off when the function ends)
-        const saved = await saveToFirestore({ name, email, message });
-
-        // Global daily cap on user-triggered mail: the message is still saved.
-        if (!(await reserveDailyUserEmails(1))) {
-            return res.status(saved ? 200 : 429).json(saved ? { success: true } : { error: 'Too many requests' });
-        }
+        await saveToFirestore({ name, email, message });
 
         // 🔒 SECURITY: Sanitize message to prevent XSS in admin emails
         const sanitizedName = escapeHtml(name);
