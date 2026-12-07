@@ -66,6 +66,32 @@ const fallback = vercel.rewrites.find((r) => r.source.includes('(?!api'));
 check('vercel.json fallback destination equals /app-shell.html', fallback?.destination === '/app-shell.html', String(fallback?.destination));
 check('fallback target exists in dist', existsSync(join(DIST, fallback?.destination?.slice(1) ?? '__none__')));
 
+// Link previews must be readable with no JS and must never include a house's data.
+const recapShellPath = join(DIST, 'recap-share.html');
+check('recap share shell exists', existsSync(recapShellPath));
+const recapShell = existsSync(recapShellPath) ? read(recapShellPath) : '';
+const recapImage = 'https://www.bustadurinn.is/og-arsuppgjor-v1.jpg';
+check('recap uses the same app entry script', !!shellEntry && entryScript(recapShell) === shellEntry);
+check('recap HTML has a dedicated, single OG title, image and description', [
+    ['title', 'Árið í bústaðnum'],
+    ['image', recapImage],
+    ['description', 'Svona nýttum við bústaðinn á árinu. Opnaðu ársuppgjörið án innskráningar.'],
+].every(([property, value]) => {
+    const tags = [...recapShell.matchAll(new RegExp(`<meta property="og:${property}" content="([^"]+)"`, 'g'))];
+    return tags.length === 1 && tags[0][1] === value;
+}));
+const imagePath = join(DIST, 'og-arsuppgjor-v1.jpg');
+check('recap OG image exists as a JPEG', existsSync(imagePath) && readFileSync(imagePath).subarray(0, 3).equals(Buffer.from([255, 216, 255])));
+check('noindex and no-referrer in recap HTML', recapShell.includes('name="robots" content="noindex, nofollow, noarchive"') && recapShell.includes('name="referrer" content="no-referrer"'));
+check('no Facebook tracking request in recap noscript', !recapShell.includes('www.facebook.com/tr?'));
+const matches = (source, path) => new RegExp(`^${source}$`).test(path);
+check('recap rewrites come before the shell fallback', ['/arid/deila', '/arid/deila/'].every((path) => vercel.rewrites.find(({ source }) => matches(source, path))?.destination === '/recap-share.html'));
+check('recap route and output get noindex and no-referrer headers', ['/arid/deila', '/arid/deila/', '/recap-share.html'].every((path) =>
+    vercel.headers.some(({ source, headers }) => matches(source, path) &&
+        headers.some(({ key, value }) => key === 'X-Robots-Tag' && value.startsWith('noindex')) &&
+        headers.some(({ key, value }) => key === 'Referrer-Policy' && value === 'no-referrer'))));
+
+
 // CSP report-only policy: every executable inline script must be hashed in it, and its
 // script-src must stay free of 'unsafe-inline' / 'unsafe-eval'. See docs/engineering/CSP.md.
 const globalHeaders = vercel.headers?.find((h) => h.source === '/(.*)')?.headers ?? [];
