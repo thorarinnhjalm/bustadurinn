@@ -962,7 +962,7 @@ describe('multi-write client flows', () => {
 
 describe('annual recap shares are server-only', () => {
   it('rejects direct reads and writes even from the manager and super admin', async () => {
-    const paths = ['houses/H1/annual_recap_private/2025', 'annual_recap_links/sample'];
+    const paths = ['houses/H1/annual_recap_private/2025', 'annual_recap_links/sample', 'annual_recap_open_limits/1234'];
     await env.withSecurityRulesDisabled(async (ctx) => {
       for (const path of paths) await setDoc(doc(ctx.firestore(), path), { saved: true });
     });

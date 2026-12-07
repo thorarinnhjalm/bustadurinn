@@ -4,9 +4,23 @@ import { test, expect, freshSeed, login, A, B, H1 } from './support/fixtures';
 import { C, HOUSE_NAME, LAST_YEAR, PASSWORD } from './support/seed';
 import { createAuthUser, setDoc } from './support/emulator';
 import handler from '../../api/annual-recap';
+import { recapOpenBucket, takeRecapOpenSlot } from '../../api/utils/annualRecapOpenLimit';
 
 const base = 'http://127.0.0.1:5197';
 const api = '/api/annual-recap';
+
+async function handle(body: unknown, authorization?: string, ip?: string) {
+  let code = 500, output: unknown;
+  const headers: Record<string, string> = { 'content-type': 'application/json' };
+  const req = { method: 'POST', body, headers: { authorization, 'x-vercel-forwarded-for': ip }, socket: {} } as VercelRequest;
+  const res = {
+    setHeader(name: string, value: string) { headers[name] = value; return this; },
+    status(value: number) { code = value; return this; },
+    json(value: unknown) { output = value; },
+  } as unknown as VercelResponse;
+  await handler(req, res);
+  return { status: code, headers, body: JSON.stringify(output) };
+}
 
 test('co-owner shares annual recap from dashboard; manager can revoke @mobile', async ({ page, browser }) => {
   // Use the actual Vercel handler and Admin SDK, but only with demo emulators.
@@ -23,19 +37,6 @@ test('co-owner shares annual recap from dashboard; manager can revoke @mobile', 
     item: 'Uppþvottalögur', checked: false, created_at: new Date(Date.UTC(LAST_YEAR, 0, 1)),
   });
   await createAuthUser(C.uid, C.email, PASSWORD, C.name);
-
-  async function handle(body: unknown, authorization?: string) {
-    let code = 500, output: unknown;
-    const headers: Record<string, string> = { 'content-type': 'application/json' };
-    const req = { method: 'POST', body, headers: { authorization }, socket: {} } as VercelRequest;
-    const res = {
-      setHeader(name: string, value: string) { headers[name] = value; return this; },
-      status(value: number) { code = value; return this; },
-      json(value: unknown) { output = value; },
-    } as unknown as VercelResponse;
-    await handler(req, res);
-    return { status: code, headers, body: JSON.stringify(output) };
-  }
 
   async function authHeader(email: string) {
     const response = await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=fake', {
@@ -121,4 +122,26 @@ test('co-owner shares annual recap from dashboard; manager can revoke @mobile', 
   } finally {
     await anonymous.close();
   }
+});
+
+test('anonymous link reads keep the hourly limit without Redis', async () => {
+  process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099';
+  process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
+  if (!admin.apps.length) admin.initializeApp({ projectId: 'demo-bustadurinn' });
+  await freshSeed();
+  const ip = '192.0.2.19';
+  const otherIp = '192.0.2.20';
+  const now = Date.now();
+  const bucket = recapOpenBucket({ headers: { 'x-vercel-forwarded-for': ip }, socket: {} as VercelRequest['socket'] });
+  const ref = admin.firestore().collection('annual_recap_open_limits').doc(bucket);
+  await ref.set({ requests: Array.from({ length: 59 }, () => now) });
+
+  // Two requests race for the final slot. No fake token resolves to a recap.
+  const open = { action: 'open', token: 'x'.repeat(43) };
+  const results = await Promise.all([handle(open, undefined, ip), handle(open, undefined, ip)]);
+  expect(results.map((reply) => reply.status).sort()).toEqual([404, 429]);
+  expect(Number(results.find((reply) => reply.status === 429)?.headers['Retry-After'])).toBeGreaterThan(0);
+  expect((await handle(open, undefined, otherIp)).status).toBe(404);
+  expect((await handle({ ...open, token: 'bad-format' }, undefined, ip)).status).toBe(404);
+  expect((await takeRecapOpenSlot(admin.firestore(), bucket, now + 3600000 + 60000)).allowed).toBe(true);
 });
