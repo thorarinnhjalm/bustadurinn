@@ -4,6 +4,42 @@ import { VitePWA } from 'vite-plugin-pwa'
 import path from 'path'
 import type { Plugin } from 'vite'
 
+// Keep public link metadata in the raw response for crawlers that don't run JS.
+// The page shell is identical otherwise; the secret stays after # in the URL.
+function recapShareShell(html: string): string {
+  const url = 'https://www.bustadurinn.is/arid/deila'
+  const title = 'Árið í bústaðnum'
+  const description = 'Svona nýttum við bústaðinn á árinu. Opnaðu ársuppgjörið án innskráningar.'
+  const image = 'https://www.bustadurinn.is/og-arsuppgjor-v1.jpg'
+  const alt = 'Teiknað sumarhús við sólsetur. Árið í bústaðnum.'
+  return html
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/\s*<meta\b[^>]*(?:property="og:[^"]+"|name="(?:twitter:[^"]+|description|keywords)")[^>]*>/g, '')
+    .replace(/\s*<link\b[^>]*rel="canonical"[^>]*>/g, '')
+    .replace(/<noscript>[\s\S]*?<\/noscript>/g, '')
+    .replace('</head>', `
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="description" content="${description}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="is_IS" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:title" content="${title}" />
+  <meta property="og:description" content="${description}" />
+  <meta property="og:image" content="${image}" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${alt}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${title}" />
+  <meta name="twitter:description" content="${description}" />
+  <meta name="twitter:image" content="${image}" />
+  <meta name="twitter:image:alt" content="${alt}" />
+</head>`)
+    .replace('<div id="root">', '<div id="root"><noscript>Virkjaðu JavaScript til að opna ársuppgjörið.</noscript>')
+}
+
 /**
  * Emits the pristine Vite-built index.html a second time as `app-shell.html`.
  *
@@ -34,6 +70,12 @@ function appShellPlugin(): Plugin {
           type: 'asset',
           fileName: 'app-shell.html',
           source: index.source,
+        })
+        const html = typeof index.source === 'string' ? index.source : new TextDecoder().decode(index.source)
+        this.emitFile({
+          type: 'asset',
+          fileName: 'recap-share.html',
+          source: recapShareShell(html),
         })
       },
     },
@@ -102,7 +144,7 @@ export default defineConfig({
         // different bytes, so it is left out; navigations are bound to
         // app-shell.html instead (see src/firebase-messaging-sw.js), which is
         // never rewritten after the manifest is built.
-        globIgnores: ['index.html'],
+        globIgnores: ['index.html', 'recap-share.html'],
         // Fonts are part of the shell: without the Latin-subset woff2 files the
         // offline app would fall back to system fonts. Latin-ext is left out on
         // purpose (only needed for rare non-Icelandic characters, +120 KiB).

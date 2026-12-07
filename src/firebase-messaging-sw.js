@@ -54,7 +54,7 @@ precacheAndRoute(self.__WB_MANIFEST);
 // its revision is correct. index.html is excluded from the precache.
 registerRoute(
     new NavigationRoute(createHandlerBoundToURL('app-shell.html'), {
-        denylist: [/^\/api\//],
+        denylist: [/^\/api\//, /^\/arid\/deila\/?(?:\?|$)/],
     })
 );
 
