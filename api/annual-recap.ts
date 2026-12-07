@@ -12,8 +12,6 @@ const validToken = (value: unknown): value is string => typeof value === 'string
 const key = (token: string) => createHash('sha256').update(token).digest('hex');
 const isMember = (house: FirebaseFirestore.DocumentData | undefined, uid: string) =>
     Array.isArray(house?.owner_ids) && house.owner_ids.includes(uid);
-const isManager = (house: FirebaseFirestore.DocumentData | undefined, uid: string) =>
-    isMember(house, uid) && house?.manager_id === uid;
 
 async function readRecap(house: FirebaseFirestore.DocumentReference, year: number, today: Date) {
     // Reuse the same bounds as Árbók and the existing (start, end) index.
@@ -84,21 +82,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const house = db.collection('houses').doc(houseId);
         const first = (await house.get()).data();
         if (!isMember(first, uid)) return res.status(403).json({ error: 'FORBIDDEN' });
-        const manager = isManager(first, uid);
+        const manager = first?.manager_id === uid;
         const pointer = house.collection('annual_recap_private').doc(String(year));
         const links = db.collection(KEY_COLLECTION);
 
         if (action === 'read') {
-            const [recap, pointerSnap] = await Promise.all([readRecap(house, year, now), manager ? pointer.get() : null]);
-            const saved = pointerSnap?.data()?.token;
+            const [recap, pointerSnap] = await Promise.all([readRecap(house, year, now), pointer.get()]);
+            const saved = pointerSnap.data()?.token;
             return res.status(200).json({ recap, manager, token: validToken(saved) ? saved : null });
         }
-        if (!manager) return res.status(403).json({ error: 'FORBIDDEN' });
+        if (action === 'revoke' && !manager) return res.status(403).json({ error: 'FORBIDDEN' });
         const data = action === 'publish' ? toSharedRecap(await readRecap(house, year, now)) : null;
         const issued = randomBytes(32).toString('base64url');
         const outcome = await db.runTransaction(async tx => {
             const [current, previous] = await Promise.all([tx.get(house), tx.get(pointer)]);
-            if (!isManager(current.data(), uid)) return 'forbidden';
+            // Recheck membership at commit time; only the manager may revoke.
+            const currentHouse = current.data();
+            if (!isMember(currentHouse, uid) || (action === 'revoke' && currentHouse?.manager_id !== uid)) return 'forbidden';
             const old = previous.data()?.token;
             if (data && validToken(old)) return old; // repeated clicks don't rotate a live link
             if (data) {

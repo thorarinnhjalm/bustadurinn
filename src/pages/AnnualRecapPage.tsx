@@ -66,17 +66,16 @@ function RecapForHouseYear({ house, year }: { house: House; year: number }) {
         <div className="recap-sharing">
             <h2>Deila ársuppgjörinu</h2>
             <p>Deiliútgáfan sýnir bara heildartölur og biðtíma. Engin nöfn, húsmynd, heimilisfang, vörulýsing eða dagatal.</p>
-            {!data.manager && <p>Bústaðastjóri getur búið til hlekk sem opnast án innskráningar.</p>}
-            {data.manager && !href && <div className="recap-share-buttons">
+            {!href && <div className="recap-share-buttons">
                 <button type="button" className="recap-action" disabled={busy} onClick={() => setPreview(!preview)}>
                     {preview ? 'Til baka í mitt yfirlit' : 'Forskoða deiliútgáfu'}
                 </button>
                 {preview && <button type="button" className="recap-action" disabled={busy} onClick={() => void changeLink('publish')}>Búa til deilihlekk</button>}
             </div>}
-            {data.manager && href && <>
+            {href && <>
                 <label htmlFor="recap-share-url">Virki deilihlekkurinn</label>
                 <input id="recap-share-url" readOnly value={href} onFocus={event => event.currentTarget.select()} />
-                <p>Allir með hlekkinn geta séð vistuðu útgáfuna þar til þú gerir hann óvirkan.</p>
+                <p>Allir með hlekkinn geta séð vistuðu útgáfuna þar til bústaðastjóri gerir hann óvirkan.</p>
                 <div className="recap-share-buttons">
                     <a className="recap-action" href={href} target="_blank" rel="noopener noreferrer">Opna deiliútgáfu</a>
                     <button type="button" className="recap-action" onClick={() => {
@@ -86,7 +85,7 @@ function RecapForHouseYear({ house, year }: { house: House; year: number }) {
                         );
                         if (!navigator.clipboard) setMessage('Veldu hlekkinn í reitnum til að afrita hann.');
                     }}>Afrita hlekk</button>
-                    <button type="button" disabled={busy} className="recap-action" onClick={() => void changeLink('revoke')}>Gera hlekk óvirkan</button>
+                    {data.manager && <button type="button" disabled={busy} className="recap-action" onClick={() => void changeLink('revoke')}>Gera hlekk óvirkan</button>}
                 </div>
             </>}
             {message && <p role="status">{message}</p>}

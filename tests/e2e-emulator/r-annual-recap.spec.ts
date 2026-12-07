@@ -8,7 +8,7 @@ import handler from '../../api/annual-recap';
 const base = 'http://127.0.0.1:5197';
 const api = '/api/annual-recap';
 
-test('annual recap from dashboard to public link, PNG download and revocation @mobile', async ({ page, browser }) => {
+test('co-owner shares annual recap from dashboard; manager can revoke @mobile', async ({ page, browser }) => {
   // Use the actual Vercel handler and Admin SDK, but only with demo emulators.
   process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099';
   process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
@@ -48,17 +48,17 @@ test('annual recap from dashboard to public link, PNG download and revocation @m
 
   const read = { action: 'read', houseId: H1, year: LAST_YEAR };
   expect((await handle(read)).status).toBe(401);
-  expect((await handle(read, await authHeader(C.email))).status).toBe(403);
+  const outsider = await authHeader(C.email);
+  expect((await handle(read, outsider)).status).toBe(403);
+  expect((await handle({ ...read, action: 'publish' }, outsider)).status).toBe(403);
   const member = await authHeader(B.email);
   expect((await handle(read, member)).status).toBe(200);
-  expect((await handle({ ...read, action: 'publish' }, member)).status).toBe(403);
-  expect((await handle({ ...read, action: 'revoke' }, member)).status).toBe(403);
 
   await page.route('**/api/annual-recap', async route => {
     const req = route.request();
     await route.fulfill(await handle(req.postDataJSON(), req.headers().authorization));
   });
-  await login(page, A);
+  await login(page, B);
   await expect(page.getByRole('link', { name: /Árið í bústaðnum/ })).toBeVisible();
   await page.goto('/arbok?ar=' + LAST_YEAR);
   await expect(page.getByRole('group', { name: 'Bókaðar gistinætur' }).getByText('3', { exact: true })).toBeVisible();
@@ -83,6 +83,14 @@ test('annual recap from dashboard to public link, PNG download and revocation @m
   await expect(input).toHaveValue(/\/arid\/deila#[A-Za-z0-9_-]{43}$/);
   const url = await input.inputValue();
   const token = new URL(url).hash.slice(1);
+  const memberRead = await handle(read, member);
+  expect(JSON.parse(memberRead.body)).toMatchObject({ manager: false, token });
+  expect(await page.getByRole('button', { name: 'Gera hlekk óvirkan' }).count()).toBe(0);
+  expect((await handle({ ...read, action: 'revoke' }, member)).status).toBe(403);
+  const manager = await authHeader(A.email);
+  const repeatedPublish = await handle({ ...read, action: 'publish' }, manager);
+  expect(repeatedPublish.status).toBe(200);
+  expect(JSON.parse(repeatedPublish.body)).toEqual({ token });
   const anonymous = await browser.newContext({ baseURL: base });
   try {
     await anonymous.route('**/*', route => new URL(route.request().url()).origin === base ? route.fallback() : route.abort());
@@ -107,8 +115,7 @@ test('annual recap from dashboard to public link, PNG download and revocation @m
       start: new Date(Date.UTC(LAST_YEAR, 10, 28)), end: new Date(Date.UTC(LAST_YEAR, 10, 30)),
     });
     expect(JSON.parse((await handle({ action: 'open', token })).body).recap.nights).toBe(3);
-    await page.getByRole('button', { name: 'Gera hlekk óvirkan' }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'Deilihlekkurinn var gerður óvirkur.' })).toBeVisible();
+    expect((await handle({ ...read, action: 'revoke' }, manager)).status).toBe(200);
     await recipient.reload();
     await expect(recipient.getByText('Þessi deilihlekkur er ekki virkur.')).toBeVisible();
   } finally {
