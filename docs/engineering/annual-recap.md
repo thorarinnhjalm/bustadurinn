@@ -1,6 +1,6 @@
 # Árið í bústaðnum
 
-- Ársuppgjörið er myndræn viðbót við Árbók bústaðarins; hnappur þar opnar valið ár og flýtileið er á stjórnborðinu. Árbók og ársuppgjör nota sama bókunarútreikning. Gestabók og stórhelgar halda sínum stað í Árbókinni og fara ekki í deiliútgáfuna. Aðeins skráðir meðeigendur sækja tölur; bústaðastjóri einn virkjar/afvirkjar hlekkinn.
+- Ársuppgjörið er myndræn viðbót við Árbók bústaðarins; hnappur þar opnar valið ár og flýtileið er á stjórnborðinu. Árbók og ársuppgjör nota sama bókunarútreikning. Gestabók og stórhelgar halda sínum stað í Árbókinni og fara ekki í deiliútgáfuna. Skráðir meðeigendur geta sótt tölur og búið til eða afritað hlekk. Aðeins bústaðastjóri getur gert hlekkinn óvirkan.
 - Ár miðast við íslenska almanaksdaga. Bókaðar nætur teljast til og með gærdegi; brottfarardagur telst ekki með. Bókanir yfir áramót skipta nóttunum milli ára. Persónulegar bókanir telja í röðun, gestabókanir/leiga telja í heild, viðhald telst ekki með. Þetta mælir bókanir, ekki mætingu.
 - Innkaupalisti sýnir elstu afgreiðslulausu vöruna eins og listinn stendur núna, líka þegar eldra ár er valið. Færslur án dagsetningar eru ekki notaðar.
 - Innri saga notar skráða húsmynd. PNG og deilihlekkur sýna eingöngu heildartölur og biðtíma án heitis húss, ljósmyndar, nafna, vörulýsingar eða dagsetninga.
