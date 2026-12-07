@@ -3,7 +3,8 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { computeAnnualRecap, FIRST_RECAP_YEAR, recapBookingWindow, toSharedRecap, type SharedRecap } from '../src/lib/annualRecap.js';
 import { getAuthErrorResponse, requireAuth } from './utils/apiAuth.js';
 import { getDb } from './utils/firebaseAdmin.js';
-import { checkRateLimit, getAnnualRecapRateLimit, getIdentifier, tryGetRateLimit } from './utils/ratelimit.js';
+import { checkRateLimit, getAnnualRecapRateLimit, tryGetRateLimit } from './utils/ratelimit.js';
+import { recapOpenBucket, takeRecapOpenSlot } from './utils/annualRecapOpenLimit.js';
 
 const TOKEN = /^[A-Za-z0-9_-]{43}$/;
 const HOUSE_ID = /^[A-Za-z0-9_-]{1,128}$/;
@@ -37,16 +38,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const { action, houseId, year, token } = req.body ?? {};
         if (action === 'open') {
             if (!validToken(token)) return res.status(404).json({ error: 'LINK_NOT_FOUND' });
-            // Anonymous endpoint: fail closed when the production limiter fails.
-            const limiter = tryGetRateLimit(getAnnualRecapRateLimit);
-            if (!limiter && process.env.VERCEL_ENV === 'production') return res.status(503).json({ error: 'UNAVAILABLE' });
-            if (limiter) {
-                const ip = String(getIdentifier(req)).split(',')[0].trim().slice(0, 64);
-                const limited = await checkRateLimit(limiter, 'ip:' + ip);
-                if (!limited.allowed) return res.status(limited.error.status).json({ error: 'UNAVAILABLE' });
-            }
             const db = getDb();
             if (!db) return res.status(503).json({ error: 'UNAVAILABLE' });
+            // Public reads still fail closed if the limiter is unavailable.
+            // The Firestore transaction keeps this working without a second service.
+            let limit: Awaited<ReturnType<typeof takeRecapOpenSlot>>;
+            try {
+                limit = await takeRecapOpenSlot(db, recapOpenBucket(req));
+            } catch {
+                console.error('annual-recap: anonymous rate limiter unavailable');
+                return res.status(503).json({ error: 'UNAVAILABLE' });
+            }
+            if (!limit.allowed) {
+                res.setHeader('Retry-After', String(limit.retryAfter));
+                return res.status(429).json({ error: 'UNAVAILABLE' });
+            }
             const link = (await db.collection(KEY_COLLECTION).doc(key(token)).get()).data();
             if (!link || !(await db.collection('houses').doc(link.houseId).get()).exists) {
                 return res.status(404).json({ error: 'LINK_NOT_FOUND' });
